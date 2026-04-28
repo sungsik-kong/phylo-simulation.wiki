@@ -5,3 +5,4 @@
 * [linkage](linkage)
 * [Basic Coalescent Thinking](basic-coalescent-thinking)
 * [sequence evolution](sequence-evolution)
+3. [Hands-on-activity 1](Hands-on-activity-1)
