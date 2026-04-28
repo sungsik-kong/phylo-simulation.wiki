@@ -1,7 +1,4 @@
-[read and write](read-and-write-phylogenies)
-
-[linkage](linkage)
-
-[Basic Coalescent Thinking](basic-coalescent-thinking)
-
+[read and write](read-and-write-phylogenies)\\
+[linkage](linkage)\\
+[Basic Coalescent Thinking](basic-coalescent-thinking)\\
 [sequence evolution](sequence-evolution
