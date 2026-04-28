@@ -6,3 +6,4 @@
 * [Basic Coalescent Thinking](basic-coalescent-thinking)
 * [sequence evolution](sequence-evolution)
 3. [Hands-on-activity 1](Hands-on-activity-1)
+4. [Hands-on-activity 2](Hands-on-activity-2)
