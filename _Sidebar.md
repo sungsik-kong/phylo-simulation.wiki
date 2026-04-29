@@ -1,7 +1,8 @@
 ## Contents
 
-### Background
 - [Home](home)
+
+### Background
 - [Preliminaries](preliminaries)
 
 ### Introduction
