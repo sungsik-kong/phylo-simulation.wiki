@@ -1,7 +1,8 @@
+### Introduction
 - [Home](home)
 - [Preliminaries](preliminaries)
 
-### Introduction
+### Background
 - [Phylogeny: Read and Write](phylogeny-read-and-write)
 - [Speciation and Extinction Rates](speciation-and-extinction-rates)
 - [Coalescent Thinking](coalescent-thinking)
