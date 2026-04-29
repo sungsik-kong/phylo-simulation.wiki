@@ -1,10 +1,10 @@
 ## Contents
 
-### General
+### Background
 - [Home](home)
 - [Preliminaries](preliminaries)
 
-### Background
+### Introduction
 - [Phylogeny: Read and Write](phylogeny-read-and-write)
 - [Speciation and Extinction Rates](speciation-and-extinction-rates)
 - [Coalescent Thinking](coalescent-thinking)
