@@ -1,5 +1,3 @@
-## Contents
-
 - [Home](home)
 - [Preliminaries](preliminaries)
 
