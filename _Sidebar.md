@@ -1,9 +1,15 @@
-0. [Home](home)
-1. [preliminaries](preliminaries)
-2. [Background](background)
-> * [Phylogeny Read and Write](phylogeny-read-and-write)
-* [Speciation and Extinction Rates](speciation-and-extinction-rates)
-* [Coalescent Thinking](coalescent-thinking)
-* [Sequence Evolution](sequence-evolution)
-3. [Hands-On Activity 1](activity-1)
-4. [Hands-On Activity 2](activity-2)
+## Contents
+
+### General
+- [Home](home)
+- [Preliminaries](preliminaries)
+
+### Background
+- [Phylogeny: Read and Write](phylogeny-read-and-write)
+- [Speciation and Extinction Rates](speciation-and-extinction-rates)
+- [Coalescent Thinking](coalescent-thinking)
+- [Sequence Evolution](sequence-evolution)
+
+### Hands-On Activities
+- [Activity 1](activity-1)
+- [Activity 2](activity-2)
