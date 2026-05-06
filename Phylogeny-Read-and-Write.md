@@ -138,28 +138,6 @@ Interpretation:
 - Chimpanzee branch = 0.1
 - Ancestor branch = 0.2
 
-# 8. Extended Newick
-
-Standard trees assume strictly branching evolution.
-
-But biology may involve:
-
-- hybridization
-- introgression
-- horizontal gene transfer
-
-This requires phylogenetic networks.
-
-```text
-((A,(B)#H1),(#H1,C));
-```
-
-`#H1` is a hybrid node reused multiple times.
-
-This creates a network instead of a strict tree.
-
-
-
 # Quick Exercises
 
 ## Exercise 1
@@ -179,3 +157,26 @@ Interpret:
 ```text
 ((Human,Chimpanzee),Gorilla);
 ```
+
+
+
+# 8. (Optional) Extended Newick
+
+Standard trees assume strictly branching evolution.
+
+But biology may involve:
+
+- hybridization
+- introgression
+- horizontal gene transfer
+
+This requires phylogenetic networks.
+
+```text
+((A,(B)#H1),(#H1,C));
+```
+
+`#H1` is a hybrid node reused multiple times.
+
+This creates a network instead of a strict tree.
+
