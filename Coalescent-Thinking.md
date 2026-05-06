@@ -100,7 +100,7 @@ together.
 
 Understand how lineages merge backward in time.
 
-ACTIVITY GOES HERE
+# ACTIVITY GOES HERE
 
 # Discussion Questions
 
