@@ -179,13 +179,3 @@ Interpret:
 ```text
 ((Human,Chimpanzee),Gorilla);
 ```
-
----
-
-## Exercise 3
-
-Find the hybrid node:
-
-```text
-((A,(B)#H1),(#H1,C));
-```
