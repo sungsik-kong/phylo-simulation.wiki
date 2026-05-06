@@ -220,10 +220,3 @@ which ms
 # What We Will Do in the Workshop
 
 During the activity, we will:
-
-1. Simulate species trees using birth-death models
-2. Change speciation/extinction rates
-3. Export trees in Newick format
-4. Simulate gene trees with `ms`
-5. Compare species trees and gene trees
-6. Explore incomplete lineage sorting
