@@ -1,4 +1,5 @@
-# Coalescent Thinking: From Species Trees to Gene Trees
+# Coalescent Thinking
+##From Species Trees to Gene Trees
 
 # 1. The Big Idea
 
