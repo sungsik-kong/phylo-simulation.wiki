@@ -342,6 +342,28 @@ The coalescent process describes the random ancestry of genes inside that histor
 Because of this randomness, different genes can have different trees.
 
 ---
+
+
+# Additional Activity: Comparing Tree Depths
+
+We can also compare how deep the trees are under different parameters.
+
+```r
+library(phytools)
+
+tree1 <- pbtree(b = 0.5, d = 0.0, n = 5)
+tree2 <- pbtree(b = 1.0, d = 0.0, n = 5)
+tree3 <- pbtree(b = 1.0, d = 0.5, n = 5)
+
+par(mfrow = c(1, 3))
+
+plot(tree1, main = "b = 0.5, d = 0.0")
+plot(tree2, main = "b = 1.0, d = 0.0")
+plot(tree3, main = "b = 1.0, d = 0.5")
+
+par(mfrow = c(1, 1))
+```
+
 Now compare the total depth of each tree.
 
 ```r
@@ -429,3 +451,5 @@ Short internal branches produce more incomplete lineage sorting.
 As a result, gene trees are more likely to disagree with the species tree.
 
 Long internal branches give lineages more time to coalesce, increasing agreement between gene trees and the species tree.
+
+---
