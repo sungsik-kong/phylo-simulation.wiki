@@ -340,3 +340,92 @@ The species tree describes the history of populations or species.
 The coalescent process describes the random ancestry of genes inside that history.
 
 Because of this randomness, different genes can have different trees.
+
+---
+Now compare the total depth of each tree.
+
+```r
+max(nodeHeights(tree1))
+max(nodeHeights(tree2))
+max(nodeHeights(tree3))
+```
+
+## Questions
+
+1. Which tree is deepest?
+2. Which tree has more recent speciation events?
+3. Does increasing the speciation rate always produce the same tree shape?
+4. How does extinction change the appearance of the tree?
+
+---
+
+# Additional Activity: Counting Gene Tree Topologies
+
+Now let us examine how often gene trees match the species tree.
+
+Suppose the species tree is:
+
+```text
+((1,2),3);
+```
+
+There are three possible rooted gene tree topologies:
+
+1. `((1,2),3)` → matches the species tree
+2. `((1,3),2)` → discordant
+3. `((2,3),1)` → discordant
+
+---
+
+## Step 1: Short Internal Branch
+
+Run:
+
+```bash
+ms 3 20 -T -I 3 1 1 1 -ej 1.0 2 1 -ej 1.2 3 1
+```
+
+Count how many gene trees belong to each topology.
+
+| Gene tree topology | Count |
+|---|---|
+| ((1,2),3) |   |
+| ((1,3),2) |   |
+| ((2,3),1) |   |
+
+---
+
+## Step 2: Long Internal Branch
+
+Run:
+
+```bash
+ms 3 20 -T -I 3 1 1 1 -ej 1.0 2 1 -ej 3.0 3 1
+```
+
+Again, count the topologies.
+
+| Gene tree topology | Count |
+|---|---|
+| ((1,2),3) |   |
+| ((1,3),2) |   |
+| ((2,3),1) |   |
+
+---
+
+## Questions
+
+1. Which condition produced more discordant gene trees?
+2. Why does a short internal branch increase discordance?
+3. Which condition produced more agreement with the species tree?
+4. How does this relate to incomplete lineage sorting?
+
+---
+
+# Key Observation
+
+Short internal branches produce more incomplete lineage sorting.
+
+As a result, gene trees are more likely to disagree with the species tree.
+
+Long internal branches give lineages more time to coalesce, increasing agreement between gene trees and the species tree.
