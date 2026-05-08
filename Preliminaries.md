@@ -1,3 +1,21 @@
+
+We will use:
+
+| Purpose | Software |
+|--|--|
+| Species tree simulation | `phytools` (R) |
+| Gene tree simulation | `ms` |
+| DNA sequence simulation | `seq-gen` |
+
+If time permits, we will also briefly introduce:
+
+- `SiPhyNetworks` (R)
+- `PhyloCoalSimulations` (Julia)
+
+for simulations involving **species networks** and **reticulate evolution**.
+
+
+
 # Preliminaries: Software Installation
 
 Before starting the workshop activities, please install the following software.
