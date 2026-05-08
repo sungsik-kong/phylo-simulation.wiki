@@ -49,34 +49,15 @@ Participants will gain hands-on experience using widely used phylogenetic simula
 
 ---
 
-# 🧠 Topics Covered
+# 🧠 Topics Covered & Learning Objectives
 
-We will discuss:
+In this tutorial, we will discuss:
 
 - The **Yule model** and **birth-death model** for species tree simulation
 - The **multispecies coalescent** for gene tree generation
-- Models of sequence evolution, from:
+- Models of sequence evolution, ranging from:
   - Jukes-Cantor (JC69)
   - to General Time Reversible (GTR)
-
-We will use:
-
-| Purpose | Software |
-|--|--|
-| Species tree simulation | `phytools` (R) |
-| Gene tree simulation | `ms` |
-| DNA sequence simulation | `seq-gen` |
-
-If time permits, we will also briefly introduce:
-
-- `SiPhyNetworks` (R)
-- `PhyloCoalSimulations` (Julia)
-
-for simulations involving **species networks** and **reticulate evolution**.
-
----
-
-# 🎯 Learning Objectives
 
 By the end of this tutorial, participants will be able to:
 
@@ -84,23 +65,21 @@ By the end of this tutorial, participants will be able to:
 ✅ Simulate species trees, gene trees, and DNA sequences  
 ✅ Understand the biological meaning of key phylogenetic parameters  
 ✅ Interpret assumptions behind evolutionary simulation models  
-✅ Connect parameter settings to biological scenarios
-
-including:
+✅ Connect parameter settings to biological scenarios, including:
 
 - Branch lengths
 - Population sizes
-- Speciation/extinction rates
-- Mutation and substitution rates
+- Speciation and extinction rates
+- Mutation and nucleotide substitution rates
 - Sequence length and number of loci
 
 Participants will also explore how synthetic datasets can support:
 
-- Benchmarking
-- Statistical validation
-- AI / machine learning applications
+- Benchmarking and method validation
+- Statistical evaluation of phylogenetic methods
+- Artificial intelligence and machine learning applications
 
----
+--- 
 
 # 👥 Intended Audience
 
@@ -132,17 +111,5 @@ is highly recommended.
 | **14:45 – 15:45** | **Hands-on Activity: Species Trees and Gene Trees**  <br>- Simulating species trees with `phytools`  <br>- Generating gene trees using `ms` |
 | **15:45 – 16:00** | ☕ Coffee Break |
 | **16:00 – 18:00** | **Hands-on Activity: DNA Sequence Simulation**  <br>- Generating alignments using `seq-gen`  <br>- Optional introduction to network simulations |
-
----
-
-# 🚀 Getting Started
-
-Use the sidebar of this wiki to navigate through:
-
-- Installation instructions
-- Background concepts
-- Hands-on activities
-- Example datasets
-- Software tutorials
 
 Happy simulating! 🌿
