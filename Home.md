@@ -1,6 +1,4 @@
-# Welcome to the *phylo-simulation* Wiki 🌳🧬
-
-> **ISMB 2026 Tutorial IP4**  
+# **ISMB 2026 Tutorial IP4**  🌳🧬 
 > *Generating Realistic Synthetic Biological Data Using Phylogenetics*
 
 ---
