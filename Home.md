@@ -1,43 +1,150 @@
-Welcome to the phylo-simulation wiki!
+# Welcome to the *phylo-simulation* Wiki 🌳🧬
 
-https://www.iscb.org/ismb2026/whats-happening/tutorials#ip4
+> **ISMB 2026 Tutorial IP4**  
+> *Generating Realistic Synthetic Biological Data Using Phylogenetics*
 
-Tutorial IP4: Generating realistic synthetic biological data using phylogenetics
+---
 
-Room: Jefferson West
-Date: July 12, 2026
-Start Time: 14:00
-End Time: 18:00
-Max Participants: 20
+## 📍 Tutorial Information
 
-Sungsik Kong, Research Scientist, RIKEN Center for Interdisciplinary Theoretical and Mathematical Sciences, Saitama, Japan
-Max Hill, Temporary Assistant Professor, Department of Mathematics, University of Hawai’i at Manoa, HI, USA
+| | |
+|--|--|
+| **Room** | Jefferson West |
+| **Date** | July 12, 2026 |
+| **Time** | 14:00 – 18:00 |
+| **Max Participants** | 20 |
+| **Tutorial Link** | https://www.iscb.org/ismb2026/whats-happening/tutorials#ip4 |
 
-Synthetic data are essential for developing bioinformatics tool and for constructing training datasets for artificial intelligence model development. More specifically, synthetic biological data with known true parameter values are crucial for evaluating the performance of the developed methods. However, selecting appropriate parameters for producing biologically realistic data requires substantial biological knowledge. In this tutorial, we provide foundational theoretical and biological background for generating synthetic biological data, including species trees, gene trees within those species trees, and sequence data derived from those gene trees, along with hands-on experience in computationally generating them. We discuss the Yule model and the birth-death model for species tree generation, the multispecies coalescent for gene tree generation, and models of sequence evolution ranging from the simplest Jukes-Cantor to more complex General Time Reversible models for DNA sequence generation. We utilize R package phytools for species tree generation, ms for gene tree generation, and seq-gen for DNA sequence generation. Finally, we examine critical assumptions underlying these simulations and how altering parameter settings such as speciation and extinction rates, population sizes and speciation times, and base frequencies and transition rates produces datasets that convey specific biological scenarios.
+---
 
-Learning Objectives
+## 👨‍🏫 Instructors
 
-Generate synthetic biological data, including species trees, gene trees, and DNA sequence data, using popular computational tools.
-Gain an overview of input structure of the software for generating synthetic biological data, including its capabilities and limitations.
-Understand the basic statistical models used in phylogenetics and population genetics, along with the underlying biological assumptions.
-Develop foundational knowledge of how variations in parameter values in synthetic data generation relate to biological scenarios, such as:
-Branch lengths (coalescent units, expected number of mutations, generations)
-Speciation and extinction rates
-Population size
-Mutation and/or nucleotide substitution rates, transition and transversion rates
-Sequence length and number of loci
-Recognize potential applications and uses of the generated synthetic data (e.g., machine learning training)
+### Sungsik Kong
+Research Scientist  
+RIKEN Center for Interdisciplinary Theoretical and Mathematical Sciences (iTHEMS)  
+Saitama, Japan
 
-Intended Audience and Level
+### Max Hill
+Temporary Assistant Professor  
+Department of Mathematics  
+University of Hawai‘i at Mānoa  
+Hawai‘i, USA
 
-We welcome those who are interested in using synthetic biological data for various purposes, including phylogenetic or bioinformatic methods and machine learning model development, but with little or no prior knowledge of biology.  The course will provide a brief introduction to relevant theoretical backgrounds useful to understand the procedure.  Some experiences with command line interface (or R, Python, or Julia programming language) would be highly preferred. Laptop computers with an Internet connection will be required.
+---
 
-Schedule
+# 🧪 About This Tutorial
 
+Synthetic biological data are essential for:
 
-14:00-14:45 | Introduction and preliminaries: Basic background on phylogeneticsExplain how to read and write phylogenies and interpret their biological meaning.Find linkage between species phylogenies with rates of speciation and extinction.Introduce the elements of “basic coalescent thinking” for understanding how the coalescent model relates gene trees and species trees.Provide a brief introduction to models of sequence evolution.
--- | --
-14:45-15:45 | Hands-on activity: Generating species trees and gene treesWe use the R package phytools to generate species trees.We use software ms for gene tree generation for a fixed species tree.
-15:45-16:00 | Coffee break
-16:00-18:00 | Hands-on activity: Generating DNA sequencesWe employ seq-gen to generate multiple sequence alignments for a given gene tree.If time permits, we will touch on the basic use of the R package SiPhyNetworks and the Julia package PhyloCoalSimulations to generate species networks and gene trees under those networks, respectively.
+- Developing and benchmarking bioinformatics tools
+- Evaluating phylogenetic methods
+- Training artificial intelligence and machine learning models
+- Understanding evolutionary processes under controlled scenarios
 
+In this tutorial, we introduce the theoretical and computational foundations for generating:
+
+- **Species trees**
+- **Gene trees**
+- **DNA sequence data**
+
+Participants will gain hands-on experience using widely used phylogenetic simulation software, while also learning the biological assumptions behind the models.
+
+---
+
+# 🧠 Topics Covered
+
+We will discuss:
+
+- The **Yule model** and **birth-death model** for species tree simulation
+- The **multispecies coalescent** for gene tree generation
+- Models of sequence evolution, from:
+  - Jukes-Cantor (JC69)
+  - to General Time Reversible (GTR)
+
+We will use:
+
+| Purpose | Software |
+|--|--|
+| Species tree simulation | `phytools` (R) |
+| Gene tree simulation | `ms` |
+| DNA sequence simulation | `seq-gen` |
+
+If time permits, we will also briefly introduce:
+
+- `SiPhyNetworks` (R)
+- `PhyloCoalSimulations` (Julia)
+
+for simulations involving **species networks** and **reticulate evolution**.
+
+---
+
+# 🎯 Learning Objectives
+
+By the end of this tutorial, participants will be able to:
+
+✅ Generate realistic synthetic biological datasets  
+✅ Simulate species trees, gene trees, and DNA sequences  
+✅ Understand the biological meaning of key phylogenetic parameters  
+✅ Interpret assumptions behind evolutionary simulation models  
+✅ Connect parameter settings to biological scenarios
+
+including:
+
+- Branch lengths
+- Population sizes
+- Speciation/extinction rates
+- Mutation and substitution rates
+- Sequence length and number of loci
+
+Participants will also explore how synthetic datasets can support:
+
+- Benchmarking
+- Statistical validation
+- AI / machine learning applications
+
+---
+
+# 👥 Intended Audience
+
+This tutorial is designed for:
+
+- Bioinformaticians
+- Computational scientists
+- Machine learning researchers
+- Students interested in biological data simulation
+
+No strong biology background is required.
+
+Some familiarity with:
+
+- command line interfaces
+- R, Python, or Julia
+
+is highly recommended.
+
+💻 Participants should bring a laptop with Internet access.
+
+---
+
+# 🕒 Schedule
+
+| Time | Activity |
+|--|--|
+| **14:00 – 14:45** | **Introduction and Preliminaries**  <br>- Reading and writing phylogenies  <br>- Speciation and extinction processes  <br>- Basic coalescent thinking  <br>- Sequence evolution models |
+| **14:45 – 15:45** | **Hands-on Activity: Species Trees and Gene Trees**  <br>- Simulating species trees with `phytools`  <br>- Generating gene trees using `ms` |
+| **15:45 – 16:00** | ☕ Coffee Break |
+| **16:00 – 18:00** | **Hands-on Activity: DNA Sequence Simulation**  <br>- Generating alignments using `seq-gen`  <br>- Optional introduction to network simulations |
+
+---
+
+# 🚀 Getting Started
+
+Use the sidebar of this wiki to navigate through:
+
+- Installation instructions
+- Background concepts
+- Hands-on activities
+- Example datasets
+- Software tutorials
+
+Happy simulating! 🌿
