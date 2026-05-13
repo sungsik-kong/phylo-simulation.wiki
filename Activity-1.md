@@ -39,8 +39,9 @@ set.seed(1)
 
 species_tree_yule <- pbtree(
   b = 1.0,
-  d = 0.0,
+#  d = 0.0,
   n = 10
+#  t = 1
 )
 
 plot(species_tree_yule)
