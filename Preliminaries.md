@@ -238,3 +238,5 @@ which ms
 # What We Will Do in the Workshop
 
 During the activity, we will:
+
+paleobuddy is an R package for species birth-death simulation, complete with the possibility of generating phylogenetic trees and fossil records from the results.
