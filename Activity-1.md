@@ -454,3 +454,5 @@ As a result, gene trees are more likely to disagree with the species tree.
 Long internal branches give lineages more time to coalesce, increasing agreement between gene trees and the species tree.
 
 ---
+
+#densitree
