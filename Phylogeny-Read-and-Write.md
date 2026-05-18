@@ -1,20 +1,8 @@
 # 1. What is Phylogenetics?
 
-Phylogenetics is the study of evolutionary relationships.
-
-Usually, we represent these relationships using:
+Phylogenetics is the study of evolutionary relationships. Usually, we represent these relationships using phylogenetic trees. A phylogenetic tree is a branching diagram that represents the inferred evolutionary relationships among a set of organisms, genes, species, languages, cultures, or other entities that change over time.
 
 - trees
-<details>
-<summary><strong>Questions</strong> (click to expand)</summary>
-
-<br>
-
-asda
-
-</details>
-
-
 - networks
 
 Examples of entities:
