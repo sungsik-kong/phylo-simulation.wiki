@@ -20,13 +20,13 @@ Examples of entities:
 # 2. Example Phylogenetic Tree
 
 ```text
-        ┌── Human
-    ┌───┤
-    │   └── Chimpanzee
-────┤
-    │   ┌── Gorilla
-    └───┤
-        └── Orangutan
+        ┌────────── Orangutan
+────────┤
+        │   ┌────── Gorilla
+        └───┤
+            │   ┌── Human
+            └───┤
+                └── Chimpanzee
 ```
 
 Interpretation:
