@@ -5,6 +5,16 @@ Phylogenetics is the study of evolutionary relationships.
 Usually, we represent these relationships using:
 
 - trees
+<details>
+<summary><strong>Questions</strong> (click to expand)</summary>
+
+<br>
+
+asda
+
+</details>
+
+
 - networks
 
 Examples of entities:
@@ -20,13 +30,13 @@ Examples of entities:
 # 2. Example Phylogenetic Tree
 
 ```text
-        ┌────────── Orangutan
-────────┤
-        │   ┌────── Gorilla
-        └───┤
-            │   ┌── Human
-            └───┤
-                └── Chimpanzee
+   ┌────────── Orangutan
+───┤
+   │   ┌────── Gorilla
+   └───┤
+       │   ┌── Human
+       └───┤
+           └── Chimpanzee
 ```
 
 Interpretation:
