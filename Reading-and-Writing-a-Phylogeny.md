@@ -5,6 +5,7 @@ Phylogenetics is the **study of evolutionary relationships**. Usually, we repres
 ## Example Phylogenetic Tree
 <img src="https://github.com/sungsik-kong/phylo-simulation/blob/087f817dabe8d320ef9bf70230cc3ef533708a9a/Figures/paabo-nature-2023.jpg?raw=true" width="500"> (Pääbo, 2003)
 
+<!--
 ```text
    +---------- Orangutan
 ---|
@@ -14,6 +15,7 @@ Phylogenetics is the **study of evolutionary relationships**. Usually, we repres
        +---|
            +-- Chimpanzee
 ```
+-->
 
 This phylogenetic tree suggests that humans and chimpanzees share the most recent common ancestor and are therefore the most closely related among the four taxa shown. In this representation, evolutionary time flows from the **root** (on the left) toward the **leaves** (on the right), with branching events representing divergence of lineages through time. So, Gorilla diverged earlier from the lineage leading to humans and chimpanzees, while orangutan diverged even earlier, making it the most distantly related species in this tree.
 
