@@ -1,4 +1,4 @@
-# 1. What is Phylogenetics?
+# 1. Reading a Phylogenetic Tree
 
 Phylogenetics is the **study of evolutionary relationships**. Usually, we represent these relationships using phylogenetic trees. A _phylogenetic tree_ is a branching diagram that represents the inferred evolutionary relationships among a set of organisms, genes, species, languages, cultures, or other entities that change over time. Sometimes, _phylogenetic networks_ are used to capture complex evolutionary histories that cannot be adequately represented by trees, such as hybridization.
 
@@ -27,8 +27,11 @@ An **internal node** represents an ancestral population or ancestral species fro
 A **branch** (or an **edge**) is the connection between nodes in the tree and represents an evolutionary lineage. The **branch length** may represent different quantities depending on the analysis, such as evolutionary time, the amount of mutation, or genetic distance.
 
 ---
+# 2. Writing a Phylogenetic Tree
 
 # 4. Trees as Computer Science Objects
+
+Phylogenetic trees can also be viewed as computer science objects. Mathematically, they are graphs, while computationally they are recursive and hierarchical data structures. In practice, phylogenetic trees are commonly represented using adjacency lists, parent-child relationships, or node-edge object structures.
 
 Phylogenetic trees are basically:
 
