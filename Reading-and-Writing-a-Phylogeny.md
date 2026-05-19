@@ -26,7 +26,7 @@ Phylogenetic trees can also be viewed as computer science objects. Mathematicall
 
 <img src="https://github.com/sungsik-kong/phylo-simulation/blob/554adbe5de8b349a7e952a9a97bffe851c4d23a6/Figures/newick.jpg" width="600">
 
-One of the most common ways to store and exchange phylogenetic trees is the **Newick format**, a compact text-based representation of tree structure. In the Newick format, parentheses indicate grouping relationships among taxa. For example,
+One of the most common ways to store and exchange phylogenetic trees is the **Newick format**, a compact text-based representation of tree structure. Interestingly, the format was developed during meetings of evolutionary biologists at a seafood restaurant called the Newick's Lobster House in Dover, New Hampshire, which inspired the name “Newick.” In the Newick format, parentheses indicate grouping relationships among taxa. For example,
 
 ```text
 (((Human,Chimpanzee),Gorilla),Orangutan);
@@ -90,43 +90,47 @@ contains the hybrid node `#H1`, which appears multiple times in the representati
 
 ## Exercise 1
 
-Draw the tree:
+Write the following phylogenetic tree composed of four chicken pieces in Newick format, including branch lengths.
 
 <img src="https://raw.githubusercontent.com/sungsik-kong/phylo-simulation/043b2184eb79df6ca99d29ef98830916d10dd4d4/Figures/chicken-tree.png" width="600">
-
 
 <details>
 <summary><strong>See Answer</strong></summary>
 
-```text
-      +-- A
-   +--|
-   |  +-- B
----|
-   +-- C
-```
+(hot_wings:3.7,(chicken_bites:1.09,(chicken_strips:2.2,drumstick:0.34):0.52):0.48);
 
-This tree indicates that A and B share a more recent
-common ancestor with each other than either does with C.
+This phylogenetic tree suggests that chicken strips and drumsticks are the most closely related items, as they share the most recent common ancestor. Chicken bites are more closely related to the chicken strips–drumstick group than to hot wings. Hot wings diverged earliest from the other chicken products and are therefore the most distantly related item in this tree.
+
+This phylogenetic tree is also **non-ultrametric**, meaning that the leaves are not all the same distance from the root. For example, the path from the root to hot wings is much longer than the path to drumstick. 
 
 </details>
 
 
 ## Exercise 2
 
-Interpret:
+Draw the following five-taxon phylogenetic tree and answer following three questions:
 
 ```text
-((Human,Chimpanzee),Gorilla);
+((((Cat:0.8,Dog:0.8):0.6,Horse:1.4):0.7,Cow:2.1):0.5,Chicken:2.6);
 ```
+1. Which taxon diverged earliest?
+2. What is the branch length connecting the Cat–Dog ancestor to the most recent common ancestor of Horse-Cat-Dog?
+3. What is the total root-to-leaf distance for Cat?
 
 <details>
 <summary><strong>See Answer</strong></summary>
 
-Humans and chimpanzees are the most closely related taxa
-in the tree because they share the most recent common
-ancestor. Gorilla diverged earlier from the lineage leading
-to humans and chimpanzees.
+1. The taxon that diverged earliest is `Chicken`, because it branches off first from the rest of the taxa.
+
+2. The branch length connecting the Cat–Dog ancestor to the most recent common ancestor of Horse-Cat-Dog is `0.6`.
+
+3. The total root-to-leaf distance for Cat is:
+
+```text
+0.8 + 0.6 + 0.7 + 0.5 = 2.6
+```
+
+Therefore, the total root-to-leaf distance for Cat is `2.6`.
 
 </details>
 
