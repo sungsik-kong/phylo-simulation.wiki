@@ -36,9 +36,7 @@ Phylogenetic trees can also be viewed as computer science objects. Mathematicall
 
 ## The Newick Format
 
-<div align="center">
 <img src="https://raw.githubusercontent.com/sungsik-kong/phylo-simulation/13d8bbbb4a15693f70cbdcb410de00c596bae5e8/Figures/newick-2024.jpeg" width="600">
-</div>
 
 One of the most common ways to store and exchange phylogenetic trees is the **Newick format**, a compact text-based representation of tree structure. In the Newick format, parentheses indicate grouping relationships among taxa. For example,
 
