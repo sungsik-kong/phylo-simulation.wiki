@@ -31,6 +31,8 @@ A **branch** (or an **edge**) is the connection between nodes in the tree and re
 
 Phylogenetic trees can also be viewed as computer science objects. Mathematically, they are graphs, while computationally they are recursive and hierarchical data structures. In practice, phylogenetic trees are often represented using adjacency lists, parent-child relationships, or node-edge object structures.
 
+## The Newick Format
+
 One of the most common ways to store and exchange phylogenetic trees is the **Newick format**, a compact text-based representation of tree structure. In the Newick format, parentheses indicate grouping relationships among taxa. For example,
 
 ```text
@@ -48,37 +50,17 @@ represents a tree in which humans and chimpanzees share a more recent common anc
 ```
 ---
 
-# 6. Newick Syntax
+The Newick format uses a simple syntax to represent phylogenetic tree structure. Parentheses `()` define groups of related taxa, commas `,` separate sibling taxa or clades within a group, and a semicolon `;` marks the end of the tree description.
 
-## Parentheses `()`
-
-Define groups.
-
-## Commas `,`
-
-Separate siblings.
-
-## Semicolon `;`
-
-Ends the tree.
-
----
-
-# 7. Branch Lengths
-
-Example:
+Branch lengths in the Newick format are specified using a colon `:` followed by a numerical value. For example,
 
 ```text
 ((Human:0.1,Chimpanzee:0.1):0.2,Gorilla:0.3);
 ```
 
-Interpretation:
+indicates that the branches leading to Human and Chimpanzee each have length `0.1`, while the ancestral branch connecting their common ancestor has length `0.2`. The Gorilla branch has length `0.3`. Depending on the analysis, branch lengths may represent evolutionary time, amount of genetic change, or genetic distance.
 
-- Human branch = 0.1
-- Chimpanzee branch = 0.1
-- Ancestor branch = 0.2
-
-# Quick Exercises
+# 3. Exercises
 
 ## Exercise 1
 
@@ -87,6 +69,22 @@ Draw the tree:
 ```text
 ((A,B),C);
 ```
+
+<details>
+<summary><strong>See Answer</strong></summary>
+
+```text
+      +-- A
+   +--|
+   |  +-- B
+---|
+   +-- C
+```
+
+This tree indicates that A and B share a more recent
+common ancestor with each other than either does with C.
+
+</details>
 
 ---
 
@@ -98,25 +96,24 @@ Interpret:
 ((Human,Chimpanzee),Gorilla);
 ```
 
+<details>
+<summary><strong>See Answer</strong></summary>
 
+Humans and chimpanzees are the most closely related taxa
+in the tree because they share the most recent common
+ancestor. Gorilla diverged earlier from the lineage leading
+to humans and chimpanzees.
 
-# 8. (Optional) Extended Newick
+</details>
 
-Standard trees assume strictly branching evolution.
+# 3. (Optional) Extended Newick
 
-But biology may involve:
+Standard phylogenetic trees assume strictly branching patterns of evolution. However, real biological evolution may also involve processes such as hybridization, introgression, and horizontal gene transfer. In these situations, evolutionary history is better represented using phylogenetic networks rather than strict trees.
 
-- hybridization
-- introgression
-- horizontal gene transfer
-
-This requires phylogenetic networks.
+One extension of the Newick format used for representing networks is the Extended Newick format. For example,
 
 ```text
 ((A,(B)#H1),(#H1,C));
 ```
 
-`#H1` is a hybrid node reused multiple times.
-
-This creates a network instead of a strict tree.
-
+contains the hybrid node `#H1`, which appears multiple times in the representation. Reusing the same node in different parts of the structure creates a network rather than a purely branching tree.
