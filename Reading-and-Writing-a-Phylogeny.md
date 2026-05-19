@@ -24,7 +24,7 @@ Phylogenetic trees can also be viewed as computer science objects. Mathematicall
 
 ## The Newick Format
 
-<img src="https://raw.githubusercontent.com/sungsik-kong/phylo-simulation/13d8bbbb4a15693f70cbdcb410de00c596bae5e8/Figures/newick-2024.jpeg" width="600">
+<img src="https://github.com/sungsik-kong/phylo-simulation/blob/554adbe5de8b349a7e952a9a97bffe851c4d23a6/Figures/newick.jpg" width="600">
 
 One of the most common ways to store and exchange phylogenetic trees is the **Newick format**, a compact text-based representation of tree structure. In the Newick format, parentheses indicate grouping relationships among taxa. For example,
 
@@ -43,17 +43,36 @@ represents a tree in which humans and chimpanzees share a more recent common anc
        +---|
            +-- Chimpanzee
 ```
-
-
 The Newick format uses a simple syntax to represent phylogenetic tree structure. Parentheses `()` define groups of related taxa, commas `,` separate sibling taxa or clades within a group, and a semicolon `;` marks the end of the tree description.
 
 Branch lengths in the Newick format are specified using a colon `:` followed by a numerical value. For example,
 
 ```text
-((Human:0.1,Chimpanzee:0.1):0.2,Gorilla:0.3);
+(Orangutan:4.0,(Gorilla:2.0,(Human:1.0,Chimpanzee:1.0):1.0):2.0);
 ```
 
-indicates that the branches leading to Human and Chimpanzee each have length `0.1`, while the ancestral branch connecting their common ancestor has length `0.2`. The Gorilla branch has length `0.3`. Depending on the analysis, branch lengths may represent evolutionary time, amount of genetic change, or genetic distance.
+indicates that the branches leading to Human and Chimpanzee each have length `1.0`, while the ancestral branch connecting their common ancestor has length `1.0`. The Gorilla branch has length `2.0`, and the Orangutan branch has length `4.0`. The deeper ancestral branch connecting the Human–Chimpanzee–Gorilla clade to Orangutan has length `2.0`. Depending on the analysis, branch lengths may represent evolutionary time, amount of genetic change, or genetic distance.
+
+An **ultrametric** tree is a phylogenetic tree in which all leaves are the same distance from the root. In other words, every lineage has evolved for the same total amount of time from the common ancestor to the present. Sometimes a tree may not be ultrametric. This can happen when leaves are sampled at different points in time, as in datasets that include fossils or viruses sampled in different years.
+
+For example:
+
+```text
+   +---- Fossil A
+---|
+   |   +------ Gorilla
+   +---|
+       |   +-- Human
+       +---|
+           +- Fossil B
+```
+In this case, the leaves do not all end at the same time point. Therefore, the tree is non-ultrametric, and the branch lengths from the root to each leaf may be different.
+
+The corresponding Newick string might look something like this:
+```text
+((Fossil_A:1.0,(Gorilla:3.0,(Human:1.0,Fossil_B:0.5):1.0):1.0):1.0);
+```
+Here, different terminal branches have different lengths because the sampled taxa do not all represent the same time point.
 
 ## (Optional) Extended Newick
 
@@ -73,9 +92,8 @@ contains the hybrid node `#H1`, which appears multiple times in the representati
 
 Draw the tree:
 
-```text
-((A,B),C);
-```
+<img src="https://raw.githubusercontent.com/sungsik-kong/phylo-simulation/043b2184eb79df6ca99d29ef98830916d10dd4d4/Figures/chicken-tree.png" width="600">
+
 
 <details>
 <summary><strong>See Answer</strong></summary>
