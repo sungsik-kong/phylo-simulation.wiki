@@ -1,55 +1,23 @@
 # Coalescent Thinking
-##From Species Trees to Gene Trees
 
-# 1. The Big Idea
+## From Species Trees to Gene Trees
+A species tree represents the evolutionary history of species. However, genes within those species also have their own evolutionary histories, known as **gene trees**. Importantly, gene trees do not always match the species tree, and the coalescent process helps explain why these differences occur.
 
-A species tree represents the history of species.
+In coalescent theory, we often think backward in time. Rather than asking how species split into descendant species, we instead ask where present-day gene copies originated. As genetic lineages are traced backward through ancestral populations, they eventually merge into common ancestors. This merging process is called **coalescence**.
 
-But genes inside those species also have their own histories.
-
-These histories are called **gene trees**.
-
-Importantly:
-
-> Gene trees do not always match the species tree.
-
-The coalescent process helps explain why.
-
----
-
-# 2. Looking Backward in Time
-
-In phylogenetics, we often think backward in time.
-
-Instead of asking:
-
-> "How did species split?"
-
-we ask:
-
-> "Where did these gene copies come from?"
-
-As we trace lineages backward, they eventually merge into common ancestors.
-
-This merging process is called **coalescence**.
-
----
-
-# 3. Species Tree vs Gene Tree
-
-Example species tree:
+For example, consider the following species tree:
 
 ```text
 ((Human,Chimpanzee),Gorilla);
 ```
 
-Expected gene tree:
+One might expect genes to follow the same evolutionary history:
 
 ```text
 ((Human,Chimpanzee),Gorilla);
 ```
 
-But another gene may produce:
+However, another gene may instead produce a different gene tree, such as:
 
 ```text
 ((Human,Gorilla),Chimpanzee);
@@ -61,61 +29,12 @@ or
 ((Chimpanzee,Gorilla),Human);
 ```
 
-This happens because ancestral populations may contain multiple genetic lineages simultaneously.
+These differences occur because ancestral populations may simultaneously contain multiple genetic lineages, and the genealogical history of a particular gene is influenced by random ancestry patterns.
 
----
+## Gene tree-Species tree conflict
 
-# 4. Incomplete Lineage Sorting (ILS)
+When gene trees differ from the species tree due to these stochastic ancestral processes, the phenomenon is called **Incomplete Lineage Sorting (ILS)**. ILS is especially common when speciation events occur rapidly in succession, leaving little time for genetic lineages to coalesce within ancestral populations before additional speciation events occur.
 
-When gene trees differ from the species tree due to random ancestry patterns, this is called:
+This has important implications for phylogenetic inference. Different genes may support different evolutionary histories, meaning that a single gene tree is often insufficient for accurately reconstructing species relationships. As a result, modern phylogenetics increasingly relies on genome-scale datasets and statistical models that jointly consider species trees, gene trees, and coalescent processes.
 
-## Incomplete Lineage Sorting (ILS)
-
-ILS is very common when speciation events happen rapidly.
-
----
-
-# 5. Why This Matters
-
-Different genes may support different evolutionary histories.
-
-Therefore:
-
-- one gene tree is often insufficient
-- genome-scale data is important
-- statistical models are needed
-
-Modern phylogenetics often models:
-
-- species trees
-- gene trees
-- coalescent processes
-
-together.
-
----
-
-# Activity: Simulating Coalescence with Students
-
-## Goal
-
-Understand how lineages merge backward in time.
-
-# ACTIVITY GOES HERE
-
-# Discussion Questions
-
-- Would repeating the activity produce the same tree?
-- Why or why not?
-- How could this differ from the species tree?
-- What happens if speciation events occur very rapidly?
-
----
-
-# Key Takeaway
-
-The coalescent process explains why:
-
-- genes have different histories
-- gene trees vary across the genome
-- phylogenetics is fundamentally probabilistic
+## Excercise
