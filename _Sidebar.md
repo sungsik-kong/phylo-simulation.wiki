@@ -3,7 +3,7 @@
 - [Preliminaries](preliminaries)
 
 ### Background
-- [How to Read and Write a Phylogeny](phylogeny-read-and-write)
+- [How to Read and Write a Phylogeny](reading-and-writing-a-phylogeny)
 - [Speciation and Extinction Rates](speciation-and-extinction-rates)
 - [Coalescent Thinking](coalescent-thinking)
 - [Sequence Evolution](sequence-evolution)
