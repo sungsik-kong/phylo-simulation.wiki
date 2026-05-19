@@ -26,47 +26,26 @@ An **internal node** represents an ancestral population or ancestral species fro
 
 A **branch** (or an **edge**) is the connection between nodes in the tree and represents an evolutionary lineage. The **branch length** may represent different quantities depending on the analysis, such as evolutionary time, the amount of mutation, or genetic distance.
 
----
+
 # 2. Writing a Phylogenetic Tree
 
-# 4. Trees as Computer Science Objects
+Phylogenetic trees can also be viewed as computer science objects. Mathematically, they are graphs, while computationally they are recursive and hierarchical data structures. In practice, phylogenetic trees are often represented using adjacency lists, parent-child relationships, or node-edge object structures.
 
-Phylogenetic trees can also be viewed as computer science objects. Mathematically, they are graphs, while computationally they are recursive and hierarchical data structures. In practice, phylogenetic trees are commonly represented using adjacency lists, parent-child relationships, or node-edge object structures.
-
-Phylogenetic trees are basically:
-
-- graphs
-- recursive structures
-- hierarchical data structures
-
-Common representations:
-
-- adjacency lists
-- parent-child structures
-- node-edge objects
-
----
-
-# 5. Newick Format
-
-The standard text format for phylogenetic trees.
-
-Example:
+One of the most common ways to store and exchange phylogenetic trees is the **Newick format**, a compact text-based representation of tree structure. In the Newick format, parentheses indicate grouping relationships among taxa. For example,
 
 ```text
 ((Human,Chimpanzee),Gorilla);
 ```
 
-Equivalent tree:
+represents a tree in which humans and chimpanzees share a more recent common ancestor with each other than either does with gorillas. This corresponds to the following tree structure:
 
 ```text
-        ┌── Human
-    ┌───┤
-    │   └── Chimpanzee
-────┤
-    └── Gorilla
+        +-- Human
+    +---|
+    |   +-- Chimpanzee
+----|
+    +------ Gorilla
 ```
-
 ---
 
 # 6. Newick Syntax
