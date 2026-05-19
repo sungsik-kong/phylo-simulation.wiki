@@ -5,18 +5,6 @@ Phylogenetics is the **study of evolutionary relationships**. Usually, we repres
 ## Example Phylogenetic Tree
 <img src="https://github.com/sungsik-kong/phylo-simulation/blob/087f817dabe8d320ef9bf70230cc3ef533708a9a/Figures/paabo-nature-2023.jpg?raw=true" width="500"> (Pääbo, 2003)
 
-<!--
-```text
-   +---------- Orangutan
----|
-   |   +------ Gorilla
-   +---|
-       |   +-- Human
-       +---|
-           +-- Chimpanzee
-```
--->
-
 This phylogenetic tree suggests that humans and chimpanzees share the most recent common ancestor and are therefore the most closely related among the four taxa shown. In this representation, evolutionary time flows from the **root** (on the bottom) toward the **leaves** (on the top), with branching events representing divergence of lineages through time. So, Gorilla diverged earlier from the lineage leading to humans and chimpanzees, while orangutan diverged even earlier, making it the most distantly related species in this tree.
 
 ### Basic Terminology
@@ -41,19 +29,21 @@ Phylogenetic trees can also be viewed as computer science objects. Mathematicall
 One of the most common ways to store and exchange phylogenetic trees is the **Newick format**, a compact text-based representation of tree structure. In the Newick format, parentheses indicate grouping relationships among taxa. For example,
 
 ```text
-((Human,Chimpanzee),Gorilla);
+(((Human,Chimpanzee),Gorilla),Orangutan);
 ```
 
 represents a tree in which humans and chimpanzees share a more recent common ancestor with each other than either does with gorillas. This corresponds to the following tree structure:
 
 ```text
-        +-- Human
-    +---|
-    |   +-- Chimpanzee
-----|
-    +------ Gorilla
+   +---------- Orangutan
+---|
+   |   +------ Gorilla
+   +---|
+       |   +-- Human
+       +---|
+           +-- Chimpanzee
 ```
----
+
 
 The Newick format uses a simple syntax to represent phylogenetic tree structure. Parentheses `()` define groups of related taxa, commas `,` separate sibling taxa or clades within a group, and a semicolon `;` marks the end of the tree description.
 
