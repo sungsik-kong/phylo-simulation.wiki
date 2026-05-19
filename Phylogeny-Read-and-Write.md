@@ -1,21 +1,8 @@
 # 1. What is Phylogenetics?
 
-Phylogenetics is the study of evolutionary relationships. Usually, we represent these relationships using phylogenetic trees. A phylogenetic tree is a branching diagram that represents the inferred evolutionary relationships among a set of organisms, genes, species, languages, cultures, or other entities that change over time.
+Phylogenetics is the **study of evolutionary relationships**. Usually, we represent these relationships using phylogenetic trees. A _phylogenetic tree_ is a branching diagram that represents the inferred evolutionary relationships among a set of organisms, genes, species, languages, cultures, or other entities that change over time. Sometimes, _phylogenetic networks_ are used to capture complex evolutionary histories that cannot be adequately represented by trees, such as hybridization.
 
-- trees
-- networks
-
-Examples of entities:
-
-- species
-- genes
-- viruses
-- languages
-- cultures
-
----
-
-# 2. Example Phylogenetic Tree
+## Example Phylogenetic Tree
 
 ```text
    ┌────────── Orangutan
@@ -27,11 +14,7 @@ Examples of entities:
            └── Chimpanzee
 ```
 
-Interpretation:
-
-- Human and chimpanzee are closely related
-- Gorilla diverged earlier
-- Orangutan diverged even earlier
+This phylogenetic tree suggests that humans and chimpanzees share the most recent common ancestor and are therefore the most closely related among the four taxa shown. In this representation, evolutionary time flows from the **root**(on the left) toward the **leaves** (on the right), with branching events representing divergence of lineages through time. So, Gorilla diverged earlier from the lineage leading to humans and chimpanzees, while orangutan diverged even earlier, making it the most distantly related species in this tree.
 
 ---
 
