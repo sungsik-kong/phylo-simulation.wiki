@@ -60,6 +60,18 @@ Branch lengths in the Newick format are specified using a colon `:` followed by 
 
 indicates that the branches leading to Human and Chimpanzee each have length `0.1`, while the ancestral branch connecting their common ancestor has length `0.2`. The Gorilla branch has length `0.3`. Depending on the analysis, branch lengths may represent evolutionary time, amount of genetic change, or genetic distance.
 
+## (Optional) Extended Newick
+
+Standard phylogenetic trees assume strictly branching patterns of evolution. However, real biological evolution may also involve processes such as hybridization, introgression, and horizontal gene transfer. In these situations, evolutionary history is better represented using phylogenetic networks rather than strict trees.
+
+One extension of the Newick format used for representing networks is the Extended Newick format. For example,
+
+```text
+((A,(B)#H1),(#H1,C));
+```
+
+contains the hybrid node `#H1`, which appears multiple times in the representation. Reusing the same node in different parts of the structure creates a network rather than a purely branching tree.
+
 # 3. Exercises
 
 ## Exercise 1
@@ -86,7 +98,6 @@ common ancestor with each other than either does with C.
 
 </details>
 
----
 
 ## Exercise 2
 
@@ -106,14 +117,4 @@ to humans and chimpanzees.
 
 </details>
 
-# 3. (Optional) Extended Newick
 
-Standard phylogenetic trees assume strictly branching patterns of evolution. However, real biological evolution may also involve processes such as hybridization, introgression, and horizontal gene transfer. In these situations, evolutionary history is better represented using phylogenetic networks rather than strict trees.
-
-One extension of the Newick format used for representing networks is the Extended Newick format. For example,
-
-```text
-((A,(B)#H1),(#H1,C));
-```
-
-contains the hybrid node `#H1`, which appears multiple times in the representation. Reusing the same node in different parts of the structure creates a network rather than a purely branching tree.
