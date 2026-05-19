@@ -1,6 +1,4 @@
-# Coalescent Thinking
-
-## From Species Trees to Gene Trees
+# 1. From Species Trees to Gene Trees
 A species tree represents the evolutionary history of species. However, genes within those species also have their own evolutionary histories, known as **gene trees**. Importantly, gene trees do not always match the species tree, and the coalescent process helps explain why these differences occur.
 
 In coalescent theory, we often think backward in time. Rather than asking how species split into descendant species, we instead ask where present-day gene copies originated. As genetic lineages are traced backward through ancestral populations, they eventually merge into common ancestors. This merging process is called **coalescence**.
@@ -31,7 +29,7 @@ or
 
 These differences occur because ancestral populations may simultaneously contain multiple genetic lineages, and the genealogical history of a particular gene is influenced by random ancestry patterns like random survival or loss of ancestral alleles or genetic drift.
 
-## Gene tree-Species tree conflict
+# 2. Gene tree-Species tree conflict
 
 When gene trees differ from the species tree due to these stochastic ancestral processes, the phenomenon is called **Incomplete Lineage Sorting (ILS)**. ILS is especially common when speciation events occur rapidly in succession, leaving little time for genetic lineages to coalesce within ancestral populations before additional speciation events occur.
 
@@ -39,4 +37,4 @@ This has important implications for phylogenetic inference. Different genes may 
 
 Importantly, discordance among gene trees is not caused only by ILS. Non-tree-like evolutionary processes can also produce conflicting genealogical histories. Examples include hybridization, introgression, and horizontal gene transfer, all of which involve genetic exchange between distinct evolutionary lineages. In such cases, different parts of the genome may trace back through different evolutionary pathways, making the overall history better represented by a phylogenetic network rather than a strictly branching tree.
 
-## Excercise
+# 3. Excercise
