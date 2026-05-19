@@ -5,49 +5,26 @@ Phylogenetics is the **study of evolutionary relationships**. Usually, we repres
 ## Example Phylogenetic Tree
 
 ```text
-   ┌────────── Orangutan
-───┤
-   │   ┌────── Gorilla
-   └───┤
-       │   ┌── Human
-       └───┤
-           └── Chimpanzee
+   +---------- Orangutan
+---|
+   |   +------ Gorilla
+   +---|
+       |   +-- Human
+       +---|
+           +-- Chimpanzee
 ```
 
-This phylogenetic tree suggests that humans and chimpanzees share the most recent common ancestor and are therefore the most closely related among the four taxa shown. In this representation, evolutionary time flows from the **root**(on the left) toward the **leaves** (on the right), with branching events representing divergence of lineages through time. So, Gorilla diverged earlier from the lineage leading to humans and chimpanzees, while orangutan diverged even earlier, making it the most distantly related species in this tree.
+This phylogenetic tree suggests that humans and chimpanzees share the most recent common ancestor and are therefore the most closely related among the four taxa shown. In this representation, evolutionary time flows from the **root** (on the left) toward the **leaves** (on the right), with branching events representing divergence of lineages through time. So, Gorilla diverged earlier from the lineage leading to humans and chimpanzees, while orangutan diverged even earlier, making it the most distantly related species in this tree.
 
----
+### Basic Terminology
 
-# 3. Basic Terminology
+The **root** of a phylogenetic tree represents the common ancestor of all taxa shown in the tree. Evolutionary time is typically interpreted as flowing from the root toward the leaves.
 
-## Root
+The **leaves** (or **tips**) correspond to the observed taxa, such as present-day species, individuals, or genetic sequences. For example, “Human” and “Gorilla” would each appear as leaves in a phylogenetic tree.
 
-The ancestor of all taxa in the tree.
+An **internal node** represents an ancestral population or ancestral species from which descendant lineages diverged. It is also interpreted as a speciation event.
 
-## Leaf / Tip
-
-Observed species or sequences.
-
-Examples:
-
-- Human
-- Gorilla
-
-## Internal Node
-
-Represents ancestral populations/species.
-
-## Edge / Branch
-
-Connection between nodes.
-
-## Branch Length
-
-May represent:
-
-- evolutionary time
-- mutation amount
-- genetic distance
+A **branch** (or an **edge**) is the connection between nodes in the tree and represents an evolutionary lineage. The **branch length** may represent different quantities depending on the analysis, such as evolutionary time, the amount of mutation, or genetic distance.
 
 ---
 
