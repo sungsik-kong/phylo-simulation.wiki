@@ -9,5 +9,5 @@
 - [Sequence Evolution](sequence-evolution)
 
 ### Hands-On Activities
-- [Activity 1: Species Trees and Gene Trees](Activity-1:-Species-Trees-and-Gene-Trees)
+- [Activity 1: Species Trees and Gene Trees](activity-1)
 - [Activity 2](activity-2)
