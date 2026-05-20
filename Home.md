@@ -1,7 +1,7 @@
 https://www.overleaf.com/project/6a0682c5e64329088c9d6700
 
 # **ISMB 2026 Tutorial IP4**  🌳🧬 
-> *Generating Realistic Synthetic Biological Data Using Phylogenetics*
+## *Generating Realistic Synthetic Biological Data Using Phylogenetics*
 
 ---
 
@@ -26,8 +26,7 @@ Saitama, Japan
 
 ### Max Hill
 Temporary Assistant Professor  
-Department of Mathematics  
-University of Hawai‘i at Mānoa  
+Department of Mathematics, University of Hawai‘i at Mānoa  
 Hawai‘i, USA
 
 ---
