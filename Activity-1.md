@@ -1,215 +1,314 @@
 # Activity 1: Species Trees and Gene Trees
 
-> ## Goal
->
-> In this activity, we will simulate and compare:
->
-> 1. Species trees under different evolutionary models
-> 2. Gene trees evolving inside a species tree
-> 3. How gene tree variation reflects incomplete lineage sorting
+ ## Goal
 
-# Required Software
+ In this activity, we will simulate and compare:
+ 1. Species trees under different evolutionary models
+ 2. Gene trees evolving inside a species tree
+ 3. How gene tree variation reflects incomplete lineage sorting
 
 ## Required Software
 
-Detailed installation instructions are available on the **Preliminary** page.
+Detailed installation instructions are available on the [Preliminary](Preliminary) page.
 
-| Software | Purpose |
-|---|---|
-| `phytools` | Species tree simulation and visualization |
-| `ape` | Reading, writing, and manipulating phylogenetic trees |
-| `ms` | Coalescent and gene tree simulation |
-| `DensiTree` | Visualizing many gene trees simultaneously |
+| Software | Type | Purpose |
+|---|---|---|
+| `phytools` | R package | Species tree simulation and visualization |
+| `ape` | R package | Reading, writing, and manipulating phylogenetic trees |
+| `ms` | Command-line software | Coalescent and gene tree simulation |
+| `DensiTree` | Standalone software | Visualizing many gene trees simultaneously |
 
 
 ---
 
 # 1. Species Tree Simulation
 
-## 1a. Birth-only model: Yule process
+## 1.1. Birth-only model: Yule process
 
-The Yule model is a pure-birth model.
+The **Yule process** is a simple stochastic model of species evolution in which lineages split through speciation events over time, but extinction is not allowed. In this model, each lineage independently gives rise to a new descendant lineage at a constant speciation rate. As time progresses, the number of lineages increases through repeated branching events.
 
-- Lineages can split
-- Lineages do not go extinct
+Because only branching events occur and extinction is excluded, the Yule process is also called a **pure-birth model**. The Yule process is one of the most widely used models for simulating species trees in phylogenetics because it provides a simple mathematical description of diversification over evolutionary time. Although real evolutionary histories often include extinction and changing diversification rates, the Yule model serves as a useful starting point for understanding how phylogenetic trees are generated and how branching patterns emerge.
 
-### R script
+In the script below, we simulate a species tree under the Yule (pure-birth) model using the R package `phytools`. First, we load the required R packages for phylogenetic analysis and tree manipulation. We set a random seed because the tree simulation is stochastic. It ensures that the same simulated tree is generated each time the script is run with the same seed, making the analysis reproducible. Next, we simulate a species tree with 10 species `(n = 10)` under a constant speciation rate `(b = 1.0)` and no extinction `(d = 0.0)`. The simulated tree is stored as an R object. Finally, we visualize the tree, add a figure title, and save the tree to a Newick file so it can be used in other phylogenetic software.
 
 ```r
+# Load packages for phylogenetic analysis and tree manipulation
 library(phytools)
 library(ape)
 
+# Set random seed for reproducibility
 set.seed(1)
 
+# Simulate a species tree under the Yule (pure-birth) model
 species_tree_yule <- pbtree(
-  b = 1.0,
-  d = 0.0,
-  n = 10
+  b = 1.0,   # speciation rate
+  d = 0.0,   # extinction rate
+  n = 10     # number of species (tips)
 )
 
+# Plot the simulated tree
 plot(species_tree_yule)
+
+# Add a title to the figure
 title("Species tree under a Yule model")
 
-write.tree(species_tree_yule, file = "species_tree_yule.tre")
-
-species_tree_yule
-```
-
----
-
-## 1b. Birth-death model
-
-Now allow extinction.
-
-### R script
-
-```r
-set.seed(2)
-
-species_tree_birth_death <- pbtree(
-  b = 1.0,
-  d = 0.5,
-  n = 10
+# Write the tree to a Newick file
+write.tree(
+  species_tree_yule,
+  file = "species_tree_yule.tre"
 )
 
+# Print the tree in the R console
+species_tree_yule
+```
+<details>
+<summary><span style="color:#1f6feb;"><strong>Example output</strong></span></summary>
+
+<br>
+
+![](https://github.com/sungsik-kong/phylo-simulation/blob/ef52fe311a5778f71b4d3e900b1fbfeb3dbc9dda/Figures/activity1a.png)
+
+</details>
+
+## Exercise
+
+1. Fix `b = 1.0` and change `n = 10` to `n = 30`.
+   - How does the simulated tree differ from the original tree?
+   - Is the larger tree easier or harder to interpret visually?
+
+<details>
+<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
+
+- When `n` is increased from `10` to `30`, the simulated tree contains more species (tips) and becomes larger and more complex.
+
+- The larger tree usually has:
+  1. more branching events
+  2. more internal nodes
+  3. a denser visual appearance
+
+- As the number of species increases, the tree often becomes harder to interpret visually because more branches and labels must be displayed.
+
+</details>
+
+
+2. Changing the speciation rate `b` from `1.0` to `0.2` and then to `2.0`.
+   - How does changing the speciation rate affect the topology of the tree?
+   - Which simulation produces more recent branching events?
+
+<details>
+<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
+
+- Lower speciation rates (for example, `b = 0.2`) tend to produce trees with fewer recent branching events and longer branches.
+
+- Higher speciation rates (for example, `b = 2.0`) tend to produce trees with more frequent branching events and shorter intervals between speciation events.
+
+- The simulation with the higher speciation rate (`b = 2.0`) usually produces more recent branching events.
+</details>
+
+
+
+## 1.2. Birth-death model
+
+The **birth-death model** extends the Yule process by allowing both speciation and extinction events. In this model, lineages can split into new descendant lineages through speciation, but they can also disappear through extinction. Because both speciation and extinction occur, the birth-death model is often considered a more realistic model of macroevolution than the pure-birth Yule process as extinction can strongly influence the shape, balance, and branching patterns of phylogenetic trees.
+
+In the script below, we simulate a species tree under a birth-death model. We again set a random seed to ensure reproducibility. Next, we simulate a species tree with 10 species `(n = 10)` under a constant speciation rate `(b = 1.0)` and a nonzero extinction rate `(d = 0.2)`. The simulated tree is then visualized, labeled, and written to a Newick file for use in other phylogenetic software.
+
+```r
+# Set random seed for reproducibility
+set.seed(2)
+
+# Simulate a species tree under a birth-death model
+species_tree_birth_death <- pbtree(
+  b = 1.0,   # speciation rate
+  d = 0.2,   # extinction rate
+  n = 10     # number of species (tips)
+)
+
+# Plot the simulated tree
 plot(species_tree_birth_death)
+
+# Add a title to the figure
 title("Species tree under a birth-death model")
 
+# Write the tree to a Newick file
 write.tree(
   species_tree_birth_death,
   file = "species_tree_birth_death.tre"
 )
 
+# Print the tree in the R console
 species_tree_birth_death
 ```
 
-### Questions
+<details>
+<summary><span style="color:#1f6feb;"><strong>Example output</strong></span></summary>
 
-1. How does extinction change the tree shape?
-2. Does the tree become more balanced or imbalanced?
+<br>
 
----
+![](https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/activity1b.png)
 
-## 1c. Long and short time scales
+</details>
 
-### R script
+In a birth-death simulation, `n = 10` means that the process stops when there are 10 **extant taxa**, or 10 lineages alive at the present time. However, because extinction is allowed, some lineages may have existed in the past and then gone extinct before the present. Therefore, the full simulated tree can contain more than 10 tips if extinct lineages are also shown. To focus only on the species alive at the present, we can remove extinct lineages and plot only the extant taxa adding `extant.only=TRUE` option (as shown below) when running `pbtree()` from `phytools`.
 
 ```r
-set.seed(3)
-
-tree_short_time <- pbtree(
-  b = 1.0,
-  d = 0.0,
-  t = 1
+# Simulate a species tree under a birth-death model and only retain the extant taxa
+species_tree_birth_death <- pbtree(
+  b = 1.0,   # speciation rate
+  d = 0.2,   # extinction rate
+  n = 10,     # number of species (tips)
+  extant.only=TRUE
 )
-
-tree_long_time <- pbtree(
-  b = 1.0,
-  d = 0.0,
-  t = 5
-)
-
-par(mfrow = c(1, 2))
-
-plot(tree_short_time, main = "Short time")
-plot(tree_long_time, main = "Long time")
-
-par(mfrow = c(1, 1))
 ```
+<details>
+<summary><span style="color:#1f6feb;"><strong>Example output</strong></span></summary>
 
-### Compare tree depths
+<br>
 
-```r
-max(nodeHeights(tree_short_time))
-max(nodeHeights(tree_long_time))
-```
+![](https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/activity1bb.png)
 
-### Questions
+</details>
 
-1. Which tree is deeper?
-2. Which tree has longer branches?
+## Exercise
 
----
+1. Fix `b = 1.0` and increase the extinction rate `d` from `0.2` to `0.5`.
+   - How does increasing extinction affect the shape of the tree?
+   - Does the tree appear more balanced or imbalanced?
 
-## 1d. Small and large number of species
+<details>
+<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
 
-### R script
+- Increasing the extinction rate generally produces trees with fewer surviving lineages and more uneven branching patterns.
 
-```r
-set.seed(4)
+- Higher extinction rates may create:
+  1. longer isolated branches
+  2. fewer recently diverged lineages
+  3. a more irregular tree structure
 
-tree_small_n <- pbtree(
-  b = 1.0,
-  d = 0.0,
-  n = 5
-)
+- The tree often appears more imbalanced because some lineages survive while others disappear through extinction.
 
-tree_large_n <- pbtree(
-  b = 1.0,
-  d = 0.0,
-  n = 30
-)
+- In some simulations, no tree may be produced because all lineages go extinct before reaching the target number of extant taxa.
 
-par(mfrow = c(1, 2))
+</details>
 
-plot(tree_small_n, main = "Small n = 5")
+2. Fix `d = 0.5` and increase the number of species from `n = 10` to `n = 30`.
+   - How does the larger tree compare to the original tree?
+   - Is the effect of extinction easier or harder to observe in larger trees?
 
-plot(
-  tree_large_n,
-  main = "Large n = 30",
-  cex = 0.5
-)
+<details>
+<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
 
-par(mfrow = c(1, 1))
-```
+- Increasing the number of species produces a larger and more complex tree with more branching events and internal nodes.
 
-### Questions
+- In larger trees, the effects of extinction are often easier to observe because differences in branch lengths and tree balance become more visually apparent.
 
-1. Which tree is easier to interpret?
-2. How does increasing `n` affect complexity?
+- However, larger trees can also become harder to interpret because of the increased number of branches and labels.
 
----
+</details>
 
-## 1e. Comparing species trees
 
-### R script
+## 1.3. Comparing species trees
+
+In this final species tree simulation, we compare several trees generated under different combinations of speciation rate `b` and extinction rate `d`. This allows us to see how changing diversification parameters can affect tree depth, branching patterns, and overall tree shape. Note because these simulations are stochastic, each tree is only one possible outcome under the chosen parameters. Even with the same values of `b`, `d`, and `n`, different runs can produce different tree shapes.
 
 ```r
+# Set random seed for reproducibility
 set.seed(5)
 
-tree1 <- pbtree(b = 0.5, d = 0.0, n = 10)
-tree2 <- pbtree(b = 1.0, d = 0.0, n = 10)
-tree3 <- pbtree(b = 1.0, d = 0.5, n = 10)
-tree4 <- pbtree(b = 2.0, d = 0.8, n = 10)
+# Simulate six species trees with different birth and death rates
+tree1 <- pbtree(b = 0.5, d = 0.2, n = 30)
+tree2 <- pbtree(b = 0.5, d = 0.5, n = 30)
+tree3 <- pbtree(b = 1.0, d = 0.2, n = 30)
+tree4 <- pbtree(b = 1.0, d = 0.5, n = 30)
+tree5 <- pbtree(b = 2.0, d = 0.2, n = 30)
+tree6 <- pbtree(b = 2.0, d = 0.5, n = 30)
 
-par(mfrow = c(2, 2))
+# Plot the six trees together
+par(mfrow = c(3, 2))
+plot(tree1, main = "b = 0.5, d = 0.2")
+plot(tree2, main = "b = 0.5, d = 0.5")
+plot(tree3, main = "b = 1.0, d = 0.2")
+plot(tree4, main = "b = 1.0, d = 0.5")
+plot(tree5, main = "b = 2.0, d = 0.2")
+plot(tree6, main = "b = 2.0, d = 0.5")
 
-plot(tree1, main = "b = 0.5, d = 0.0")
-plot(tree2, main = "b = 1.0, d = 0.0")
-plot(tree3, main = "b = 1.0, d = 0.5")
-plot(tree4, main = "b = 2.0, d = 0.8")
-
+# Reset plotting layout
 par(mfrow = c(1, 1))
-```
 
-### Compare tree depths
-
-```r
+# Compute tree depths
 tree_depths <- c(
   tree1 = max(nodeHeights(tree1)),
   tree2 = max(nodeHeights(tree2)),
   tree3 = max(nodeHeights(tree3)),
-  tree4 = max(nodeHeights(tree4))
+  tree4 = max(nodeHeights(tree4)),
+  tree5 = max(nodeHeights(tree5)),
+  tree6 = max(nodeHeights(tree6))
 )
 
-tree_depths
+# Plot tree depths
+plot(
+  1:6,
+  tree_depths,
+  xaxt = "n",
+  xlab = "Simulation",
+  ylab = "Tree depth",
+  main = "Comparison of Tree Depths"
+)
+
+axis(1, at = 1:6, labels = 1:6)
 ```
 
-### Questions
+<details>
+<summary><span style="color:#1f6feb;"><strong>Example output</strong></span></summary>
 
-1. Which tree is deepest?
-2. Which tree has the most recent speciation events?
-3. Does increasing speciation rate always produce the same tree shape?
+<br>
+
+![](https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/activity1e.png)
+
+</details>
+
+## Exercise
+
+1. Compare the six simulated trees.
+   - Which tree is deepest?
+   - How do different combinations of speciation rate `b` and extinction rate `d` affect tree shape?
+   - Does using the same parameters always produce the same tree shape?
+
+<details>
+<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
+
+- The deepest tree is the one with the largest value in `tree_depths`.
+
+- Trees with higher speciation rates often have more frequent branching events because lineages split more rapidly.
+
+- Trees with higher extinction rates may appear more irregular or imbalanced because some lineages disappear before the present.
+
+- The overall tree shape depends on the combination of speciation rate `b`, extinction rate `d`, and stochastic variation in the simulation.
+
+- Using the same parameters does not always produce the same tree shape unless the same random seed is used.
+
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ---
 
