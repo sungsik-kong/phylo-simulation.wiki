@@ -1,258 +1,144 @@
-### Install R packages
-
-```r
-install.packages("phytools")
-install.packages("ape")
-
-library(phytools)
-library(ape)
-```
-
-### Additional software
-
-```bash
-ms
-densitree
-```
-
-We will use:
-
-| Purpose | Software |
-|--|--|
-| Species tree simulation | `phytools` (R) |
-| Gene tree simulation | `ms` |
-| DNA sequence simulation | `seq-gen` |
-
-If time permits, we will also briefly introduce:
-
-- `SiPhyNetworks` (R)
-- `PhyloCoalSimulations` (Julia)
-
-for simulations involving **species networks** and **reticulate evolution**.
-
-
-
 # Preliminaries: Software Installation
 
-Before starting the workshop activities, please install the following software.
+Before starting the workshop activities, please install the required software below.
+
+| Software | Type | Purpose | Website |
+|---|---|---|---|
+| `RStudio` | Integrated development environment (IDE) | Running R scripts and visualizing results | [Link](https://posit.co/download/rstudio-desktop/) |
+| `ape` | R package | Reading, writing, and manipulating phylogenetic trees | [Link](https://cran.r-project.org/package=ape) |
+| `phytools` | R package | Species tree simulation and visualization | [Link](https://github.com/liamrevell/phytools) |
+| `ms` | Command-line software | Coalescent and gene tree simulation | [Link](http://home.uchicago.edu/rhudson1/source/mksamples.html) |
+| `DensiTree` | Standalone Java software | Visualizing many gene trees simultaneously | [Link](https://www.cs.auckland.ac.nz/~remco/DensiTree/DensiTree.html) |
+
 
 ---
 
-# 1. Install R
+# 1. Install R and RStudio
 
-R will be used to simulate and visualize species trees.
+RStudio will be used for species tree simulation, visualization, and running R scripts throughout the workshop. Although all analyses can be performed directly in R, we use RStudio because it provides a more convenient interface for writing scripts, viewing plots, organizing files, and running commands interactively.
 
-## Download R
+Download and install R and RStudio Desktop at:
 
-Download from:
-
-- https://cran.r-project.org/
-
-Choose your operating system:
-
-- Windows
-- macOS
-- Linux
-
-After installation, verify:
-
-```bash
-R --version
+```text
+https://posit.co/download/rstudio-desktop/
 ```
 
+After installation, open RStudio and run on `Console` tab:
+
+```r
+version
+```
+
+and you should see something like:
+```r
+> version
+               _                           
+platform       aarch64-apple-darwin20      
+arch           aarch64                     
+os             darwin20                    
+system         aarch64, darwin20           
+status                                     
+major          4                           
+minor          5.1                         
+year           2025                        
+month          06                          
+day            13                          
+svn rev        88306                       
+language       R                           
+version.string R version 4.5.1 (2025-06-13)
+nickname       Great Square Root      
+```
 ---
 
-# 2. Install RStudio (Recommended)
+# 2. Install Required R Packages
 
-RStudio provides a convenient interface for R.
-
-Download from:
-
-- https://posit.co/download/rstudio-desktop/
-
----
-
-# 3. Install Required R Packages
-
-Open R or RStudio and run:
+Open RStudio and run the following commands in the **Console** tab:
 
 ```r
 install.packages("phytools")
 install.packages("ape")
 ```
-
-Load the packages:
-
-```r
-library(phytools)
-library(ape)
-```
-
----
-
-# 4. Install `ms`
-
-`ms` is a coalescent simulator for generating gene trees.
-
-Original software:
-
-- Hudson RR. 2002. Generating samples under a Wright-Fisher neutral model.
-
----
-
-## macOS (Homebrew)
-
-```bash
-brew install ms
-```
-
----
-
-## Linux
-
-Ubuntu/Debian:
-
-```bash
-sudo apt install msms
-```
-
-If unavailable, compile manually:
-
-```bash
-wget https://home.uchicago.edu/~rhudson1/source/mksamples.html
-```
-
----
-
-## Windows
-
-Recommended approaches:
-
-- Windows Subsystem for Linux (WSL)
-- Git Bash
-- Docker
-
-Alternative:
-
-Download a precompiled executable if available.
-
----
-
-# 5. Verify `ms` Installation
-
-Run:
-
-```bash
-ms 4 2 -T
-```
-
-You should see output similar to:
-
-```text
-//
-((1,2),(3,4));
-
-//
-((1,3),(2,4));
-```
-
----
-
-# 6. Optional: Install Julia
-
-Julia is optional but useful for phylogenetic programming exercises.
-
-Download:
-
-- https://julialang.org/downloads/
-
-Verify installation:
-
-```bash
-julia --version
-```
-
----
-
-# 7. Optional Julia Packages
-
-Inside Julia:
-
-```julia
-using Pkg
-
-Pkg.add("PhyloNetworks")
-Pkg.add("Plots")
-```
-
----
-
-# 8. Recommended Workflow
-
-We recommend:
-
-- R / RStudio for species tree simulation
-- Terminal for running `ms`
-- GitHub for saving scripts and markdown notes
-
----
-
-# 9. Test Everything
-
-## Test R
-
-```r
-library(phytools)
-
-tree <- pbtree(n = 5)
-plotTree(tree)
-```
-
-A tree figure should appear.
-
----
-
-## Test `ms`
-
-```bash
-ms 4 3 -T
-```
-
-You should see several gene trees.
-
----
-
-# Troubleshooting
-
-## R package installation fails
-
-Try:
+If package installation fails, try:
 
 ```r
 install.packages("phytools", dependencies = TRUE)
+install.packages("ape", dependencies = TRUE)
+```
+
+After installation, load the packages:
+
+```r
+library(phytools)
+library(ape)
 ```
 
 ---
 
-## `ms` command not found
+# 3. Install `ms`
 
-This usually means:
+`ms` is a command-line coalescent simulator for generating gene trees.
 
-- `ms` was not installed
-- or it is not in your PATH
+Download `ms.tar.gz` by clicking the [LINK] to `ms.folder` from:
 
-Try:
+```text
+http://home.uchicago.edu/rhudson1/source/mksamples.html
+```
+
+Open Terminal and navigate to the download directory using `cd` and extract using:
 
 ```bash
-which ms
+tar -xvf ms.tar
+```
+To compile `ms`, navigate into the extracted folder:
+
+```bash
+cd msdir
 ```
 
-(macOS/Linux)
+And compile using:
+
+```bash
+gcc -o ms ms.c streec.c rand1.c -lm
+```
+
+If you want, move the executable into `/usr/local/bin` after compiling `ms` so you can run `ms` anywhere using:
+
+```bash
+sudo mv ms /usr/local/bin/
+```
+
+To verify installation, run:
+
+```bash
+./ms 4 3 -T
+```
+
+You should see simulated gene trees in Newick format printed.
 
 ---
+# 4. Install DensiTree
 
-# What We Will Do in the Workshop
+DensiTree will be used to visualize many gene trees simultaneously. Download `DensiTree.v3.1.0.jar` (as of May 2026) from:
 
-During the activity, we will:
+```text
+https://www.cs.auckland.ac.nz/~remco/DensiTree/DensiTree.html
+```
 
-paleobuddy is an R package for species birth-death simulation, complete with the possibility of generating phylogenetic trees and fossil records from the results.
+DensiTree requires Java 8. Make you have updated your Java. Run DensiTree:
+
+```bash
+java -jar DensiTree.v3.1.0.jar
+```
+
+If you receive a Java version error, install Java 17:
+
+```bash
+brew install openjdk@17
+```
+
+Then try:
+
+```bash
+/opt/homebrew/opt/openjdk@17/bin/java -jar DensiTree.v3.1.0.jar
+```
+If successful, a GUI window should appear.
