@@ -1,3 +1,19 @@
+### Install R packages
+
+```r
+install.packages("phytools")
+install.packages("ape")
+
+library(phytools)
+library(ape)
+```
+
+### Additional software
+
+```bash
+ms
+densitree
+```
 
 We will use:
 
