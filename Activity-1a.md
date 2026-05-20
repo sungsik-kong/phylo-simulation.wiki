@@ -7,18 +7,6 @@
  2. Gene trees evolving inside a species tree
  3. How gene tree variation reflects incomplete lineage sorting
 
-## Required Software
-
-Detailed installation instructions are available on the [Preliminary](Preliminary) page.
-
-| Software | Type | Purpose |
-|---|---|---|
-| `phytools` | R package | Species tree simulation and visualization |
-| `ape` | R package | Reading, writing, and manipulating phylogenetic trees |
-| `ms` | Command-line software | Coalescent and gene tree simulation |
-| `DensiTree` | Standalone software | Visualizing many gene trees simultaneously |
-
-
 ---
 
 # 1. Species Tree Simulation
