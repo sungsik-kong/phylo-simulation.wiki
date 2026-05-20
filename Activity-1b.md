@@ -1,22 +1,22 @@
-
-
 # 2. Gene Tree Simulation
 
-## Background
+Species trees describe the evolutionary history of populations or species. They represent the order and timing of speciation events through time. Gene trees, however, describe the ancestry of individual genes (or _orthologous genes_) sampled from those species. Because genes evolve within populations, the evolutionary history of a gene is not always identical to the history of the species themselves.
 
-Species trees describe the history of species.
+Due to the stochastic nature of the coalescent process, different genes can produce different evolutionary trees. As a result, gene trees may disagree with the species tree, a phenomenon known as **gene tree-species tree discordance**. Again, this discordance is especially common when internal branches in the species tree are short, ancestral populations are large, or incomplete lineage sorting occurs.
 
-Gene trees describe the ancestry of sampled genes inside those species.
+For the following gene tree simulations, let us use the species tree below for our activity. This species tree was generated in the previous section using a speciation rate `b = 1.0`, extinction rate `d = 0.2`, and `n = 5` extant species. The resulting species tree in Newick format is:
 
-Because of the coalescent process, gene trees may differ from the species tree.
+```text
+(((t4:0.624,t5:0.624):0.625,(t2:0.849,t3:0.849):0.400):0.655,t1:1.904);
+```
+<details>
+<summary><span style="color:#1f6feb;"><strong>Visualize</strong></span></summary>
 
-This is especially common when:
+<br>
 
-- internal branches are short
-- ancestral populations are large
-- incomplete lineage sorting occurs
+![](https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/activity2model.png)
 
----
+</details>
 
 ## 2a. Gene tree simulation 1: basic coalescent
 
