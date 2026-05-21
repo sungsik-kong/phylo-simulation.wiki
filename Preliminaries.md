@@ -1,3 +1,7 @@
+> **Note:** The installation instructions below are primarily written for **macOS** users.  
+> For **Windows** or other operating systems, please refer to the official developer websites linked below for platform-specific installation instructions.
+
+
 # Preliminaries: Software Installation
 
 Before starting the workshop activities, please install the required software below.
