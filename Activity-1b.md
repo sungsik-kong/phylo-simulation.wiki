@@ -82,7 +82,7 @@ In coalescent theory, branch lengths are typically scaled by effective populatio
 The following command simulates gene trees under the species tree above:
 
 ```bash
-ms 4 20 -T \
+ms 4 1000 -T \
 -I 4 1 1 1 1 \
 -ej 1 4 3 \
 -ej 2 3 2 \
@@ -92,7 +92,7 @@ ms 4 20 -T \
 This command means:
 
 - sample `4` gene copies (i.e., there are four taxa in the species tree)
-- simulate `20` independent gene trees
+- simulate `1000` independent gene trees
 - `-I`: create `4` populations with one sampled gene copy each
 - The `-ej` option in `ms` represents a **population joining event** backward in time under the coalescent process. Because coalescent simulations work backward from the present into the past, `-ej` merges one population into another ancestral population at a specified time. The general structure is:
 
@@ -126,71 +126,81 @@ Finally:
 
 means that at time `4`, the lineage containing `(2,(3,4))` merges into population `1`, corresponding to the root of the species tree. Together, these commands reconstruct the species tree backward in time through successive population mergers.
 
-## Exercise
+### Visualizing Gene Trees Using DensiTree
 
-1. Create a **short internal branch** by modifying the baseline command.
-
-Change:
+The `ms` command prints gene trees in Newick format together with additional simulation information. To create a tree file readable by DensiTree, extract only the Newick trees:
 
 ```bash
--ej 2 3 2
+ms 4 1000 -T \
+-I 4 1 1 1 1 \
+-ej 1 4 3 \
+-ej 2 3 2 \
+-ej 4 2 1 | grep "^(" > gene_trees.trees
 ```
 
-to:
+Open `gene_trees.trees` in DensiTree.
 
-```bash
--ej 1.2 3 2
+DensiTree overlays many gene trees in a single figure. If most gene trees have the same topology, the plot will appear relatively clean and concentrated. If there is substantial gene tree discordance, the plot will appear more tangled because different loci support different evolutionary relationships.
+
+This allows us to visually compare how changing the internal branch length affects gene tree discordance.
+
+## Exercise
+
+1. Short Internal Branch and Gene Tree Discordance
+
+Create a **short internal branch** by generating a set of gene trees from the following species tree:
+
+```text
+(1:4,(2:1.2,(3:1,4:1):0.2):2.8);
 ```
 
 - What happens to the length of the internal branch between `(3,4)` and `2`?
 - Do you expect more or less gene tree discordance?
 
 <details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer and Code</strong></span></summary>
+<summary><strong>Show Answer and Code</strong></summary>
 
-A shorter internal branch gives ancestral lineages less time to coalesce before the next speciation event. Therefore, we expect more incomplete lineage sorting and more gene tree discordance.
+This can be done by modifying the baseline command.
 
 ```bash
-ms 4 20 -T \
+ms 4 1000 -T \
 -I 4 1 1 1 1 \
 -ej 1 4 3 \
 -ej 1.2 3 2 \
 -ej 4 2 1
 ```
 
+This shortens the internal branch separating `(3,4)` from `2`. A shorter internal branch leaves less time for ancestral lineages to coalesce before the next speciation event. As a result, we expect **more incomplete lineage sorting (ILS)** and therefore **greater gene tree discordance**.
+
 </details>
 
 ---
 
-2. Create a **long internal branch** by modifying the baseline command.
+2. Long Internal Branch and Gene Tree Concordance
 
-Change:
+Create a **long internal branch** by generating a set of gene trees from the following species tree:
 
-```bash
--ej 2 3 2
-```
-
-to:
-
-```bash
--ej 3 3 2
+```text
+(1:4,(2:3,(3:1,4:1):2):1);
 ```
 
 - What happens to the length of the internal branch between `(3,4)` and `2`?
 - Do you expect more or less agreement with the species tree?
 
 <details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer and Code</strong></span></summary>
+<summary><strong>Show Answer and Code</strong></summary>
 
-A longer internal branch gives ancestral lineages more time to coalesce before the next speciation event. Therefore, we expect less incomplete lineage sorting and more agreement between gene trees and the species tree.
+This can be done by modifying the baseline command.
 
 ```bash
-ms 4 20 -T \
+ms 4 1000 -T \
 -I 4 1 1 1 1 \
 -ej 1 4 3 \
 -ej 3 3 2 \
 -ej 4 2 1
 ```
+
+This lengthens the internal branch separating `(3,4)` from `2`. A longer internal branch gives ancestral lineages more time to coalesce before the next speciation event. As a result, we expect **less incomplete lineage sorting (ILS)** and therefore **greater agreement between gene trees and the species tree**.
 
 </details>
 
@@ -203,11 +213,10 @@ ms 4 20 -T \
 <details>
 <summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
 
-- When the internal branch is extremely short, ancestral gene lineages may fail to coalesce before the next speciation event.
+When the internal branch is extremely short, ancestral gene lineages may not have enough time to coalesce before the next speciation event occurs. As a result, different genes can trace back through different ancestral histories, producing different gene tree topologies even when the species tree itself is correct.
 
-- As a result, different genes may coalesce in different ancestral populations, producing different gene tree topologies.
+This pattern is caused by an evolutionary process called **incomplete lineage sorting (ILS)**.
 
-- This process is called **incomplete lineage sorting (ILS)**.
 
 </details>
 
@@ -220,20 +229,14 @@ ms 4 20 -T \
 <details>
 <summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
 
-- No, different genes may support different phylogenetic trees because gene trees evolve stochastically under the coalescent process.
-
-- Some genes may match the species tree, while others may show discordant relationships.
-
-- Analyzing many loci helps estimate the underlying species history more accurately by averaging across gene tree variation.
+Different genes may support different phylogenetic trees because gene trees evolve stochastically under the coalescent process. As a result, some genes may match the species tree, while others may show discordant relationships. By analyzing many loci, we can estimate the underlying species history more accurately by averaging across gene tree variation.
 
 </details>
 
 
 ## 2.3. Effects of Population Size on Gene Trees
 
-In this activity, we will keep the species tree and divergence times fixed, but change the population size. This allows us to examine how population size affects gene tree-species tree discordance under the coalescent process.
-
-In `ms`, population size can be changed using the `-t` option. The `-t` parameter controls the population-scaled mutation rate, but in this activity we use it as a simple way to explore the effect of changing the scale of coalescent time. Larger population sizes make coalescence slower, which increases the chance that gene lineages fail to coalesce within short internal branches. This can lead to more incomplete lineage sorting.
+In this activity, we will keep the species tree and divergence times fixed, but change the population size. This allows us to examine how population size affects gene tree-species tree discordance under the coalescent process. In `ms`, population size can be changed using the `-t` option. The `-t` parameter controls the population-scaled mutation rate, but in this activity we use it as a simple way to explore the effect of changing the scale of coalescent time. Larger population sizes make coalescence slower, which increases the chance that gene lineages fail to coalesce within short internal branches. This can lead to more incomplete lineage sorting.
 
 We will use the same species tree:
 
