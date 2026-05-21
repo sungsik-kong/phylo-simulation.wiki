@@ -41,11 +41,4 @@ This has important implications for phylogenetic inference. Different genes may 
 
 Importantly, discordance among gene trees is not caused only by ILS. Non-tree-like evolutionary processes can also produce conflicting genealogical histories. Examples include hybridization, introgression, and horizontal gene transfer, all of which involve genetic exchange between distinct evolutionary lineages. In such cases, different parts of the genome may trace back through different evolutionary pathways, making the overall history better represented by a phylogenetic network rather than a strictly branching tree.
 
-# 3. Exercise
-
-## Exercise 1
-
-## Exercise 2
-
-## Exercise 3
 
