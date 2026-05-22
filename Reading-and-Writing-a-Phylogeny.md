@@ -3,9 +3,11 @@
 Phylogenetics is the **study of evolutionary relationships**. Usually, we represent these relationships using phylogenetic trees. A _phylogenetic tree_ is a branching diagram that represents the inferred evolutionary relationships among a set of organisms, genes, species, languages, cultures, or other entities that change over time. Sometimes, _phylogenetic networks_ are used to capture complex evolutionary histories that cannot be adequately represented by trees, such as hybridization.
 
 ## Example Phylogenetic Tree
-<img src="https://github.com/sungsik-kong/phylo-simulation/blob/087f817dabe8d320ef9bf70230cc3ef533708a9a/Figures/paabo-nature-2023.jpg?raw=true" width="500"> (Pääbo, 2003)
+<div align="center">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/087f817dabe8d320ef9bf70230cc3ef533708a9a/Figures/paabo-nature-2023.jpg?raw=true" width="500">
+</div>
 
-This phylogenetic tree suggests that humans and chimpanzees share the most recent common ancestor and are therefore the most closely related among the four taxa shown. In this example, evolutionary time flows from the bottom toward the top, with branching events representing divergence of lineages through time. So, Gorilla diverged earlier from the lineage leading to humans and chimpanzees, while orangutan diverged even earlier, making it the most distantly related species in this tree.
+Above phylogenetic tree (retrieved from Pääbo, 2003, _Nature_) suggests that humans and the two 'chimpanzee' species (chimpanzees and bonobos) share the most recent common ancestor and are therefore the most closely related among the four species shown in the tree. In this example, evolutionary time flows from the bottom toward the top, with branching events representing divergence of lineages (i.e., speciation) through time. So, Gorilla diverged earlier from the lineage leading to humans and chimpanzees, while orangutan diverged even earlier, making it the most distantly related species in this tree.
 
 ### Basic Terminology
 
@@ -20,11 +22,11 @@ A **branch** (or an **edge**) is the connection between nodes in the tree and re
 
 # 2. Writing a Phylogenetic Tree
 
-Phylogenetic trees can also be viewed as computer science objects. Mathematically, they are graphs, while computationally they are recursive and hierarchical data structures. In practice, phylogenetic trees are often represented using adjacency lists, parent-child relationships, or node-edge object structures.
-
 ## The Newick Format
 
 <img src="https://github.com/sungsik-kong/phylo-simulation/blob/554adbe5de8b349a7e952a9a97bffe851c4d23a6/Figures/newick.jpg" width="600">
+
+Phylogenetic trees can also be viewed as computer science objects. Mathematically, they are graphs, while computationally they are recursive and hierarchical data structures. In practice, phylogenetic trees are often represented using adjacency lists, parent-child relationships, or node-edge object structures.
 
 One of the most common ways to store and exchange phylogenetic trees is the **Newick format**, a compact text-based representation of tree structure. Interestingly, the format was developed during meetings of evolutionary biologists at a seafood restaurant called the Newick's Lobster House in Dover, New Hampshire, which inspired the name “Newick.” In the Newick format, parentheses indicate grouping relationships among taxa. For example,
 
@@ -97,7 +99,9 @@ Write the following phylogenetic tree composed of four chicken pieces in Newick 
 <details>
 <summary><strong>See Answer</strong></summary>
 
+<pre>
 (hot_wings:3.7,(chicken_bites:1.09,(chicken_strips:2.2,drumstick:0.34):0.52):0.48);
+</pre>
 
 This phylogenetic tree suggests that chicken strips and drumsticks are the most closely related items, as they share the most recent common ancestor. Chicken bites are more closely related to the chicken strips–drumstick group than to hot wings. Hot wings diverged earliest from the other chicken products and are therefore the most distantly related item in this tree.
 
@@ -113,6 +117,7 @@ Draw the following five-taxon phylogenetic tree and answer following three quest
 ```text
 ((((Cat:0.8,Dog:0.8):0.6,Horse:1.4):0.7,Cow:2.1):0.5,Chicken:2.6);
 ```
+
 1. Which taxon diverged earliest?
 2. What is the branch length connecting the Cat–Dog ancestor to the most recent common ancestor of Horse-Cat-Dog?
 3. What is the total root-to-leaf distance for Cat?
