@@ -3,10 +3,9 @@
  ## Goal
 
  In this activity, we will simulate and compare:
- 1. Species trees under different evolutionary models
- 2. Gene trees evolving inside a species tree
- 3. How gene tree variation reflects incomplete lineage sorting
-
+1. Simulate species trees under different diversification models
+2. Simulate gene trees evolving within species trees under the coalescent process
+3. Explore how incomplete lineage sorting generates gene tree-species tree discordance
 ---
 
 # 1. Species Tree Simulation
@@ -17,7 +16,9 @@ The **Yule process** is a simple stochastic model of species evolution in which 
 
 Because only branching events occur and extinction is excluded, the Yule process is also called a **pure-birth model**. The Yule process is one of the most widely used models for simulating species trees in phylogenetics because it provides a simple mathematical description of diversification over evolutionary time. Although real evolutionary histories often include extinction and changing diversification rates, the Yule model serves as a useful starting point for understanding how phylogenetic trees are generated and how branching patterns emerge.
 
-In the script below, we simulate a species tree under the Yule (pure-birth) model using the R package `phytools`. First, we load the required R packages for phylogenetic analysis and tree manipulation. We set a random seed because the tree simulation is stochastic. It ensures that the same simulated tree is generated each time the script is run with the same seed, making the analysis reproducible. Next, we simulate a species tree with 10 species `(n = 10)` under a constant speciation rate `(b = 1.0)` and no extinction `(d = 0.0)`. The simulated tree is stored as an R object. Finally, we visualize the tree, add a figure title, and save the tree to a Newick file so it can be used in other phylogenetic software.
+In the script below, we simulate a species tree under the Yule model using the `R` package `phytools`. First, we load the required R packages for phylogenetic analysis and tree manipulation. We set a random seed because the tree simulation is stochastic. It ensures that the same simulated tree is generated each time the script is run with the same seed, making the analysis reproducible. 
+
+Next, we simulate a species tree with 10 species `(n = 10)` under a constant speciation rate `(b = 1.0)` and no extinction `(d = 0.0)`. The simulated tree is stored as an R object. Finally, we visualize the tree, add a figure title, and save the tree to a Newick file (named `species_tree_yule.tre` and stored in the working directory) so it can be used in other phylogenetic software.
 
 ```r
 # Load packages for phylogenetic analysis and tree manipulation
