@@ -112,14 +112,14 @@ This phylogenetic tree is also **non-ultrametric**, meaning that the leaves are 
 
 ## Exercise 2
 
-Draw the following five-taxon phylogenetic tree and answer following three questions:
+Draw the following five-taxon phylogenetic tree and answer the following three questions:
 
 ```text
-((((Cat:0.8,Dog:0.8):0.6,Horse:1.4):0.7,Cow:2.1):0.5,Chicken:2.6);
+(((Cat:0.8,Dog:0.8):0.6,(Horse:1.0,Cow:1.0):0.4):0.7,Chicken:2.1);
 ```
 
 1. Which taxon diverged earliest?
-2. What is the branch length connecting the Cat–Dog ancestor to the most recent common ancestor of Horse-Cat-Dog?
+2. What is the branch length connecting the Cat–Dog ancestor to the most recent common ancestor of Cat, Dog, Horse, and Cow?
 3. What is the total root-to-leaf distance for Cat?
 
 <details>
@@ -127,15 +127,19 @@ Draw the following five-taxon phylogenetic tree and answer following three quest
 
 1. The taxon that diverged earliest is `Chicken`, because it branches off first from the rest of the taxa.
 
-2. The branch length connecting the Cat–Dog ancestor to the most recent common ancestor of Horse-Cat-Dog is `0.6`.
+2. The branch length connecting the Cat–Dog ancestor to the most recent common ancestor of Cat, Dog, Horse, and Cow is:
+
+```text
+0.6
+```
 
 3. The total root-to-leaf distance for Cat is:
 
 ```text
-0.8 + 0.6 + 0.7 + 0.5 = 2.6
+0.8 + 0.6 + 0.7 = 2.1
 ```
 
-Therefore, the total root-to-leaf distance for Cat is `2.6`.
+Therefore, the total root-to-leaf distance for Cat is `2.1`.
 
 </details>
 
