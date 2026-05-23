@@ -4,7 +4,7 @@ Phylogenetics is the **study of evolutionary relationships**. Usually, we repres
 
 ## Example Phylogenetic Tree
 <div align="center">
-  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/087f817dabe8d320ef9bf70230cc3ef533708a9a/Figures/paabo-nature-2023.jpg?raw=true" width="500">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/64a579a11f1cdf0c4904af61e7e2bd8a7405020c/Figures/great-apes-tree.png?raw=true" width="500">
 </div>
 
 Above phylogenetic tree (retrieved from Pääbo, 2003, _Nature_) suggests that humans and the two 'chimpanzee' species (chimpanzees and bonobos) share the most recent common ancestor and are therefore the most closely related among the four species shown in the tree. In this example, evolutionary time flows from the bottom toward the top, with branching events representing divergence of lineages (i.e., speciation) through time. So, Gorilla diverged earlier from the lineage leading to humans and chimpanzees, while orangutan diverged even earlier, making it the most distantly related species in this tree.
