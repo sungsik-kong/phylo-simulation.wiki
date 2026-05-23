@@ -1,6 +1,5 @@
-> **Note:** \
-> The installation instructions below are primarily written for **macOS** users. For **Windows** or other operating systems, please refer to the official developer websites linked below for platform-specific installation instructions.
-
+> **Note:** 
+> The installation instructions below are primarily written for **macOS** users. For **Windows** or other operating systems, please refer to the official developer websites linked below for platform-specific installation instructions and perform the equivalent steps described for macOS.
 
 # Preliminaries: Software Installation
 
