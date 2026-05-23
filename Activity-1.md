@@ -87,9 +87,9 @@ species_tree_yule
 <details>
 <summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
 
-- Lower speciation rates (for example, `b = 0.2`) tend to produce trees with fewer recent branching events and longer branches.
+- (Usually,) Lower speciation rates (for example, `b = 0.2`) tend to produce trees with fewer recent branching events and longer terminal branches (i.e., branches that are linked to the tips).
 
-- Higher speciation rates (for example, `b = 2.0`) tend to produce trees with more frequent branching events and shorter intervals between speciation events.
+- (Usually,) Higher speciation rates (for example, `b = 2.0`) tend to produce trees with more frequent branching events and shorter intervals between speciation events.
 
 - The simulation with the higher speciation rate (`b = 2.0`) usually produces more recent branching events.
 </details>
@@ -138,7 +138,7 @@ species_tree_birth_death
 
 </details>
 
-In a birth-death simulation, `n = 10` means that the process stops when there are 10 **extant taxa**, or 10 lineages alive at the present time. However, because extinction is allowed, some lineages may have existed in the past and then gone extinct before the present. Therefore, the full simulated tree can contain more than 10 tips if extinct lineages are also shown. To focus only on the species alive at the present, we can remove extinct lineages and plot only the extant taxa adding `extant.only=TRUE` option (as shown below) when running `pbtree()` from `phytools`.
+In the above birth-death simulation, `n = 10` means that the process stops when there are 10 **extant taxa**, or 10 lineages alive at the present time. However, because extinction is allowed, some lineages may have existed in the past and then gone extinct before the present. Therefore, the full simulated tree can be non-ultrametric and contain more than 10 tips if extinct lineages are also shown. To focus only on the species alive at the present, we can remove extinct lineages and plot only the extant taxa adding `extant.only=TRUE` option (as shown below) when running `pbtree()` from `phytools`.
 
 ```r
 # Simulate a species tree under a birth-death model and only retain the extant taxa
@@ -161,8 +161,11 @@ species_tree_birth_death <- pbtree(
 ## Exercise
 
 1. Fix `b = 1.0` and increase the extinction rate `d` from `0.2` to `0.5`.
-   - How does increasing extinction affect the shape of the tree?
+   - Qualitatively, how does increasing extinction affect the shape of the tree?
    - Does the tree appear more balanced or imbalanced?
+
+> Note in some simulation, no tree may be produced because all lineages go extinct before reaching the target number of extant taxa. In this case, simply re-run the simulation.
+
 
 <details>
 <summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
@@ -176,12 +179,10 @@ species_tree_birth_death <- pbtree(
 
 - The tree often appears more imbalanced because some lineages survive while others disappear through extinction.
 
-- In some simulations, no tree may be produced because all lineages go extinct before reaching the target number of extant taxa.
-
 </details>
 
 2. Fix `d = 0.5` and increase the number of species from `n = 10` to `n = 30`.
-   - How does the larger tree compare to the original tree?
+   - Qualitatively, how does the larger tree compare to the original tree?
    - Is the effect of extinction easier or harder to observe in larger trees?
 
 <details>
@@ -266,7 +267,7 @@ axis(1, at = 1:6, labels = 1:6)
 <details>
 <summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
 
-- The deepest tree is the one with the largest value in `tree_depths`.
+- The deepest tree is the one with the largest value in `tree_depths`. Likely to be one of the two cases where `b = 0.5`?
 
 - Trees with higher speciation rates often have more frequent branching events because lineages split more rapidly.
 
@@ -277,6 +278,8 @@ axis(1, at = 1:6, labels = 1:6)
 - Using the same parameters does not always produce the same tree shape unless the same random seed is used.
 
 </details>
+
+<!--# **add Shared Google Sheet + Live ggplot idea!**-->
 
 # 2. Gene Tree Simulation
 
