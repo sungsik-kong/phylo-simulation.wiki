@@ -89,8 +89,14 @@ Since there are $30$ sites, this works out to about 17 mutations.
 
 ## Exercise 2
 
-In this example, what is the average rate of mutations per year per
-nucleotide site?
+In this example, find an estimate for the rate of mutations per site per year.
+
+<details>
+<summary><strong>See Answer</strong></summary>
+
+We estimated the path between two leaves to have length $d=.57$. This path consists of two edges, each representing 400 million years of evolution. Therefore the expected number of mutations per site per year is $\frac{.57}{8\times 10^8}=0.7\times 10^{-9}$. 
+
+</details>
 
 
 
