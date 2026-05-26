@@ -2,15 +2,15 @@ Find linkage between species phylogenies with rates of speciation and extinction
 
 # The birth-death process
 
-Speciation and extinction are modeled using birth-death process _N(t)_ which encodes the number of species (or "lineages") at alive at time _t_. This is a continuous time Markov process with two parameters:
+Speciation and extinction are modeled using birth-death process $N(t)$ which encodes the number of species (or "lineages") at alive at time $t$. This is a continuous time Markov process with two parameters:
 
-* $\lambda$: birth rate (per lineage per unit of time)
-* $\mu$: death rate (per lineage per unit of time)
+* $\lambda:$ birth rate (per lineage per unit of time)
+* $\mu:$ death rate (per lineage per unit of time)
 
-Under this model, if one begins with a single ancestral lineage (i.e., _N(0)=1_), there are two possible events that can occur: either the lineage goes extinct, or it speciates (i.e., splits into two daughter lineages). The time until the next event is an exponential random variable with rate _λ+μ_. When the event occurs, 
+Under this model, if one begins with a single ancestral lineage (i.e., $N(0)=1$), there are two possible events that can occur: either the lineage goes extinct, or it speciates (i.e., splits into two daughter lineages). The time until the next event is an exponential random variable with rate _λ+μ_. When the event occurs, 
 
-* The probability that it is a speciation is _λ/(λ+μ)_. 
-* The probability that it is an extinction is _μ/(λ+μ)_. 
+* The probability that it is a speciation is $\frac{\lambda}{\lambda+\mu}$. 
+* The probability that it is an extinction is $\frac{\mu}{\lambda+\mu}$
 
 Supposing that the lineage speciates, the process begins anew, and is run simultaneously for each of the two daughter lineages. This procedure is continued until a stop criteria is reached: either (1) when a certain time has elapse, (2) when a certain number of species is reached, or (3) when all species have gone extinct.
 
@@ -26,10 +26,10 @@ For more details, see [1](#fn1). Here is a visual example of a tree being built 
 
 We may reparameterize the birth-death process using the following two parameters:
 
-* r = λ - μ  (diversification parameter)
-* ϵ = μ / λ  (relative extinction rate) 
+* $r = \lambda + \mu$ (the diversification parameter)
+* $\epsilon = \mu/\lambda$  (relative extinction rate) 
 
-Then the expected number of lineages at time _t_ is _E(t) = N(0)*exp(rt)_ (see [2](#fn2)
+Then the expected number of lineages at time $t$ is $E(t) = N(0)e^{rt}$ (see [2](#fn2).)
 
 
 
