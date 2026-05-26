@@ -90,7 +90,7 @@ http://home.uchicago.edu/rhudson1/source/mksamples.html
 Open Terminal and navigate to the download directory using `cd` and extract using:
 
 ```bash
-tar -xvf ms.tar
+tar -xvf ms.tar.gz
 ```
 To compile `ms`, navigate into the extracted folder:
 
