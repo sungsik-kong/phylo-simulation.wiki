@@ -12,6 +12,7 @@ Before starting the workshop activities, please install the required software be
 | `phytools` | R package | Species tree simulation and visualization | [Link](https://github.com/liamrevell/phytools) |
 | `ms` | Command-line software | Coalescent and gene tree simulation | [Link](http://home.uchicago.edu/rhudson1/source/mksamples.html) |
 | `DensiTree` | Standalone Java software | Visualizing many gene trees simultaneously | [Link](https://www.cs.auckland.ac.nz/~remco/DensiTree/DensiTree.html) |
+| `Seq-Gen` | Command-line software | Simulating sequence evolution | [Link](https://github.com/rambaut/Seq-Gen) |
 
 
 ---
