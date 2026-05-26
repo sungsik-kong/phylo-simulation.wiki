@@ -20,7 +20,7 @@ The simplest four-state model of DNA mutation is the **Jukes-Cantor model**, whi
 
 
 <div align="center">
-  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/jukes-cantor-activty.png" width="500">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/jukes-cantor-activity.png" width="500">
 </div>
 
 
