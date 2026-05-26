@@ -40,9 +40,6 @@ The parameter $\epsilon$ tells us how quickly new lineages turnover.
 ## Lineage-Through-Time Plots
 
 One way to summarize the diversification is through a **lineage through time (LTT) plot**, which plots the number of lineages as a function of time. 
-<div align="center">
-  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example.png" width="500">
-</div>
 
 
 ## Cautions
