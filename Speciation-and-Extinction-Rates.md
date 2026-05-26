@@ -20,7 +20,9 @@ For more details, see [1](#fn1). Here is a visual example of a tree being built 
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/birth-death-tree-b1.4-d.8.gif" width="500">
 </div>
 
+(In this figure, the simulation starts at the first speciation event, which is why the tree begins with two lineages rather than one.)
+
 # References
 
 <a id="fn1"></a>
-[1]: Luke J. Harmon, Phylogenetic Comparative Methods, Chapter 10, https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model
+[1] Luke J. Harmon, Phylogenetic Comparative Methods (2019). Chapter 10, https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model
