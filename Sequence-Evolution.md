@@ -11,3 +11,6 @@ Given a fixed species tree (representing a hypothesis about the population-level
 There are two operant parameters in this framework:
 * $m:$ the number of underlying genes in the genome
 * $k:$ the length of each gene, in base-pairs.
+
+As a simplifying assumption, we assume all genes to have the same length $k$, and the genome to consist only of our $m$ genes. As such, the total data is $mk$.
+
