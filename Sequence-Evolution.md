@@ -7,3 +7,7 @@ Given a fixed species tree (representing a hypothesis about the population-level
 <div align="center">
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/two-step-model.png" width="500">
 </div>
+
+There are two operant parameters in this framework:
+* $m:$ the number of underlying genes in the genome
+* $k:$ the length of each gene, in base-pairs.
