@@ -40,6 +40,11 @@ The parameter $\epsilon$ tells us how quickly new lineages turnover.
 ## Extensions and cautions
 
 
+So far we have considered only the **simple birth-death process**, which assumes that the parameters $\mu$ and $\lambda$ (or equivalently, $r$ and $\epsilon$) are (1) constant throughout time, and (2) are the same for all lineages in the tree. We have also assumed (3) that all surviving lineages have been sampled.
+
+* Assumption (A3) creates a sampling bias effect, leading to underestimation of $r$ (see [3](#fn3).)
+
+* 
 
 # References
 
@@ -48,3 +53,6 @@ The parameter $\epsilon$ tells us how quickly new lineages turnover.
 
 <a id="fn2"></a>
 [2] David G. Kendall, On the Generalized 'Birth-and-Death' Process, Ann. Math. Statist. 19(1): 1-15 (March, 1948). [DOI: 10.1214/aoms/1177730285 ](https://doi.org/10.1214/aoms/1177730285)
+
+<a id="fn3"></a>
+[3] Sean Nee, Robert M. May, and Paul H. Harvey, The reconstructed evolutionary process, Phil. Trans. R. Soc. London. B (1994).
