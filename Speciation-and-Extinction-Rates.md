@@ -4,8 +4,8 @@ Find linkage between species phylogenies with rates of speciation and extinction
 
 Speciation and extinction are modeled using birth-death process _N(t)_ which encodes the number of species (or "lineages") at alive at time _t_. This is a continuous time Markov process with two parameters:
 
-* λ: birth rate (per lineage per unit of time)
-* μ: death rate (per lineage per unit of time)
+* $\lambda$: birth rate (per lineage per unit of time)
+* $\mu$: death rate (per lineage per unit of time)
 
 Under this model, if one begins with a single ancestral lineage (i.e., _N(0)=1_), there are two possible events that can occur: either the lineage goes extinct, or it speciates (i.e., splits into two daughter lineages). The time until the next event is an exponential random variable with rate _λ+μ_. When the event occurs, 
 
