@@ -22,7 +22,7 @@ Constructively, a substitution model $\mathcal{L}$ can
 be thought of as a procedure that takes as input an $n$-leaf gene tree
 $\mathcal{T}$ with branch lengths $(t_{e})_{e\in E}$ and leaves labeled
 $1,\ldots,n$. The leaves represent extant descendants. Starting at the root of the tree, one randomly assigns a
-nucleotide state from the state space $\left\{A,C,G,T\right\}$. Then,
+nucleotide state from the state space $\left\\{A,C,G,T\right\\}$. Then,
 propagating away from the root, mutations occur along edges according to
 transition matrices $P^{e}$ which depend on the branch length $t_{e}$ and
 choice of model. The output is a random vector $X=(X_{1},\ldots,X_{n})^{\top}$
