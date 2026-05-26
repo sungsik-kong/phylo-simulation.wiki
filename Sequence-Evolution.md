@@ -30,6 +30,17 @@ The output is a random vector $X=(X_1,...,X_n)$ of the nucleotides at the $n$ le
 
 We shall assume that each site mutates _independently_, so to generate a gene sequence of length $k$, we simply run the Jukes-Cantor Process  $k$ times independently, using the gene tree as input. Putting together $k$ i.i.d.~copies of $X$, we obtain DNA sequences of length $k$ as in Figure X
 
+
+## Exercise 1
+Suppose we are given a gene tree of the following form:
+
+<div align="center">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/jukes-cantor-activity.png" width="500">
+</div>
+
+Assume that the root distribution is uniform (i.e., $P(A) = P(C) = P(G) = P(T) = \frac{1}{4}$), and that the numbers are the substitution probabilities along each edge. Using the dice provided, simulate by hand the Jukes-Cantor process 10 times using this tree as input. Record your results as a $4\times 10$ matrix.
+
+
 ## Branch lengths
 
 The branch lengths $(t_{e})$ of a gene tree represent evolutionary distance, and are measured in units of **expected number of mutations per site**. Longer branches have more time for mutations to accumulate. The relationship between a branch length $d$, and the probability of substitution along that branch $p$, is given by the formula
@@ -44,16 +55,42 @@ $$
 d = -\frac{3}{4}\log\left(1-\frac{4}{3}d\right)
 $$
 
-This is the Jukes-Cantor correction formula.
+This is the **Jukes-Cantor correction formula**.
 
-## Exercise 1
-Suppose we are given a gene tree of the following form:
+As an example, consider the following 30bp portion of the gene sequences of the human $\alpha$ and $\beta$
+hemoglobin genes:
 
 <div align="center">
-  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/jukes-cantor-activity.png" width="500">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/alpha-beta-gene-table.png" width="500">
 </div>
 
-Assume that the root distribution is uniform (i.e., $P(A) = P(C) = P(G) = P(T) = \frac{1}{4}$), and that the numbers are the substitution probabilities along each edge. Using the dice provided, simulate by hand the Jukes-Cantor process 10 times using this tree as input. Record your results as a $4\times 10$ matrix.
+The $\alpha$ and $\beta$ genes diverged from a common ancestor about 400 million years ago. Since we have two samples, this corresponds to the following 2-leaf gene tree:
+
+<div align="center">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/alpha-beta-tree.png" width="500">
+</div>
+
+
+There are $12$ substitutions (i.e. differences) between the two genes.
+However, the actual number of mutations which occurred is likely greater then
+12, because nucleotides may have mutated and reverted (e.g., $A\to C \to A$)
+or may have mutated multiple times (e.g., $A\to C\to G$).
+
+
+We can estimate the number of mutations by observing that $p\approx 12/30 =
+.4$. By the Jukes-Cantor correction formula, the evolutionary distance
+for $p=.4$ is
+
+$$
+d = .57 \text{ expected mutations per site}
+$$
+
+Since there are $30$ sites, this works out to about 17 mutations.
+
+## Exercise 2
+
+In this example, what is the average rate of mutations per year per
+nucleotide site?
 
 
 
