@@ -145,3 +145,31 @@ Then try:
 /opt/homebrew/opt/openjdk@17/bin/java -jar DensiTree.v3.1.0.jar
 ```
 If successful, a GUI window should appear.
+
+---
+# 5. Install Seq-Gen
+
+Download `Seq-Gen-1.3.5.tar.gz` from Github here:
+
+```
+https://github.com/rambaut/Seq-Gen/releases/tag/v1.3.5
+```
+
+Extract with 
+```
+tar -xvf Seq-Gen-1.3.5.tar.gz 
+```
+
+Then navigate to the directory `Seq-Gen-1.3.5/source/` and run
+```
+make
+```
+
+You should now be able to run seq-gen by running `./seq-gen` from the `Seq-Gen-1.3.5/source/` directory.
+To run it easily from any directory, run
+```
+sudo mv seq-gen /usr/local/bin/
+```
+
+You should now be able to run seq gen from any directory using the command `seq-gen`.
+
