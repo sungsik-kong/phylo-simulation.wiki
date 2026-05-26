@@ -37,12 +37,15 @@ Note that even if $r>0$, there is still a chance that all lineages will go extin
 
 The parameter $\epsilon$ tells us how quickly new lineages turnover.
 
+## Lineage-Through-Time Plots
+
+One way to summarize the diversification is through a **lineage through time (LTT) plot**, which plots the number of lineages as a function of time. 
+
 ## Extensions and cautions
 
+So far we have considered only the **simple birth-death process**, which assumes that the parameters $\mu$ and $\lambda$ (or equivalently, $r$ and $\epsilon$) are (1) constant throughout time, and (2) are the same for all lineages in the tree. The first assumption is not appropriate for persisting over long geological time scales (e.g., due to mass extinction events), and the second assumption is unrealistic for large, highly diverse clades.
 
-So far we have considered only the **simple birth-death process**, which assumes that the parameters $\mu$ and $\lambda$ (or equivalently, $r$ and $\epsilon$) are (1) constant throughout time, and (2) are the same for all lineages in the tree. We have also assumed (3) that all surviving lineages have been sampled.
-
-* Assumption (A3) creates a sampling bias effect, leading to underestimation of $r$ (see [3](#fn3).)
+* We have assumed that all surviving lineages have been sampled. Incomplete sampling can lead to overestimation of extinction rates and underestimation of speciation rates (see [3](#fn3).)
 
 * 
 
