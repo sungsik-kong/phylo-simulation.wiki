@@ -19,6 +19,11 @@ As a simplifying assumption, we assume all genes to have the same length $k$, an
 The simplest four-state model of DNA mutation is the **Jukes-Cantor model**, which assumes that there are four nucleotides which mutate between each other at equal rates.
 
 
+<div align="center">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/jukes-cantor-activty.png" width="500">
+</div>
+
+
 # References and further reading
 For further reading, see [http://treethinkers.org/jukes-cantor-model-of-dna-substitution/](http://treethinkers.org/jukes-cantor-model-of-dna-substitution/)
 
