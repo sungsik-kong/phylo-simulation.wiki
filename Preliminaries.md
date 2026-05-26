@@ -149,7 +149,7 @@ If successful, a GUI window should appear.
 ---
 # 5. Install Seq-Gen
 
-Download `Seq-Gen-1.3.5.tar.gz` from Github here:
+We will use the program Seq-Gen to simulate sequence evolution. To install it, first download `Seq-Gen-1.3.5.tar.gz` from Github here:
 
 ```
 https://github.com/rambaut/Seq-Gen/releases/tag/v1.3.5
@@ -172,4 +172,6 @@ sudo mv seq-gen /usr/local/bin/
 ```
 
 You should now be able to run seq gen from any directory using the command `seq-gen`.
+
+A link to the Seq-Gen manual can be found here: [Seq-Gen manual](http://rambaut.github.io/Seq-Gen/manual).
 
