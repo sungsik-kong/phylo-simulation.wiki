@@ -10,4 +10,4 @@
 
 ### Hands-On Activities
 - [Activity 1: Species Trees and Gene Trees](activity-1)
-- [Activity 2](activity-2)
+- [Activity 2: Generating DNA sequences](activity-2)
