@@ -28,9 +28,23 @@ $T$ with branch lengths $(t_{e})$ and leaves labeled $1,...,n$. A probability **
 The output is a random vector $X=(X_1,...,X_n)$ of the nucleotides at the $n$ leaves of the tree. 
 
 
-
-
 We shall assume that each site mutates _independently_, so to generate a gene sequence of length $k$, we simply run the Jukes-Cantor Process  $k$ times independently, using the gene tree as input. Putting together $k$ i.i.d.~copies of $X$, we obtain DNA sequences of length $k$ as in Figure X
+
+## Branch lengths
+
+The branch lengths $(t_{e})$ of a gene tree represent evolutionary distance, and are measured in units of **expected number of mutations per site**. Longer branches have more time for mutations to accumulate. The relationship between a branch length $d$, and the probability of substitution along that branch $p$, is given by the formula
+
+$$
+p = \frac{3}{4}\left(1-e^{-\frac{4}{3}d}\right)
+$$
+
+or equivalently,
+
+$$
+d = -\frac{3}{4}\log\left(1-\frac{4}{3}d\right)
+$$
+
+This is the Jukes-Cantor correction formula.
 
 ## Exercise 1
 Suppose we are given a gene tree of the following form:
