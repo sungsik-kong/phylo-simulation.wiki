@@ -20,7 +20,7 @@ The simplest four-state model of DNA mutation is the **Jukes-Cantor model**, whi
 
 Constructively, a substitution model $\mathcal{L}$ can
 be thought of as a procedure that takes as input an $n$-leaf gene tree
-$\mathcal{T}$ with branch lengths $(t_e)_{e\in E}$ and leaves labeled
+$\mathcal{T}$ with branch lengths $(t_e)$ and leaves labeled
 $1,...,n$. Starting at the root of the tree, one randomly assigns a
 nucleotide state from the state space ${A,C,G,T}$. Then,
 propagating away from the root, mutations occur along edges according to
