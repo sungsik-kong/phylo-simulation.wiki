@@ -16,21 +16,18 @@ As a simplifying assumption, we assume all genes to have the same length $k$, an
 
 # The Jukes-Cantor Model of Site Substitution
 
-The simplest four-state model of DNA mutation is the **Jukes-Cantor model**, which assumes four nucleotide states $\left\{A,C,G,T\right\}$ which mutate between each
-other at equal rates.
+The simplest four-state model of DNA mutation is the **Jukes-Cantor model**, which assumes four nucleotide states $A,C,G,T$ which mutate between each other at equal rates.
 
 Constructively, a substitution model $\mathcal{L}$ can
-be thought of as a procedure that takes as input an $n$-leaf phylogenetic tree
+be thought of as a procedure that takes as input an $n$-leaf gene tree
 $\mathcal{T}$ with branch lengths $(t_{e})_{e\in E}$ and leaves labeled
-$1,\ldots,n$. The leaves represent extant taxa and the tree itself their
-evolutionary history. Starting at the root of the tree, one randomly assigns a
+$1,\ldots,n$. The leaves represent extant descendants. Starting at the root of the tree, one randomly assigns a
 nucleotide state from the state space $\left\{A,C,G,T\right\}$. Then,
 propagating away from the root, mutations occur along edges according to
 transition matrices $P^{e}$ which depend on the branch length $t_{e}$ and
 choice of model. The output is a random vector $X=(X_{1},\ldots,X_{n})^{\top}$
 of the nucleotides at the leaves of the tree. Putting together $k$
-i.i.d.~copies of $X$, we obtain DNA sequences of length $k$ as in
-\Cref{fig:tree-to-msa}.
+i.i.d.~copies of $X$, we obtain DNA sequences of length $k$ as in Figure X
 
 
 
