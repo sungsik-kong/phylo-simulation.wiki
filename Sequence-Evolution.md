@@ -43,7 +43,14 @@ Assume that the root distribution is uniform (i.e., $P(A) = P(C) = P(G) = P(T) =
 
 ## Evolutionary Distance
 
-The branch lengths $(t_{e})$ of a gene tree are measured in units of **expected number of mutations per site**. This is a measure of **evolutionary distance**, with longer branches having more time for mutations to accumulate. The relationship between a branch length $d$, and the probability of substitution along that branch $p$, is given by the formula
+The branch lengths $(t_{e})$ of a gene tree are measured in units of **expected number of mutations per site**. This is a measure of **evolutionary distance**, with longer branches having more time for mutations to accumulate. Let
+```math
+\begin{aligned}
+p &= \text{probability of substitution along the branch} \\
+d &= \text{branch length in expected number of mutations per site.}
+\end{aligned}
+```
+Then the relationship between $d$ and $p$ is given by
 
 $$
 p = \frac{3}{4}\left(1-e^{-\frac{4}{3}d}\right)
@@ -52,7 +59,7 @@ $$
 or equivalently,
 
 $$
-d = -\frac{3}{4}\log\left(1-\frac{4}{3}d\right)
+d = -\frac{3}{4}\log\left(1-\frac{4}{3}d\right).
 $$
 
 This is the **Jukes-Cantor correction formula**.
