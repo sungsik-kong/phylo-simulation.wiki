@@ -14,7 +14,7 @@ Under this model, if one begins with a single ancestral lineage (i.e., _N(0)=1_)
 
 Supposing that the lineage speciates, the process begins anew, and is run simultaneously for each of the two daughter lineages. This procedure is continued until a stop criteria is reached: either (1) when a certain time has elapse, (2) when a certain number of species is reached, or (3) when all species have gone extinct.
 
-For more details, see [^Harmon]. Here is a visual example of a tree being built using such a process:
+For more details, see [1](#fn1). Here is a visual example of a tree being built using such a process:
 
 <div align="center">
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/birth-death-tree-b1.4-d.8.gif" width="500">
@@ -22,4 +22,5 @@ For more details, see [^Harmon]. Here is a visual example of a tree being built 
 
 # References
 
-[^Harmon]: Luke J. Harmon, Phylogenetic Comparative Methods, Chapter 10, https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model
+<a id="fn1"></a>
+[1]: Luke J. Harmon, Phylogenetic Comparative Methods, Chapter 10, https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model
