@@ -43,7 +43,7 @@ Assume that the root distribution is uniform (i.e., $P(A) = P(C) = P(G) = P(T) =
 
 ## Evolutionary Distance
 
-The branch lengths $(t_{e})$ of a gene tree represent evolutionary distance, and are measured in units of **expected number of mutations per site**. Longer branches have more time for mutations to accumulate. The relationship between a branch length $d$, and the probability of substitution along that branch $p$, is given by the formula
+The branch lengths $(t_{e})$ of a gene tree are measured in units of **expected number of mutations per site**. This is a measure of **evolutionary distance**, with longer branches having more time for mutations to accumulate. The relationship between a branch length $d$, and the probability of substitution along that branch $p$, is given by the formula
 
 $$
 p = \frac{3}{4}\left(1-e^{-\frac{4}{3}d}\right)
