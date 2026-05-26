@@ -14,3 +14,11 @@ There are two operant parameters in this framework:
 
 As a simplifying assumption, we assume all genes to have the same length $k$, and the genome to consist only of our $m$ genes. As such, the total data is $mk$.
 
+# The Jukes-Cantor Model of Site Substitution
+
+The simplest four-state model of DNA mutation is the **Jukes-Cantor model**, which assumes that there are four nucleotides which mutate between each other at equal rates.
+
+
+# References and further reading
+For further reading, see [http://treethinkers.org/jukes-cantor-model-of-dna-substitution/](http://treethinkers.org/jukes-cantor-model-of-dna-substitution/)
+
