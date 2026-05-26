@@ -166,13 +166,13 @@ Then navigate to the directory `Seq-Gen-1.3.5/source/` and run
 make
 ```
 
-You should now be able to run seq-gen by running `./seq-gen` from the `Seq-Gen-1.3.5/source/` directory.
+You should now be able to run Seq-Gen by running `./seq-gen` from the `Seq-Gen-1.3.5/source/` directory.
 To run it easily from any directory, run
 ```
 sudo mv seq-gen /usr/local/bin/
 ```
 
-You should now be able to run seq gen from any directory using the command `seq-gen`.
+You should now be able to run Seq-Gen from any directory using the command `seq-gen`.
 
 A link to the Seq-Gen manual can be found here: [Seq-Gen manual](http://rambaut.github.io/Seq-Gen/manual).
 
