@@ -9,7 +9,7 @@ Speciation and extinction are modeled using birth-death process $N(t)$ which enc
 
 Under this model, if one begins with a single ancestral lineage (i.e., $N(0)=1$), there are two possible events that can occur: either the lineage goes extinct, or it speciates (i.e., splits into two daughter lineages). The time until the next event is an exponential random variable with rate _λ+μ_. When the event occurs, 
 
-* the probability that it is a speciation is $\frac{\lambda}{\lambda+\mu}$; and,
+* the probability that it is a speciation is $\frac{\lambda}{\lambda+\mu}$;
 * the probability that it is an extinction is $\frac{\mu}{\lambda+\mu}$.
 
 Supposing that the lineage speciates, the process begins anew, and is run simultaneously for each of the two daughter lineages. This procedure is continued until a stop criteria is reached: either (1) when a certain time has elapse, (2) when a certain number of species is reached, or (3) when all species have gone extinct.
