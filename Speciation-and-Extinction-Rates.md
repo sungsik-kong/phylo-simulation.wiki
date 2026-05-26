@@ -22,7 +22,23 @@ For more details, see [1](#fn1). Here is a visual example of a tree being built 
 
 (In this figure, the simulation starts at the first speciation event, which is why the tree begins with two lineages rather than one.)
 
+## Connection to exponential growth models
+
+We may reparameterize the birth-death process using the following two parameters:
+
+* r = λ - μ  (diversification parameter)
+* ϵ = μ / λ  (relative extinction rate) 
+
+Then the expected number of lineages at time _t_ is _E(t) = N(0)*exp(rt)_ (see [2](#fn2)
+
+
+
+
+
 # References
 
 <a id="fn1"></a>
 [1] Luke J. Harmon, Phylogenetic Comparative Methods (2019). Chapter 10, https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model
+
+<a id="fn2"></a>
+[2] David G. Kendall, On the Generalized 'Birth-and-Death' Process, Ann. Math. Statist. 19(1): 1-15 (March, 1948). [DOI: 10.1214/aoms/1177730285 ](https://doi.org/10.1214/aoms/1177730285)
