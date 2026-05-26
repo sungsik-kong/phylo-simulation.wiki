@@ -51,7 +51,7 @@ So far we have considered only the **simple birth-death process**, which assumes
 
 * We have assumed that all surviving lineages have been sampled. Incomplete sampling can lead to overestimation of extinction rates and underestimation of speciation rates (see [3](#fn3).)
 
-* LTT plots do not uniquely determine the birth-death parameters  $\mu$ and $\lambda$ (See [4](#fn4) but also [5](#fn5))
+* LTT plots do not uniquely determine the birth-death parameters  $\mu$ and $\lambda$ (see [4](#fn4); but also [5](#fn5))
 
 * 
 
