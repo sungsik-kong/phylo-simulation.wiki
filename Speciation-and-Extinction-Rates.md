@@ -31,7 +31,7 @@ We may reparameterize the birth-death process using the following two parameters
 
 Then the expected number of lineages at time $t$ is $$E(t) = N(0)e^{rt}$$ (see [2](#fn2).)
 
-Thus, on average, we expect the number of lineages to grow exponentially if $r>0$. Conversely, if $r<0$, the number of species will, on average, decline exponentially $r<0$, with all lineages going extinct with probability 1 (given enough time).
+Thus, on average, we expect the number of lineages to grow exponentially if $r>0$. Conversely, if $r<0$, the number of species will, on average, decline exponentially $r<0$, and with enough time, all lineages will going extinct with probability one.
 
 
 
