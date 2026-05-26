@@ -4,5 +4,5 @@ Find linkage between species phylogenies with rates of speciation and extinction
 
 
 <div align="center">
-  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/two-step-model.png" width="500">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/birth-death-tree-b1.4-d.8.gif" width="500">
 </div>
