@@ -33,10 +33,14 @@ The output is a random vector $X=(X_1,...,X_n)$ of the nucleotides at the $n$ le
 We shall assume that each site mutates _independently_, so to generate a gene sequence of length $k$, we simply run the Jukes-Cantor Process  $k$ times independently, using the gene tree as input. Putting together $k$ i.i.d.~copies of $X$, we obtain DNA sequences of length $k$ as in Figure X
 
 ## Exercise 1
+Suppose we are given a gene tree of the following form:
 
 <div align="center">
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/jukes-cantor-activity.png" width="500">
 </div>
+
+Assume that the root distribution is uniform (i.e., $P(A) = P(C) = P(G) = P(T) = 1/4$), and that the numbers are the substitution probabilities along each edge. Using the dice provided, simulate by hand the Jukes-Cantor process 10 times using this tree as input. Record your results as a $4\times 10$ matrix.
+
 
 
 # References and further reading
