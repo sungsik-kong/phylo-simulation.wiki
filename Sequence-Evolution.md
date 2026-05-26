@@ -18,22 +18,16 @@ As a simplifying assumption, we assume all genes to have the same length $k$, an
 
 The simplest four-state model of DNA mutation is the **Jukes-Cantor model**, which assumes four nucleotide states $A,C,G,T$ which mutate between each other at equal rates.
 
-Constructively, a substitution model $\mathcal{L}$ can
-be thought of as a procedure that takes as input an $n$-leaf gene tree
-$\mathcal{T}$ with branch lengths $(t_e)$ and leaves labeled
-$1,...,n$. Starting at the root of the tree, one randomly assigns a
-nucleotide state from the state space ${A,C,G,T}$. Then,
-propagating away from the root, mutations occur along edges according to
-transition matrices $P^e$ which depend on the branch length $t_{e}$ and
-choice of model. The output is a random vector $X=(X_1,...,X_n)^{\top}$
-of the nucleotides at the leaves of the tree. Putting together $k$
-i.i.d.~copies of $X$, we obtain DNA sequences of length $k$ as in Figure X
-
-
-
 Input: A Gene Tree
 
 Output: A DNA nucleotide at leaf of the tree.
+
+Constructively, a substitution model $\mathcal{L}$ can be thought of as a procedure that takes as input an $n$-leaf gene tree
+$T$ with branch lengths $(t_{e})$ and leaves labeled $1,...,n$. A $4\times 4$ **probability transition matrix** $P_{e}$ is associated to each edge; $P_{e}$ depends on the branch length $t_{e}$ and the choice of model (see below). The process begins by assigning a nucleotide from ${A,C,G,T}$ to the root according to a pre-specified **root distribution** $\pi$. Then, propagating away from the root, mutations occur along edges in a manner governed by the transition matrices $P_{e}$. 
+
+The output is a random vector $X=(X_1,...,X_n)$ of the nucleotides at the $n$ leaves of the tree. Putting together $k$ i.i.d.~copies of $X$, we obtain DNA sequences of length $k$ as in Figure X
+
+
 
 
 
