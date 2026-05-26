@@ -40,6 +40,20 @@ Suppose we are given a gene tree of the following form:
 
 Assume that the root distribution is uniform (i.e., $P(A) = P(C) = P(G) = P(T) = \frac{1}{4}$), and that the numbers are the substitution probabilities along each edge. Using the dice provided, simulate by hand the Jukes-Cantor process 10 times using this tree as input. Record your results as a $4\times 10$ matrix.
 
+<details>
+<summary><strong>See example output</strong></summary>
+
+Here is an example output
+
+```
+>H GCGGCGGCCC
+>C GCGGCGGCCC
+>G GCGGCGACCT
+>O GCGGCGTCCC
+```
+
+</details>
+
 
 ## Evolutionary Distance
 
@@ -96,13 +110,16 @@ Since there are $30$ sites, this works out to about 17 mutations.
 
 ## Exercise 2
 
-In this example, find an estimate for the rate of mutations per site per year.
+1. In this example, find an estimate for the rate of mutations per site per year.
+
+2. For the 4-leaf gene tree in the previous example, use the Jukes-Cantor correction formula to convert the labelled substitution probabilities into units of evolutionary distance, and write the gene tree as in Newick format.
 
 <details>
 <summary><strong>See Answer</strong></summary>
 
-We estimated the path between two leaves to have length $d=.57$. This path consists of two edges, each representing 400 million years of evolution. Therefore the expected number of mutations per site per year is $\frac{.57}{8\times 10^8}=0.7\times 10^{-9}$. 
+1. We estimated the path between two leaves to have length $d=.57$. This path consists of two edges, each representing 400 million years of evolution. Therefore the expected number of mutations per site per year is $\frac{.57}{8\times 10^8}=0.7\times 10^{-9}$. 
 
+2. `(((H:.052,C:.052):.107,G:.167):.052,O:.233);`
 </details>
 
 
