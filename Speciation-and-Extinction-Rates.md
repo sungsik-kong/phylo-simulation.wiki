@@ -22,4 +22,4 @@ For more details, see [^Harmon]. Here is a visual example of a tree being built 
 
 # References
 
-[^Harmon] Luke J. Harmon, Phylogenetic Comparative Methods, Chapter 10, https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model
+[^Harmon]: Luke J. Harmon, Phylogenetic Comparative Methods, Chapter 10, https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model
