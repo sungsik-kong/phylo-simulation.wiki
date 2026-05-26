@@ -45,11 +45,13 @@ One way to summarize the diversification is through a **lineage through time (LT
 </div>
 
 
-## Extensions and cautions
+## Cautions
 
 So far we have considered only the **simple birth-death process**, which assumes that the parameters $\mu$ and $\lambda$ (or equivalently, $r$ and $\epsilon$) are (1) constant throughout time, and (2) are the same for all lineages in the tree. The first assumption is not appropriate for persisting over long geological time scales (e.g., due to mass extinction events), and the second assumption is unrealistic for large, highly diverse clades.
 
 * We have assumed that all surviving lineages have been sampled. Incomplete sampling can lead to overestimation of extinction rates and underestimation of speciation rates (see [3](#fn3).)
+
+* LTT plots do not uniquely determine the birth-death parameters  $\mu$ and $\lambda$ (See [4](#fn4) but also [5](#fn5))
 
 * 
 
@@ -63,3 +65,10 @@ So far we have considered only the **simple birth-death process**, which assumes
 
 <a id="fn3"></a>
 [3] Sean Nee, Robert M. May, and Paul H. Harvey, The reconstructed evolutionary process, Phil. Trans. R. Soc. London. B (1994).
+
+<a id="fn4"></a>
+[4] Stilianos Louca and Matthew W. Pennell, Extant timetrees are consistent with a myriad of diversification histories, Nature (2020). [DOI: 10.1038/s41586-020-2176-1](https://doi.org/10.1038/s41586-020-2176-1)
+
+
+<a id="fn5"></a>
+[5] Brandon Legried and Jonathan Terhorst, A class of identifiable phylogenetic birth–death models, Proc. Natl. Acad. Sci. U.S.A. (2022) [DOI: 10.1073/pnas.2119513119](https://doi.org/10.1073/pnas.2119513119)
