@@ -94,7 +94,7 @@ The symmetry assumption of the Jukes Cantor model can be diagramed by [DIAGRAM]
 where $\mu>0$ the mutation rate per-site per unit time. Equivalently, we can represent this by the rate matrix
 
 <div align="center">
-  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/juke-cantor-transition-matrix.png" width="500">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/JC-rate-matrix.png" width="500">
 </div>
 
 <!--
