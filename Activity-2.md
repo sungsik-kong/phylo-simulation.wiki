@@ -60,7 +60,6 @@ letters long, and are often broken up into lines of between 60-80 characters
 each. For a full specification of the FASTA file format, see [https://blast.ncbi.nlm.nih.gov/doc/blast-topics/](https://blast.ncbi.nlm.nih.gov/doc/blast-topics/).
 
 
-* Generate a multiple sequence alignment with 500 base pairs for this gene tree.
 
 * Adding the options `-op` or `-on` will change the format of the output to PHYLIP or NEXUS respectively. Try these options and see how the output changes.
 
@@ -69,13 +68,13 @@ each. For a full specification of the FASTA file format, see [https://blast.ncbi
 
 <br>
 
-1. For 500 bp:
 ```
 seq-gen -mHKY -t1 -l500 primate-gene.tree > primate-gene.fasta
 cat primate-gene.fasta
 ```
 
-2. NEXUS file. Running
+
+To generate NEXUS file, run
 ```
 seq-gen -mHKY -t1 -l60 -on primate-gene.tree > primate-gene.nex
 cat primate-gene.nex
@@ -115,7 +114,7 @@ END;
 ```
 
 
-PHYLIP file. Running
+To generate PHYLIP file format, run
 
 ```
 seq-gen -mHKY -t1 -l60 -op primate-gene.tree > primate-gene.phy
@@ -134,6 +133,52 @@ O         AAGAACTTGGAGGTAGCGTGTTGGGACTTACAGGCTGATAGTCACAATTACACATTACCT
 ```
 
 </details>
+
+* Generate a multiple sequence alignment with 500 base pairs for this gene tree.
+
+<details>
+<summary><span style="color:#1f6feb;"><strong>Code</strong></span></summary>
+
+<br>
+
+```
+seq-gen -mHKY -t1 -l500 primate-gene.tree > primate-gene.fasta
+cat primate-gene.fasta
+```
+</details>
+
+* We can scale all the branches of the gene tree my adding option `-s`. What patterns do you observe in your sequences when the scaling factor is very close to zero? When it is very large?
+
+
+<details>
+<summary><span style="color:#1f6feb;"><strong>Code</strong></span></summary>
+
+<br>
+Small scaling: `seq-gen -mHKY -t1 -s.01 -l60 primate-gene.tree` returns sequences that are highly correlated (or even identical):
+```
+>H
+GGCGTCTCAGTGATCGTATTGAATAGATTCTACATTTATGGGGTGTCTTAGTTTTGCGTC
+>C
+GGCGTCTCAGTGATCGTATTGAATAGATTCTACATTTATGGGGTGTCTTAGTTTTGCGTC
+>G
+GGCGTCTCAGTGATCGTATTGAATAGATTCTACATTTATGGGGTGTCTTAGTTTTGCGTC
+>O
+GGCGTCTCAGTGATCGTATTGAATAGATTCTACATTTATGGGGTGTCTTAGTTTTGCGTC
+```
+
+Large scaling: `seq-gen -mHKY -t1 -s10 -l60 primate-gene.tree` returns sequences that are nearly independent.
+```
+>H
+AATCCATCCCAGCAGCTTCTCATATCTGACCCCTTATCCTCAGGCATGGCCTGTCGTTTA
+>C
+CATTAAGGCAGAACGCTTCTGACCCTGCCACCAAAGATGTATGGACCTAATAGTTACTAT
+>G
+AAATGCGCGCGGAAAACTTTCTGGTGTTAGGCTCAGCTTTTGGACAAGGTTAAAGGAAAC
+>O
+ACTGAACGCCTACCCAAGTGTCGCGGGATGAGGATTGAACCGGGATTATCCTGTGAGCTA
+```
+</details>
+
 
 
 ## 1.2 Generating a Multilocus Dataset
