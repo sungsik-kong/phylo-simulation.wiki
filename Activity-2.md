@@ -188,25 +188,24 @@ O         AAGAACTTGGAGGTAGCGTGTTGGGACTTACAGGCTGATAGTCACAATTACACATTACCT
 
 ## 1.2 Generating a Multilocus Dataset
 
-In this activity, we will generate a synthetic genome consisting of $m$ genes, each having length $k$ bp.
+In this activity, we will generate a synthetic genome consisting of $m$ genes, each having length $k$ bp. We begin by generating two gene trees.
 
+```
+ms 4 2 -T -I 4 1 1 1 1 -ej 1 4 3 -ej 2 3 2 -ej 4 2 1 | grep "^(" > two-gene-trees.trees
+```
 
-ms 4 10 -T -I 4 1 1 1 1 -ej 1 4 3 -ej 2 3 2 -ej 4 2 1 | grep "^(" > gene-trees.trees
+<details>
+<summary><span style="color:#1f6feb;"><strong>Sample output</strong></span></summary>
+
+<br>
 
 ```
 (1:4.980,(2:2.286,(3:1.909,4:1.909):0.377):2.693);
 (1:5.261,(2:3.848,(3:1.008,4:1.008):2.840):1.413);
-(1:4.235,(3:2.189,(2:2.081,4:2.081):0.108):2.046);
-(1:4.086,(2:3.156,(3:1.759,4:1.759):1.397):0.930);
-(1:4.555,(2:2.225,(3:1.436,4:1.436):0.790):2.330);
-((3:1.125,4:1.125):3.801,(1:4.628,2:4.628):0.298);
-(1:6.229,(2:2.325,(3:1.574,4:1.574):0.751):3.905);
-(1:4.543,(2:2.675,(3:1.052,4:1.052):1.623):1.867);
-(1:4.164,(2:2.624,(3:1.262,4:1.262):1.362):1.540);
-(1:4.266,(2:2.748,(3:1.120,4:1.120):1.628):1.518);
 
 ```
 
+</details>
 
 
 ## 1.3. Relaxing the Jukes-Cantor symmetry assumptions
