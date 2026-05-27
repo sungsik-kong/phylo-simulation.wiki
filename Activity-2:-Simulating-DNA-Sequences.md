@@ -32,7 +32,11 @@ cat primate-gene.fasta
 ```
 
 
-The output takes the form
+
+<details>
+<summary><span style="color:#1f6feb;"><strong>Example output file</strong></span></summary>
+
+<br>
 
 ```
 >H
@@ -44,6 +48,8 @@ CGGAAGAACCGCCAACACTGCAGCGTTCAGAAGACGGGGGATTCACTAGCCCGTAGACGG
 >O
 TGGAAGAGCCGCTACTACGGCACGGCTCAGATGTAGGGGGGGAGGTAAGCCAATGAAAGA
 ```
+
+</details>
 
 The file `primate-gene.fasta` is an example of a FASTA file, which is a format
 for representing a multiple sequence alignment. Some notes
