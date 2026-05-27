@@ -137,3 +137,11 @@ where $\kappa$ is relative rate parameter of transitions to transversions.
 In Seq-Gen, we can generate data according to the K2P model by passing the
 function `seq-gen` with the options `-mHKY -tκ`
 
+
+# References and further readings
+
+Matthew William Hahn. Molecular population genetics. Oxford University Press,
+2018.
+
+David A. Baum and Stacy D. Smith, Tree Thinking, W.H. Freeman and Company
+(2013).
