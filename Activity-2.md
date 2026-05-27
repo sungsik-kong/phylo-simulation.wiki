@@ -296,8 +296,8 @@ where $\mu>0$ the mutation rate per-site per unit time. Equivalently, we can rep
 ```
 -->
 
-In this matrix, when
-$i\neq j$, $q_{ij}$ is the rate of of transitioning from $i$ to $j$, for
+In this matrix, 
+ $q_{ij}$, $i\neq j$, is the rate of of transitioning from $i$ to $j$, for
 $i,j\in \left\\{ \mathtt{A},\mathtt{C},\mathtt{G},\mathtt{T}\right\\}.$ Here,
 $q_{ii}$ is chosen so that each row sums to 1.
 
