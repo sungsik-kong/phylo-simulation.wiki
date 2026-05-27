@@ -91,9 +91,13 @@ The symmetry assumption of the Jukes Cantor model can be diagramed by [DIAGRAM]
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/juke-cantor-transition-diagram.png" width="500">
 </div>
 
+where $\mu>0$ the mutation rate per-site per unit time. Equivalently, we can represent this by the rate matrix
 
-or equivalently, by the rate matrix
+<div align="center">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/juke-cantor-transition-matrix.png" width="500">
+</div>
 
+<!--
 ```math
 \begin{equation*}
   Q_{\rm JC}
@@ -105,10 +109,11 @@ or equivalently, by the rate matrix
   \end{bmatrix}
 \end{equation*}
 ```
+-->
 
-where $\mu>0$ the mutation rate per-site per unit time. In this matrix, when
+In this matrix, when
 $i\neq j$, $q_{ij}$ is the rate of of transitioning from $i$ to $j$, for
-$i,j\in {\mathtt{A},\mathtt{C},\mathtt{G},\mathtt{T}}$. Here,
+$i,j\in \left\\{ \mathtt{A},\mathtt{C},\mathtt{G},\mathtt{T}\right\\}.$ Here,
 $q_{ii}$ is chosen so that each row sums to 1.
 
 The structure of this matrix therefore encodes the the symmetry assumption
