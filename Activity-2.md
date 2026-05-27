@@ -111,7 +111,7 @@ ACTGAACGCCTACCCAAGTGTCGCGGGATGAGGATTGAACCGGGATTATCCTGTGAGCTA
 
 
 
-3. Adding the options `-op` or `-on` will change the format of the output to PHYLIP or NEXUS respectively. Try these options and see how the output changes.
+3. Adding the options `-op` or `-on` will change the format of the output to [PHYLIP](https://www.phylo.org/index.php/help/phylip) or [NEXUS](https://www.phylo.org/index.php/help/nexus) respectively. Try these options and see how the output changes.
 
 <details>
 <summary><span style="color:#1f6feb;"><strong>Code</strong></span></summary>
