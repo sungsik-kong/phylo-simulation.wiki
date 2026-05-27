@@ -61,7 +61,7 @@ each. For a full specification of the FASTA file format, see [https://blast.ncbi
 
 ### Exercises
 
-* Generate a multiple sequence alignment with 500 base pairs for this gene tree.
+1. Generate a multiple sequence alignment with 500 base pairs for this gene tree.
 
 <details>
 <summary><span style="color:#1f6feb;"><strong>Code</strong></span></summary>
@@ -74,7 +74,7 @@ cat primate-gene.fasta
 ```
 </details>
 
-* We can scale all the branches of the gene tree my adding option `-s`. What patterns do you observe in your sequences when the scaling factor is very close to zero? When it is very large?
+2. We can scale all the branches of the gene tree my adding option `-s`. What patterns do you observe in your sequences when the scaling factor is very close to zero? When it is very large?
 
 
 <details>
@@ -112,8 +112,7 @@ ACTGAACGCCTACCCAAGTGTCGCGGGATGAGGATTGAACCGGGATTATCCTGTGAGCTA
 
 
 
-
-* Adding the options `-op` or `-on` will change the format of the output to PHYLIP or NEXUS respectively. Try these options and see how the output changes.
+3. Adding the options `-op` or `-on` will change the format of the output to PHYLIP or NEXUS respectively. Try these options and see how the output changes.
 
 <details>
 <summary><span style="color:#1f6feb;"><strong>Code</strong></span></summary>
