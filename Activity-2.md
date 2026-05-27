@@ -87,6 +87,10 @@ cat primate-gene.fasta
 
 The symmetry assumption of the Jukes Cantor model can be diagramed by [DIAGRAM]
 
+<div align="center">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/juke-cantor-transition-diagram.png" width="500">
+</div>
+
 
 or equivalently, by the rate matrix
 
