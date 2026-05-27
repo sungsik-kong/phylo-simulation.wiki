@@ -22,7 +22,7 @@ echo "(((H:.052,C:.052):.107,G:.167):.052,O:.233);" > primate-gene.tree
 ```
 
 We now use `primate-gene.tree` as the input. To simulate the Jukes-Cantor model,
-we will run `seq-gen ` with the options `-mHKY -t1` (as the Jukes-Cantor model
+we will run `seq-gen` with the options `-mHKY -t1` (as the Jukes-Cantor model
 is a special case of a more general model called HKY85). The following code
 generates four aligned sequences of length 60.
 
