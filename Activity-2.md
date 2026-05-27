@@ -12,9 +12,8 @@
 
 ## 1.1. Generating a DNA Sequence for a Gene
 
-
 For this activity, we will use Seq-Gen to run the Jukes-Cantor process on the
-primate gene tree from Excercise 2. First, save the Newick tree as a file using
+primate gene tree from Exercise 2. First, save the Newick tree as a file using
 the following shell command:
   
 ```
