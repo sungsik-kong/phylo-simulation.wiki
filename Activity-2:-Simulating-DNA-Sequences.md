@@ -30,6 +30,8 @@ generates four aligned sequences of length 60.
 seq-gen -mHKY -t1 -l60 primate-gene.tree > primate-gene.fasta
 cat primate-gene.fasta
 ```
+
+
 The output takes the form
 
 ```
@@ -96,7 +98,7 @@ or equivalently, by the rate matrix
 
 where $\mu>0$ the mutation rate per-site per unit time. In this matrix, when
 $i\neq j$, $q_{ij}$ is the rate of of transitioning from $i$ to $j$, for
-$i,j\in \left\{\mathtt{A},\mathtt{C},\mathtt{G},\mathtt{T}\right\}$. Here,
+$i,j\in {\mathtt{A},\mathtt{C},\mathtt{G},\mathtt{T}}$. Here,
 $q_{ii}$ is chosen so that each row sums to 1.
 
 The structure of this matrix therefore encodes the the symmetry assumption
