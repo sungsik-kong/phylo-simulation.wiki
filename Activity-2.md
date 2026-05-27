@@ -218,6 +218,8 @@ The two output files are named `primate-sequences_1.fasta` and `primate-sequence
 
 <br>
 
+The content of the two files will look something like this:
+
 ```
 >1
 AGCCGTCAATGTTGGCTATTCTTGGAGGCCCGCGTATCCCACAACGCGTCCAGTATTTAGCGCTCTATGCAC
@@ -254,8 +256,19 @@ GGAAGGGTCGTAGGACGGATAAGGCCTGCAAAGAGCCTCACGACTTATAAATTCGACCGTGGATGAGGTACT
 </details>
 
 
+TODO:
+* Concatenating sequences
+* Computing site pattern frequencies
 
-## 1.3. Relaxing the Jukes-Cantor symmetry assumptions
+
+### Exercises
+
+1. Generate a combined multisequence alignment consisting of $m=10000$ genes, each consisting of $k$ base pairs.
+
+2. ???
+
+## 1.3. Relaxing the Jukes-Cantor symmetry assumptions: The K2P Substitution Model
+
 
 The symmetry assumption of the Jukes Cantor model can be diagramed by [DIAGRAM]
 
@@ -318,6 +331,8 @@ where $\kappa$ is relative rate parameter of transitions to transversions.
 In Seq-Gen, we can generate data according to the K2P model by passing the
 function `seq-gen` with the options `-mHKY -tκ`
 
+
+## Relaxing equal frequencies assumption: The HKY Substitution Model
 
 # References and further readings
 
