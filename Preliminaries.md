@@ -13,7 +13,7 @@ Before starting the workshop activities, please install the required software be
 | `ms` | Command-line software | Coalescent and gene tree simulation | [Link](http://home.uchicago.edu/rhudson1/source/mksamples.html) |
 | `DensiTree` | Standalone Java software | Visualizing many gene trees simultaneously | [Link](https://www.cs.auckland.ac.nz/~remco/DensiTree/DensiTree.html) |
 | `Seq-Gen` | Command-line software | Simulating sequence evolution | [Link](https://github.com/rambaut/Seq-Gen) |
-| `seq-kit` | Command-line software | Toolkit for FASTA/Q file manipulation | [Link](https://bioinf.shenwei.me/seqkit/) |
+| `SeqKit` | Command-line software | Toolkit for FASTA/Q file manipulation | [Link](https://bioinf.shenwei.me/seqkit/) |
 | `AMAS` (optional) | Python script | Program for alignment manipulation | [Link](https://github.com/marekborowiec/AMAS/) |
 
 ---
