@@ -822,9 +822,9 @@ and Yano 1985). (The rate matrix for HKY85 can be found
 
 2. The most general "time-reversible" model is the General Time Reversible
    (GTR) model, which can be implemented with the `seq-gen` function using the
-   flag `-mGTR`. The GTR substitution supports up to 6 rate parameters:
+   flag `-mGTR`. The GTR substitution supports up to 6 rate parameters with the flag `-r x1,x2,x3,x4,x5,x6`, where
 
-   * x1: $\mathtt{A} \leftrightarrow \mathtt{C}$
+   * x1: $\mathtt{A} \leftrightarrow \mathtt{C}$ (rate of mutation from $\mathtt{A}$ to $\mathtt{C}$ and vis-versa)
 
    * x2: $\mathtt{A} \leftrightarrow \mathtt{G}$
 
