@@ -318,10 +318,10 @@ model has rate matrix
 \begin{equation*}
   Q_{\rm K2P} =
   \begin{bmatrix}
-   -(\kappa+2)& \kappa& 1&1 \\
-   \kappa& -(\kappa+2)& 1&1 \\
-   1& 1&-(\kappa+2) &\kappa \\
-   1& 1& \kappa& -(\kappa+2)
+   -(\kappa+2)& 1& \kappa& 1 \\
+   1& -(\kappa+2)& 1&\kappa \\
+   \kappa& 1&-(\kappa+2) &1 \\
+   1&  \kappa& 1&-(\kappa+2)
   \end{bmatrix}
 \end{equation*}
 ```
