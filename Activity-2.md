@@ -668,35 +668,10 @@ illustrated in the following state diagram:
 
 Equivalently, we can represent this by the **rate matrix**:
 
-```math
-\begin{equation*}
-  Q_{\rm JC} = \bordermatrix{
-    & \mathtt{A} & \mathtt{C} & \mathtt{G} & \mathtt{T} \cr
-    \mathtt{A} & -3\alpha & \alpha & \alpha & \alpha \cr
-    \mathtt{C} & \alpha & -3\alpha & \alpha & \alpha \cr
-    \mathtt{G} & \alpha & \alpha & -3\alpha & \alpha \cr
-    \mathtt{T} & \alpha & \alpha & \alpha & -3\alpha
-  }
-\end{equation*}
-```
+<div align="center">
+<img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/jc-rate-matrix.png" width="500">
+</div>
 
-<!-- <div align="center"> -->
-<!--   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/JC-rate-matrix.png" width="500"> -->
-<!-- </div> -->
-
-<!--
-```math
-\begin{equation*}
-  Q_{\rm JC}
-  \begin{bmatrix}
-    -\mu & \frac{\mu}{3} & \frac{\mu}{3} & \frac{\mu}{3}\\
-    \frac{\mu}{3}& -\mu &  \frac{\mu}{3} & \frac{\mu}{3}\\
-    \frac{\mu}{3}&  \frac{\mu}{3} &-\mu & \frac{\mu}{3}\\
-    \frac{\mu}{3}&  \frac{\mu}{3} & \frac{\mu}{3}& -\mu
-  \end{bmatrix}
-\end{equation*}
-```
--->
 
 In this matrix, $q_{ij}$, $i\neq j$, is the rate of of mutating from $i$ to
  $j$, for $i,j\in \left\\{
@@ -719,18 +694,9 @@ for both transitions and transversion.
 If we assume that transitions occur at rate $\alpha$ and transversions at rate
 $2\beta$, then the K2P model is governed by the following rate matrix:
 
-```math
-
-\begin{equation*}
-  Q_{\rm K2P} = \bordermatrix{
-    & \mathtt{A} & \mathtt{C} & \mathtt{G} & \mathtt{T} \cr
-    \mathtt{A}& - \alpha - 2\beta& \beta& \alpha& \beta \cr
-    \mathtt{C}& \beta& -\alpha-2\beta& \beta&\alpha \cr
-    \mathtt{G}& \alpha& \beta&-\alpha-2\beta &\beta \cr
-    \mathtt{T}& \beta&  \alpha& \beta&-\alpha-2\beta
-  }
-\end{equation*}
-```
+<div align="center">
+<img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/k2p-rate-matrix.png" width="500">
+</div>
 
 The **transition/transversion ratio** is $t = \alpha/2\beta$. 
 
