@@ -206,3 +206,4 @@ Alternatively, you can download the script directly from github [here](https://g
 chmod +x AMAS.py
 sudo mv AMAS.py /usr/local/bin/
 ```
+which will allow you to run the program using the shell command `AMAS.py`.
