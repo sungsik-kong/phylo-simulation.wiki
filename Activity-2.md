@@ -243,7 +243,7 @@ characters each. For a full specification of the FASTA file format, see
 
 
 
-# 2. Generating a Multilocus Dataset
+# 2. Generating a multilocus dataset
 
 ## 2.1 Two gene dataset
 
@@ -537,10 +537,10 @@ TODO:
    your results with the answer to the previous problem. 
    
    
-  <details>
-  <summary><span style="color:#1f6feb;"><strong>Show answer</strong></span></summary>
+   <details>
+   <summary><span style="color:#1f6feb;"><strong>Show answer</strong></span></summary>
 
-  <br>
+   <br>
 
    Run the following shell code from `primate-genes/`
    
@@ -574,7 +574,7 @@ TODO:
    original species tree.
 
 
-  </details>   
+   </details>   
    
 3. What explains the discrepancy between the distance estimates in the
    previous two problems?
