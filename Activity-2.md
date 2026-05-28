@@ -842,7 +842,7 @@ and Yano 1985). (The rate matrix for HKY85 can be found
    the GTR+Γ model, and when also used with the `-i` option for invariant
    sites, it is called the GTR+Γ+I model. This model is sufficiently general
    for many purposes, and indeed all of the other models we have considered
-   are submodels.
+   are submodels of it.
    
    Simulate a multisequence alignemnt consisting of $m=10000$ genes, each with
    $k=500$ base pairs under the GTR+Γ+I model, using arbitrary parameter
