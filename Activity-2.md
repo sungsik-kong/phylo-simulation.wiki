@@ -832,7 +832,7 @@ organisms.
 The assumption that all base frequencies are close to $1/4$ can be relaxed.
 This is done, for example, in the HKY85 substitution model (Hasegawa, Kishino,
 and Yano 1985). (The rate matrix for HKY85 can be found
-[here](https://cran.r-project.org/web/packages/jackalope/vignettes/sub-models.html))
+[here](https://cran.r-project.org/web/packages/jackalope/vignettes/sub-models.html)).
 
 ### Exercises 
 
@@ -858,17 +858,17 @@ and Yano 1985). (The rate matrix for HKY85 can be found
    (GTR) model, which can be implemented with the `seq-gen` function using the
    flag `-mGTR`. The GTR substitution supports up to 6 rate parameters:
 
-   * x1: $\mathttt{A} \leftrightarrow \mathttt{C}$
+   * x1: $\mathtt{A} \leftrightarrow \mathtt{C}$
 
-   * x2: $\mathttt{A} \leftrightarrow \mathttt{G}$
+   * x2: $\mathtt{A} \leftrightarrow \mathtt{G}$
 
-   * x3: $\mathttt{A} \leftrightarrow \mathttt{T}$
+   * x3: $\mathtt{A} \leftrightarrow \mathtt{T}$
 
-   * x4: $\mathttt{C} \leftrightarrow \mathttt{G}$
+   * x4: $\mathtt{C} \leftrightarrow \mathtt{G}$
 
-   * x5: $\mathttt{C} \leftrightarrow \mathttt{T}$
+   * x5: $\mathtt{C} \leftrightarrow \mathtt{T}$
 
-   * x6: $\mathttt{G} \leftrightarrow \mathttt{T}$
+   * x6: $\mathtt{G} \leftrightarrow \mathtt{T}$
    
    along with arbitrary base frequencies (e.g., set with the `-f` option).
    
