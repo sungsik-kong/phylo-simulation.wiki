@@ -121,7 +121,7 @@ You should see simulated gene trees in Newick format printed.
 ---
 # 4. Install DensiTree
 
-DensiTree will be used to visualize many gene trees simultaneously. Download `DensiTree.v3.1.0.jar` (as of May 2026) from:
+DensiTree will be used to visualize many gene trees simultaneously. The following installation method works with both MacOS and Linux. First, download `DensiTree.v3.1.0.jar` (as of May 2026) from:
 
 ```text
 https://www.cs.auckland.ac.nz/~remco/DensiTree/DensiTree.html
