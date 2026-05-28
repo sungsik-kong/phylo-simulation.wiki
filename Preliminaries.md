@@ -1,5 +1,5 @@
 > **Note:** 
-> The installation instructions below are primarily written for **macOS** users. For **Windows** or other operating systems, please refer to the official developer websites linked below for platform-specific installation instructions and perform the equivalent steps described for macOS.
+> The installation instructions below are primarily written for **macOS** and **Linux** users. For **Windows** or other operating systems, please refer to the official developer websites linked below for platform-specific installation instructions.
 
 # Preliminaries: Software Installation
 
@@ -81,9 +81,7 @@ library(ape)
 
 # 3. Install `ms`
 
-`ms` is a command-line coalescent simulator for generating gene trees.
-
-Download `ms.tar.gz` by clicking the [LINK] to `ms.folder` from:
+`ms` is a command-line coalescent simulator for generating gene trees. The following instructions work for both MacOS and Linux. First, download `ms.tar.gz` by clicking the link to `ms.folder` from:
 
 ```text
 http://home.uchicago.edu/rhudson1/source/mksamples.html
@@ -129,13 +127,14 @@ DensiTree will be used to visualize many gene trees simultaneously. Download `De
 https://www.cs.auckland.ac.nz/~remco/DensiTree/DensiTree.html
 ```
 
-DensiTree requires Java 8. Make you have updated your Java. Run DensiTree:
+DensiTree requires Java 8. Make you have updated your Java. To run DensiTree, use the command
 
 ```bash
 java -jar DensiTree.v3.1.0.jar
 ```
+If successful, a GUI window should appear.
 
-If you receive a Java version error, install Java 17:
+If you receive a Java version error on MacOS, install Java 17:
 
 ```bash
 brew install openjdk@17
@@ -146,30 +145,35 @@ Then try:
 ```bash
 /opt/homebrew/opt/openjdk@17/bin/java -jar DensiTree.v3.1.0.jar
 ```
-If successful, a GUI window should appear.
+
+If you receive an error on Linux, make sure Java is properly installed using
+
+```bash
+sudo apt install default-jre
+```
 
 ---
 # 5. Install Seq-Gen
 
-We will use the program Seq-Gen to simulate sequence evolution. To install it, first download `Seq-Gen-1.3.5.tar.gz` from Github here:
+We will use the program Seq-Gen to simulate sequence evolution. The following installation method works for both MacOS and Linux. First, download `Seq-Gen-1.3.5.tar.gz` from Github here:
 
 ```
 https://github.com/rambaut/Seq-Gen/releases/tag/v1.3.5
 ```
 
 Extract with 
-```
+```bash
 tar -xvf Seq-Gen-1.3.5.tar.gz 
 ```
 
 Then navigate to the directory `Seq-Gen-1.3.5/source/` and run
-```
+```bash
 make
 ```
 
 You should now be able to run Seq-Gen by running `./seq-gen` from the `Seq-Gen-1.3.5/source/` directory.
 To run it easily from any directory, run
-```
+```bash
 sudo mv seq-gen /usr/local/bin/
 ```
 
@@ -179,31 +183,37 @@ A link to the Seq-Gen manual can be found here: [Seq-Gen manual](http://rambaut.
 
 # 6. Install SeqKit
 
-We will use SeqKit for working with FASTA files. For Debian-based systems, it suffices to run
+We will use SeqKit for working with FASTA files. For MacOS, SeqKit can be installed using
 
+```bash
+brew install seqkit
 ```
+
+For Debian-based systems, SeqKit can be installed using
+
+```bash
 sudo apt install seqkit
 ```
 
-Alternatively, download the binary from [https://github.com/shenwei356/seqkit/releases/tag/v2.13.0](https://github.com/shenwei356/seqkit/releases/tag/v2.13.0)
+You should now be able to run SeqKit by running the shell command `seqkit` from any directory.
 
-then extract it with `tar -xvf seqkit_linux_amd64.tar.gz`  and copy the executable to `/usr/local/bin` using `sudo mv seqkit /urs/local/bin/`
+Multiple other installation methods are listed [here](https://bioinf.shenwei.me/seqkit/).
 
-Other installation methods can be found [here](https://bioinf.shenwei.me/seqkit/).
+For example, if the above methods do not work, one can download the binary directly from [https://github.com/shenwei356/seqkit/releases/tag/v2.13.0](https://github.com/shenwei356/seqkit/releases/tag/v2.13.0), then extract it with `tar -xvf seqkit_linux_amd64.tar.gz`  and copy the executable to `/usr/local/bin` using `sudo mv seqkit /urs/local/bin/`
 
 
 # 7. AMAS (Alignment manipulation and summary statistics)
 
-This software is optional and requires python3. It can be installed with 
+AMAS is a python script (hence requires Python3). It is optional for the tutorial, but very useful for doing certain tasks with FASTA files. It can be installed on both MacOS and Linux using the Python package installer `pip` with the command
 
 ```
 pip install amas
 ```
 
-Alternatively, you can download the script directly from github [here](https://github.com/marekborowiec/AMAS/tree/master/amas) and then run
+Alternatively, you can download the script `AMAS.py` directly from github [here](https://github.com/marekborowiec/AMAS/tree/master/amas) and then run
 
 ```
 chmod +x AMAS.py
 sudo mv AMAS.py /usr/local/bin/
 ```
-which will allow you to run the program using the shell command `AMAS.py`.
+You should now be able to run the program from any directory using the shell command `AMAS.py`.
