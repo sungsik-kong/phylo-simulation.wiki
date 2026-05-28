@@ -13,9 +13,7 @@ In this activity, we will
 
 ---
 
-# 1. Species Tree Simulation
-
-## 1.1. Generating a DNA Sequence for a Gene
+# 1. Generating a DNA Sequence for a Single Gene
 
 For this activity, we will use Seq-Gen to run the Jukes-Cantor process on the
 primate gene tree from Exercise 2. First, save the Newick tree as a file using
@@ -64,7 +62,7 @@ millions of letters long, and are often broken up into lines of between 60-80
 characters each. For a full specification of the FASTA file format, see
 [https://blast.ncbi.nlm.nih.gov/doc/blast-topics/](https://blast.ncbi.nlm.nih.gov/doc/blast-topics/).
 
-### Exercises
+## Exercises
 
 1. Generate a multiple sequence alignment with 500 base pairs for this gene tree.
 
@@ -218,9 +216,6 @@ characters each. For a full specification of the FASTA file format, see
    </details>
 
 
-
-
-
    <details>
    <summary><span style="color:#1f6feb;"><strong>PHYLIP Format</strong></span></summary>
 
@@ -248,9 +243,9 @@ characters each. For a full specification of the FASTA file format, see
 
 
 
-## 1.2 Generating a Multilocus Dataset
+# 2. Generating a Multilocus Dataset
 
-### Two gene dataset
+## 2.1 Two gene dataset
 
 In this activity, we will generate a synthetic genome consisting of $m$ genes,
 each having length $k$ bp. We begin by generating two gene trees.
@@ -351,7 +346,7 @@ This writes the output to the file `primate-combined.fasta`. Note that the
 order of the taxa has been rearranged, but this is harmless.
 
 
-### Thousand gene dataset
+## 2.2 One thousand gene dataset
 
 Next, we will generate a larger alignment consisting of $m=1000$ genes, each
 with $k=500$ base pairs. We will assume the true species tree is
@@ -501,7 +496,7 @@ TODO:
 * Computing site pattern frequencies
 
 
-### Exercises
+## Exercises
 
 1. Use the R function `dist.dna` (from the ape library) to estimate pairwise
    distances between the four speices 1,2,3, and 4. Compare the estimated
@@ -639,7 +634,7 @@ TODO:
 
 
 
-## 1.3. Relaxing the Jukes-Cantor symmetry assumptions: The K2P Substitution Model
+# 3. Relaxing the Jukes-Cantor symmetry assumptions: The K2P Substitution Model
 
 
 The symmetry assumption of the Jukes Cantor model can be described by the
