@@ -60,7 +60,7 @@ it. The sequences are represented by strings of A,C,G, and Ts. In this case,
 the strings are of length 60, but for whole genomes, these may be many
 millions of letters long, and are often broken up into lines of between 60-80
 characters each. For a full specification of the FASTA file format, see
-[https://blast.ncbi.nlm.nih.gov/doc/blast-topics/](https://blast.ncbi.nlm.nih.gov/doc/blast-topics/).
+[here](https://blast.ncbi.nlm.nih.gov/doc/blast-topics/).
 
 ## Exercises
 
