@@ -492,9 +492,6 @@ close:
 
 </details>
 
-TODO:
-* Computing site pattern frequencies
-
 
 ## Exercises
 
