@@ -200,7 +200,7 @@ This software is optional and requires python3. It can be installed with
 pip install amas
 ```
 
-Alternatively, you can download the script directly [here](https://github.com/marekborowiec/AMAS/blob/master/amas/AMAS.py) and then run
+Alternatively, you can download the script directly from github [here](https://github.com/marekborowiec/AMAS/tree/master/amas) and then run
 
 ```
 chmod +x AMAS.py
