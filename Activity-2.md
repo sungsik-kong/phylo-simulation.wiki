@@ -117,9 +117,10 @@ characters each. For a full specification of the FASTA file format, see
 
 2. We can scale all the branches of the gene tree my adding option `-s#`,
    where `#` is a number representing a scaling factor by which all branch
-   lengths are multiplied. This is useful for simulating variable mutation
-   rates. What patterns do you observe in your sequences when the scaling
-   factor is very close to zero? When it is very large?
+   lengths are multiplied. (For example, `-s2` would double the length of each
+   branch before generating sequences.) This is useful for simulating variable
+   mutation rates. What patterns do you observe in your sequences when the
+   scaling factor is very close to zero? When it is very large?
 
 
    <details>
@@ -386,7 +387,7 @@ output will all be stored in the directory `primate-genes/`.
 ```
 mkdir -p primate-genes
 ms 4 1000 -T -I 4 1 1 1 1 -ej 0.25 4 3  -ej 0.5 3 2  -ej 1.0 2 1 | grep "^(" > thousand-gene-trees.trees
-seq-gen -mHKY -l500 -s1 -of "thousand-gene-trees.trees" -y "primate-genes/gene"
+seq-gen -mHKY -l500 -of "thousand-gene-trees.trees" -y "primate-genes/gene"
 cd primate-genes
 seqkit concat gene_*.fasta --out-file primate-combined-msa.fasta
 ```
@@ -543,7 +544,7 @@ close:
    
    ```
    echo "(1:1,(2:.5,(3:.25,4:.25):.25):.5);" > speciesTree.tree
-   seq-gen -mHKY -l500000 -s1 -of "speciesTree.tree" -y "no-ILS-msa"   
+   seq-gen -mHKY -l500000 -of "speciesTree.tree" -y "no-ILS-msa"   
    ```
    
    This will return a single fasta file containing four aligned sequences of
@@ -603,11 +604,28 @@ close:
    rgamma(1, shape = 2, rate = 2)
    ```
    
-5. So far we have assumed that all genes have the same length, $k$. Let's
-   relax this assumption. Generate an alignment with $m=1000$ genes whose
-   lengths (in bp) are approximately normally distributed with mean 500 and
-   standard deviation 50 (e.g., for each gene, `k = round(rnorm(1, mean=500,
-   sd=1),0)`).
+5. Another option for modeling rate heterogeneity is the rates-across-sites
+   (RAS) model, in which the mutation rate of each site is multiplied by an
+   independent gamma-distributed scaling factor (with mean 1) [Yang 1993].
+   This can be implemented in the `seq-gen` function using the optional flag
+   `-a#` where `#` is a number representing the shape parameter $\alpha$ of
+   the gamma distribution. This results in mutation rates that are
+   gamma-distributed with variance $1/\alpha$, so smaller $\alpha$ corresponds
+   to higher heterogeneity).
+   
+   On the other hand, some sites are conserved (e.g., due to selection) making
+   their effective mutation rate 0. These are called **invariant sites**. This
+   can be implmented with the optional flag `-i#`, where `#` is the desired
+   proportion of invariant sites.
+   
+   Simulate a multisequence alignment using the rates-across-sites model, in
+   which the proportion of invariant sites is .2.
+   
+6. So far we have assumed that all genes have the same sequence length, $k$.
+   Let's relax this assumption. Generate an alignment with $m=1000$ genes
+   whose lengths (in bp) are approximately normally distributed with mean 500
+   and standard deviation 50 (e.g., for each gene, `k = round(rnorm(1,
+   mean=500, sd=1),0)`).
    
    
    <details>
@@ -633,20 +651,38 @@ close:
 
 # 3. Relaxing the Jukes-Cantor symmetry assumptions: The K2P Substitution Model
 
+## 3.1 Transversions vs Transitions
 
-The symmetry assumption of the Jukes Cantor model can be described by the
-following diagram, which shows all the ways that the nucleotidtes can mutate:
+Let $\mu$ be the per-site mutation rate (i.e., the expected number of
+mutations per site per unit time). For real data, this is typically very
+small, e.g., for multicellular eukaryotes, the mutation rate is typically
+$10^{-8}$ or $10^{-9}$ per year.
+
+The Jukes-Cantor model assumes that all nucleotides mutate to each other at
+equal rates. Letting $\alpha=\frac{\mu}{3}$, this symmetry assumption is
+illustrated in the following state diagram:
 
 <div align="center">
-  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/juke-cantor-transition-diagram.png" width="500">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/jc-state-diagram.png" width="300">
 </div>
 
-where $\mu>0$ the mutation rate per-site per unit time. Equivalently, we can
-represent this by the **rate matrix**
+Equivalently, we can represent this by the **rate matrix**:
 
-<div align="center">
-  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/JC-rate-matrix.png" width="500">
-</div>
+```math
+\begin{equation*}
+  Q_{\rm JC} = \bordermatrix{
+    & \mathtt{A} & \mathtt{C} & \mathtt{G} & \mathtt{T} \cr
+    \mathtt{A} & -3\alpha & \alpha & \alpha & \alpha \cr
+    \mathtt{C} & \alpha & -3\alpha & \alpha & \alpha \cr
+    \mathtt{G} & \alpha & \alpha & -3\alpha & \alpha \cr
+    \mathtt{T} & \alpha & \alpha & \alpha & -3\alpha
+  }
+\end{equation*}
+```
+
+<!-- <div align="center"> -->
+<!--   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/JC-rate-matrix.png" width="500"> -->
+<!-- </div> -->
 
 <!--
 ```math
@@ -662,8 +698,8 @@ represent this by the **rate matrix**
 ```
 -->
 
-In this matrix, $q_{ij}$, $i\neq j$, is the rate of of transitioning from $i$
- to $j$, for $i,j\in \left\\{
+In this matrix, $q_{ij}$, $i\neq j$, is the rate of of mutating from $i$ to
+ $j$, for $i,j\in \left\\{
  \mathtt{A},\mathtt{C},\mathtt{G},\mathtt{T}\right\\}.$ Here, $q_{ii}$ is
  chosen so that each row sums to 1.
 
@@ -672,39 +708,180 @@ that each state is equaly likely to mutate to any other state. This symmetry
 is not realistic, due to the molecular structure of purines ($\mathtt{A}$ and
 $\mathtt{T}$) and pyrimadines ($\mathtt{C}$ and $\mathtt{T}$). In particular,
 purine-to-purine mutations and pyrimadine-to-pyrimadine mutations (called
-"transitions") are more likely than mutations between purine-pyrimadine
-("transversions"), [see Baum and Smith chp 8; Hahn 2018].
-
+"transitions") are more typically much more likely than mutations between
+purine-pyrimadine ("transversions"), [see Baum and Smith chp 8; Hahn 2018].
 
 In this activity, we will relax the Jukes-Cantor symmetry assumption by
-considering a more realistic model called the K2P Model (Kimura 1980). This
-model has rate matrix
+considering a more realistic model called the K80 Model (Kimura 1980). This is
+also called the K2P (Kimura 2-parameter) model because it has rate parameters
+for both transitions and transversion.
+
+If we assume that transitions occur at rate $\alpha$ and transversions at rate
+$2\beta$, then the K2P model is governed by the following rate matrix:
 
 ```math
+
 \begin{equation*}
-  Q_{\rm K2P} =
-  \begin{bmatrix}
-   -(\kappa+2)& 1& \kappa& 1 \\
-   1& -(\kappa+2)& 1&\kappa \\
-   \kappa& 1&-(\kappa+2) &1 \\
-   1&  \kappa& 1&-(\kappa+2)
-  \end{bmatrix}
+  Q_{\rm K2P} = \bordermatrix{
+    & \mathtt{A} & \mathtt{C} & \mathtt{G} & \mathtt{T} \cr
+    \mathtt{A}& - \alpha - 2\beta& \beta& \alpha& \beta \cr
+    \mathtt{C}& \beta& -\alpha-2\beta& \beta&\alpha \cr
+    \mathtt{G}& \alpha& \beta&-\alpha-2\beta &\beta \cr
+    \mathtt{T}& \beta&  \alpha& \beta&-\alpha-2\beta
+  }
 \end{equation*}
 ```
 
-where $\kappa$ is relative rate parameter of transitions to transversions.
-(When $\kappa=2$, the rate of transitions and transversions is equal, so
-$\kappa>2$ is the biologically more realistic case).
+The **transition/transversion ratio** is $t = \alpha/2\beta$. 
 
-In Seq-Gen, we can generate data according to the K2P model by passing the
-function `seq-gen` with the options `-mHKY -t#`, where `#` is a number. 
+Note that when $t=.5$, $\alpha=\beta$, in which case the K2P model becomes
+identical to the Jukes-Cantor model. Since transitions tend to be more common
+than transversions, the case where $t>.5$ is more biologically realistic.
+Empirical estimates for $t$ are $2 (_Dosophila_ nuclear genome), 4 (human),
+and much higher in mitochondrial DNA (See: Duchêne, Ho, and Holmes 20160.
 
-**Caution:** The number supplied in `-t#` is not $\kappa$, but rather the
-transition/transversion ratio, which is $\kappa/2$ (so supplying $0.5$ returns
-results in the Jukes-Cantor model).
+<!-- \begin{equation*} -->
+<!--   Q_{\rm K2P} = -->
+<!--   \begin{bmatrix} -->
+<!--    -(\kappa+2)& 1& \kappa& 1 \\ -->
+<!--    1& -(\kappa+2)& 1&\kappa \\ -->
+<!--    \kappa& 1&-(\kappa+2) &1 \\ -->
+<!--    1&  \kappa& 1&-(\kappa+2) -->
+<!--   \end{bmatrix} -->
+<!-- \end{equation*} -->
+
+<!-- where $\kappa$ is relative rate parameter of transitions to transversions. -->
+<!-- (When $\kappa=2$, the rate of transitions and transversions is equal, so -->
+<!-- $\kappa>2$ is the biologically more realistic case). -->
+
+Using Seq-Gen, we can generate data according to the K2P model by passing the
+function `seq-gen` with the options `-mHKY -t#`, where `#` specifies the
+transition/transversion ratio. 
+
+### Exercises 
+
+1. What is the state diagram for the K2P Model?
+
+   <details>
+   <summary><span style="color:#1f6feb;"><strong>Show answer</strong></span></summary>
+
+   <br>
+   
+   <div align="center">
+     <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/k2p-state-diagram.png" width="300">
+   </div>
+
+   </details>
+
+2. Recall that when we generated alignments for the Jukes-Cantor model, the
+   base frequencies were very close to
+
+   ```math
+   Pr(A) = Pr(C) = P(G) = P(T) = \frac{1}{4}.
+   ``` 
+   
+   Is that still the case for the K2P model? Generate a large alignment using
+   the K2P substitution model with any input tree and any value value for `-t`
+   other than $0.5$, and compute the base frequencies.
+   
+   <details>
+   <summary><span style="color:#1f6feb;"><strong>Show answer</strong></span></summary>
+
+   <br>
+
+   Note: here we will use the R command `system()` to shell commands directly from within R.
+
+   In R, we run
+
+   ```
+   system('echo "(1:1,(2:.5,(3:.25,4:.25):.25):.5);" > speciesTree.tree')
+   system('seq-gen -mHKY -l500000 -t3 -of "speciesTree.tree" -y "K2P-t3-msa"')
+   ```
+
+   The choice of species tree was arbitrary. Here, we've chosen $t=3$.To get
+   base frequencies, we can run
+
+   ```
+   base.freq(read.dna("K2P-t3-msa_1.fasta", format = "fasta"))
+   ```
+
+   which outputs
+
+   ```
+          a        c        g        t 
+   0.250440 0.250011 0.249601 0.249948 
+   ```
+
+   This is the same result we obtained under the earlier Jukes-Cantor model:
+   the base frequencies are very close to $1/4$ (and indeed, they converge to
+   $1/4$ as the dataset grows).
+
+   </details>
 
 
-## Relaxing equal frequencies assumption: The HKY Substitution Model
+
+## 3.2 Non-uniform base distributions
+
+
+In the previous exercise, we saw that the equilibrium base distribution under
+both the Jukes-Cantor and K2P models is uniform: the nucleotide bases
+$\texttt{A},\texttt{C},\texttt{G},$ and $\texttt{T}$ all occur with frequency
+about $1/4$. In parcitce, the distribution varies widely across living
+organisms.
+
+The assumption that all base frequencies are close to $1/4$ can be relaxed.
+This is done, for example, in the HKY85 substitution model (Hasegawa, Kishino,
+and Yano 1985). (The rate matrix for HKY85 can be found
+[here](https://cran.r-project.org/web/packages/jackalope/vignettes/sub-models.html))
+
+### Exercises 
+
+1. Generate to generate sequences using the HKY85 dataset, by using the
+   seq-gen function with the `-f` option to specify equilibrium frequency
+   distributions.
+
+   <details>
+   <summary><span style="color:#1f6feb;"><strong>Example code</strong></span></summary>
+
+   <br>
+
+   In R, run
+
+   ```
+   system('echo "(1:1,(2:.5,(3:.25,4:.25):.25):.5);" > speciesTree.tree')
+   system('seq-gen -mHKY -f.15,.25,.40,.20 -l500000 -t3 -of "speciesTree.tree" -y "K2P-t3-msa"')
+   base.freq(read.dna("K2P-t3-msa_1.fasta", format = "fasta"))
+   ```
+   </details>
+
+2. The most general "time-reversible" model is the General Time Reversible
+   (GTR) model, which can be implemented with the `seq-gen` function using the
+   flag `-mGTR`. The GTR substitution supports up to 6 rate parameters:
+
+   * x1: $\mathttt{A} \leftrightarrow \mathttt{C}$
+
+   * x2: $\mathttt{A} \leftrightarrow \mathttt{G}$
+
+   * x3: $\mathttt{A} \leftrightarrow \mathttt{T}$
+
+   * x4: $\mathttt{C} \leftrightarrow \mathttt{G}$
+
+   * x5: $\mathttt{C} \leftrightarrow \mathttt{T}$
+
+   * x6: $\mathttt{G} \leftrightarrow \mathttt{T}$
+   
+   along with arbitrary base frequencies (e.g., set with the `-f` option).
+   
+   When used along with the `-a` flag (for variable rate sites), it is called
+   the GTR+Γ model, and when also used with the `-i` option for invariant
+   sites, it is called the GTR+Γ+I model. This model is sufficiently general
+   for many purposes, and indeed all of the other models we have considered
+   are submodels.
+   
+   Simulate a multisequence alignemnt consisting of $m=10000$ genes, each with
+   $k=500$ base pairs under the GTR+Γ+I model, using arbitrary parameter
+   values for the rates and base frequencies.
+
 
 # References and further readings
 
@@ -713,3 +890,22 @@ Matthew William Hahn. Molecular population genetics. Oxford University Press,
 
 David A. Baum and Stacy D. Smith, Tree Thinking, W.H. Freeman and Company
 (2013).
+
+Sebastián Duchêne, Simon Y.W. Ho and Edward C. Holmes, Declining
+transition/transversion ratios through time reveal limitations to the accuracy
+of nucleotide substitution models, BMC Evolutionary Biology (2015)
+[DOI: 10.1186/s12862-015-0312-6](https://doi.org/10.1186/s12862-015-0312-6)
+
+Motoo Kimura, A simple method for estimating evolutionary rates of base
+substitutions through comparative studies of nucleotide sequences, Journal of
+Molecular Evolution (1980) [DOI:
+10.1007/BF01731581](https://ui.adsabs.harvard.edu/link_gateway/1980JMolE..16..111K/doi:10.1007/BF01731581)
+
+Masami Hasegawa, Hirohisa Kishino, and Taka-aki Yano, Dating of the human-ape
+splitting by a molecular clock of mitochondrial DNA, Journal of Molecular
+Evolution (1985) [DOI:
+10.1007/BF02101694](https://ui.adsabs.harvard.edu/link_gateway/1985JMolE..22..160H/doi:10.1007/BF02101694)
+
+Ziheng Yang, Maximum-likelihood estimation of phylogeny from DNA sequences
+when substitution rates differ over sites, Molecular Biology and Evolution
+(1993) https://doi.org/10.1093/oxfordjournals.molbev.a040082
