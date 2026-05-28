@@ -700,7 +700,7 @@ $2\beta$, then the K2P model is governed by the following rate matrix:
 
 The **transition/transversion ratio** is $t = \alpha/2\beta$. 
 
-Note that when $t=.5$, $\alpha=\beta$, in which case the K2P model becomes
+Note that when $t=.5$, it follows that $\alpha=\beta$, in which case the K2P model becomes
 identical to the Jukes-Cantor model. Since transitions tend to be more common
 than transversions, the case where $t>.5$ is more biologically realistic.
 Empirical estimates for $t$ are $2 (_Dosophila_ nuclear genome), 4 (human),
