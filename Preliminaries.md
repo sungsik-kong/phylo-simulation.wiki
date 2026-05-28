@@ -13,6 +13,7 @@ Before starting the workshop activities, please install the required software be
 | `ms` | Command-line software | Coalescent and gene tree simulation | [Link](http://home.uchicago.edu/rhudson1/source/mksamples.html) |
 | `DensiTree` | Standalone Java software | Visualizing many gene trees simultaneously | [Link](https://www.cs.auckland.ac.nz/~remco/DensiTree/DensiTree.html) |
 | `Seq-Gen` | Command-line software | Simulating sequence evolution | [Link](https://github.com/rambaut/Seq-Gen) |
+| `seq-kit` | Command-line software | Toolkit for FASTA/Q file manipulation | [Link](https://github.com/shenwei356/seqkit) |
 
 
 ---
@@ -176,3 +177,14 @@ You should now be able to run Seq-Gen from any directory using the command `seq-
 
 A link to the Seq-Gen manual can be found here: [Seq-Gen manual](http://rambaut.github.io/Seq-Gen/manual).
 
+#6. Install SeqKit
+
+We will use SeqKit for working with FASTA files. To install
+
+```
+sudo apt install seqkit
+```
+
+or download the binary from [https://github.com/shenwei356/seqkit/releases/tag/v2.13.0](https://github.com/shenwei356/seqkit/releases/tag/v2.13.0)
+
+then extract it with `tar -xvf seqkit_linux_amd64.tar.gz`  and copy the executable to `/usr/local/bin` using `sudo mv seqkit /urs/local/bin/`
