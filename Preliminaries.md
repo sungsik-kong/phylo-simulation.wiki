@@ -14,7 +14,7 @@ Before starting the workshop activities, please install the required software be
 | `DensiTree` | Standalone Java software | Visualizing many gene trees simultaneously | [Link](https://www.cs.auckland.ac.nz/~remco/DensiTree/DensiTree.html) |
 | `Seq-Gen` | Command-line software | Simulating sequence evolution | [Link](https://github.com/rambaut/Seq-Gen) |
 | `seq-kit` | Command-line software | Toolkit for FASTA/Q file manipulation | [Link](https://bioinf.shenwei.me/seqkit/) |
-
+| `AMAS` (optional) | Python script | Program for alignment manipulation | [Link](https://github.com/marekborowiec/AMAS/) |
 
 ---
 
@@ -190,3 +190,19 @@ Alternatively, download the binary from [https://github.com/shenwei356/seqkit/re
 then extract it with `tar -xvf seqkit_linux_amd64.tar.gz`  and copy the executable to `/usr/local/bin` using `sudo mv seqkit /urs/local/bin/`
 
 Other installation methods can be found [here](https://bioinf.shenwei.me/seqkit/).
+
+
+# 7. AMAS (Alignment manipulation and summary statistics)
+
+This software is optional and requires python3. It can be installed with 
+
+```
+pip install amas
+```
+
+Alternatively, you can download the script directly [here](https://github.com/marekborowiec/AMAS/blob/master/amas/AMAS.py) and then run
+
+```
+chmod +x AMAS.py
+sudo mv AMAS.py /usr/local/bin/
+```
