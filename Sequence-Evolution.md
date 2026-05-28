@@ -16,20 +16,20 @@ As a simplifying assumption, we assume all genes to have the same length $k$, an
 
 # The Jukes-Cantor Model of Site Substitution
 
-The simplest four-state model of DNA mutation is the **Jukes-Cantor model**, which assumes four nucleotide states $A,C,G,T$ which mutate between each other at equal rates.
+The simplest four-state model of DNA mutation is the **Jukes-Cantor substitution model**, which assumes four nucleotide states $A,C,G,T$ which mutate between each other at equal rates.
 
-Input: A Gene Tree
+Input: A Gene Tree.
 
 Output: A DNA nucleotide at leaf of the tree.
 
-Constructively, a substitution model $\mathcal{L}$ can be thought of as a procedure that takes as input an $n$-leaf gene tree
-$T$ with branch lengths $(t_{e})$ and leaves labeled $1,...,n$. A probability **transition matrix** $P_{e}$ is associated to each edge; $P_{e}$ is a $4\times 4$ matrix which depends on the branch length $t_{e}$ and the choice of model (see below). The process is initialized by by assigning a random nucleotide from ${A,C,G,T}$ to the root according to a pre-specified **root distribution** $\pi$. Then, propagating away from the root, mutations occur along edges in a manner governed by the transition matrices $P_{e}$. 
+Constructively, a substitution model can be thought of as a procedure that takes as input an $n$-leaf gene tree
+$T$ with branch lengths $(t_{e})$ and leaves labeled $1,...,n$. A probability **transition matrix** $P_{e}$ is associated to each edge; $P_{e}$ is a $4\times 4$ matrix which depends on the branch length $t_{e}$ and the choice of model (see below). The process is initialized by by assigning a random nucleotide from ${A,C,G,T}$ to the root according to a pre-specified **root distribution** $\pi$. Then, propagating away from the root, mutations occur along edges in a manner governed by the transition matrices $P_{e}$. The output is a random vector $X=(X_1,...,X_n)$ of the nucleotides at the $n$ leaves of the tree. 
 
-The output is a random vector $X=(X_1,...,X_n)$ of the nucleotides at the $n$ leaves of the tree. 
+We shall assume that each site mutates _independently_, so to generate a gene sequence of length $k$, we simply run the Jukes-Cantor Process  $k$ times independently, using the gene tree as input. Putting together $k$ i.i.d.~copies of $X$, we obtain DNA sequences of length $k$ as in 
 
-
-We shall assume that each site mutates _independently_, so to generate a gene sequence of length $k$, we simply run the Jukes-Cantor Process  $k$ times independently, using the gene tree as input. Putting together $k$ i.i.d.~copies of $X$, we obtain DNA sequences of length $k$ as in Figure X
-
+<div align="center">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/tree-to-sequences.png" width="500">
+</div>
 
 ## Exercise 1
 Suppose we are given a gene tree of the following form:
