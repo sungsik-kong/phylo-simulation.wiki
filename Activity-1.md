@@ -14,7 +14,7 @@
 
 The **Yule process** is a simple stochastic model of species evolution in which lineages split through speciation events over time, but extinction is not allowed. In this model, each lineage independently gives rise to a new descendant lineage at a constant speciation rate. As time progresses, the number of lineages increases through repeated branching events.
 
-Because only branching events occur and extinction is excluded, the Yule process is also called a **pure-birth model**. The Yule process is one of the most widely used models for simulating species trees in phylogenetics because it provides a simple mathematical description of diversification over evolutionary time. Although real evolutionary histories often include extinction and changing diversification rates, the Yule model serves as a useful starting point for understanding how phylogenetic trees are generated and how branching patterns emerge.
+Because only branching events occur and extinction is excluded, the Yule process is also called a **pure-birth model**. The Yule process is one of the most widely used models for simulating species trees in phylogenetics because it provides a simple mathematical description of diversification over evolutionary time. Although real evolutionary histories often include extinction and changing diversification rates in different parts of the tree, the Yule model serves as a useful starting point for understanding how phylogenetic trees are generated and how branching patterns emerge.
 
 In the script below, we simulate a species tree under the Yule model using the `R` package `phytools`. First, we load the required R packages for phylogenetic analysis and tree manipulation. We set a random seed because the tree simulation is stochastic. It ensures that the same simulated tree is generated each time the script is run with the same seed, making the analysis reproducible. 
 
@@ -23,7 +23,6 @@ Next, we simulate a species tree with 10 species `(n = 10)` under a constant spe
 ```r
 # Load packages for phylogenetic analysis and tree manipulation
 library(phytools)
-library(ape)
 
 # Set random seed for reproducibility
 set.seed(1)
@@ -46,9 +45,6 @@ write.tree(
   species_tree_yule,
   file = "species_tree_yule.tre"
 )
-
-# Print the tree in the R console
-species_tree_yule
 ```
 <details>
 <summary><span style="color:#1f6feb;"><strong>Example output</strong></span></summary>
@@ -87,9 +83,9 @@ species_tree_yule
 <details>
 <summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
 
-- (Usually,) Lower speciation rates (for example, `b = 0.2`) tend to produce trees with fewer recent branching events and longer terminal branches (i.e., branches that are linked to the tips).
+- (Usually,) lower speciation rates (for example, `b = 0.2`) tend to produce trees with fewer recent branching events and longer terminal branches (i.e., branches that are linked to the tips).
 
-- (Usually,) Higher speciation rates (for example, `b = 2.0`) tend to produce trees with more frequent branching events and shorter intervals between speciation events.
+- (Usually,) higher speciation rates (for example, `b = 2.0`) tend to produce trees with more frequent branching events and shorter intervals between speciation events.
 
 - The simulation with the higher speciation rate (`b = 2.0`) usually produces more recent branching events.
 </details>
@@ -124,9 +120,6 @@ write.tree(
   species_tree_birth_death,
   file = "species_tree_birth_death.tre"
 )
-
-# Print the tree in the R console
-species_tree_birth_death
 ```
 
 <details>
@@ -147,6 +140,18 @@ species_tree_birth_death <- pbtree(
   d = 0.2,   # extinction rate
   n = 10,     # number of species (tips)
   extant.only=TRUE
+)
+
+# Plot the simulated tree
+plot(species_tree_birth_death)
+
+# Add a title to the figure
+title("Species tree under a birth-death model")
+
+# Write the tree to a Newick file
+write.tree(
+  species_tree_birth_death,
+  file = "species_tree_birth_death.tre"
 )
 ```
 <details>
