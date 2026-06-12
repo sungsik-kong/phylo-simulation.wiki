@@ -16,7 +16,7 @@ The **Yule process** is a simple stochastic model of species evolution in which 
 
 Because only branching events occur and extinction is excluded, the Yule process is also called a **pure-birth model**. The Yule process is one of the most widely used models for simulating species trees in phylogenetics because it provides a simple mathematical description of diversification over evolutionary time. Although real evolutionary histories often include extinction and changing diversification rates in different parts of the tree, the Yule model serves as a useful starting point for understanding how phylogenetic trees are generated and how branching patterns emerge.
 
-In the script below, we simulate a species tree under the Yule model using the `R` package `phytools`. First, we load the required R packages for phylogenetic analysis and tree manipulation. We set a random seed because the tree simulation is stochastic. It ensures that the same simulated tree is generated each time the script is run with the same seed, making the analysis reproducible. 
+In the script below, we simulate a species tree under the Yule model using the `R` package `phytools` [REF]. First, we load the required R packages for phylogenetic analysis and tree manipulation. We set a random seed because the tree simulation is stochastic. It ensures that the same simulated tree is generated each time the script is run with the same seed, making the analysis reproducible. 
 
 Next, we simulate a species tree with 10 species `(n = 10)` under a constant speciation rate `(b = 1.0)` and no extinction `(d = 0.0)`. The simulated tree is stored as an R object. Finally, we visualize the tree, add a figure title, and save the tree to a Newick file (named `species_tree_yule.tre` and stored in the working directory) so it can be used in other phylogenetic software.
 
@@ -292,7 +292,7 @@ Species trees describe the evolutionary history of populations or species. They 
 
 ## 2.1. Simulating Gene Trees with `ms`
 
-We will use the coalescent simulator `ms` to generate gene trees evolving inside the species tree. The program `ms`, developed by Richard Hudson, is one of the most widely used coalescent simulators in population genetics and phylogenetics. Although `ms` is a classic and highly influential simulator, many extensions and newer simulators have since been developed to model more complex evolutionary scenarios and improve computational efficiency. Examples include `msms` for modeling selection and recombination, `scrm` for scalable coalescent simulation, `msprime` for efficient modern coalescent simulation using tree sequences, `SLiM` for forward-time evolutionary simulation, and `SimPhy` for species tree and gene tree simulation. In this activity, we use `ms` because it provides the foundational framework underlying many of these later coalescent simulation tools.
+We will use the coalescent simulator `ms` to generate gene trees evolving inside the species tree. Note `ms` is a command-line software, so we will no longer use `R` for the rest of the tutorial but open your command line interface. The program `ms`, developed by Richard Hudson, is one of the most widely used coalescent simulators in population genetics and phylogenetics [REF]. Although `ms` is a classic and highly influential simulator, many extensions and newer simulators have since been developed to model more complex evolutionary scenarios and improve computational efficiency. Examples include `msms` [REF] for modeling selection and recombination, `scrm` [REF] for scalable coalescent simulation, `msprime` [REF] for efficient modern coalescent simulation using tree sequences, `SLiM` [REF] for forward-time evolutionary simulation, and `SimPhy` [REF] for species tree and gene tree simulation. In this activity, we use `ms` because it provides the foundational framework underlying many of these later coalescent simulation tools.
 
 Unlike species tree simulations, which model speciation and extinction processes, `ms` models the ancestry of sampled gene copies backward in time under the coalescent process. Because coalescence is stochastic, different simulated genes may produce different gene trees even when evolving inside the same species tree. The basic structure of an `ms` command is:
 
@@ -301,8 +301,8 @@ ms nsam nreps [options]
 ```
 
 This command generates random gene trees with `n = nsam` under the coalescent process where:
-- `nsam`: number of sampled gene copies
-- `nreps`: number of replicate simulations
+- `nsam`: number of sampled gene copies (i.e., number of tips)
+- `nreps`: number of replicate simulations (i.e., number of gene trees)
 - `[options]`: additional commands controlling output format, population structure, migration, divergence times, and demographic history
 
 ### Simple example
@@ -339,7 +339,7 @@ skong@Sungsiks-iMac phylo-simulation % ./software/msdir/ms 4 3 -T
 
 </details>
 
-The three integers on top represent the random number seeds used for the simulation. Because the coalescent process is random, different simulations can produce different tree topologies. These seeds make it possible to reproduce the exact same simulated gene trees later if needed. Then, each block beginning with `//` represents one independently simulated gene tree.
+The three integers on top represent the random number seeds used for the simulation. Because the coalescent process is random, different simulations can produce different tree topologies. As mentioned in the previous activity, these seeds make it possible to reproduce the exact same simulated gene trees later if needed. Then, each block beginning with `//` represents one independently simulated gene tree.
 
 Alternatively, instead of printing the output directly to the terminal, the gene trees can be saved to the file for later analysis and visualization. This command redirects the simulated gene trees into a text file called `gene_trees_basic.txt`.:
 
@@ -347,19 +347,15 @@ Alternatively, instead of printing the output directly to the terminal, the gene
 ms 4 10 -T > gene_trees_basic.txt
 ```
 
-## 2.2. Effects of Internal Branch Length on Gene Trees
+## 2.2. Generate gene trees under a species tree
 
-One of the most important factors affecting gene tree-species tree discordance is the length of internal branches in the species tree. Short internal branches provide less time for ancestral lineages to coalesce before the next speciation event, increasing the probability of incomplete lineage sorting. In contrast, long internal branches provide more time for coalescence, increasing agreement between gene trees and the species tree.
-
-To explore this effect, we will use the following species tree:
+So far, we have not provided any information on the species tree for the generation of gene trees. In this subsection, we will provide species tree information to `ms` and generate gene trees within the given species tree. In particular the divergence time and the taxa (or populations) that involve in each divergence is provided. Let's use the following species tree:
 
 ```text
 (1:4,(2:2,(3:1,4:1):1):2);
 ```
 
-This species tree shows that `3` and `4` are sister taxa, `2` diverged earlier, and `1` diverged earliest from the other taxa. The branch lengths represent divergence times measured in **coalescent units**.
-
-In coalescent theory, branch lengths are typically scaled by effective population size and correspond to the expected amount of time available for gene lineages to coalesce. Longer branches provide more time for gene lineages to merge into common ancestors, while shorter branches increase the probability of incomplete lineage sorting and gene tree-species tree discordance.
+Considering the larger branch length value represents longer evolutionary time, this species tree shows that `3` and `4` are sister taxa, `2` diverged earlier, and `1` diverged earliest from the other taxa. Note that the branch lengths represent divergence times measured in **coalescent units**, a time scale commonly used in species trees that accounts for both elapsed generations and effective population size. Therefore, the branch lengths are not direct measures of calendar time. Nevertheless, longer branches provide more time for gene lineages to merge into common ancestors, while shorter branches increase the probability of incomplete lineage sorting and gene tree-species tree discordance.
 
 ---
 
@@ -379,7 +375,7 @@ This command means:
 
 - sample `4` gene copies (i.e., there are four taxa in the species tree)
 - simulate `1000` independent gene trees
-- `-I`: create `4` populations with one sampled gene copy each
+- `-I`: create `4` populations (taxa) with one sampled gene copy each
 - The `-ej` option in `ms` represents a **population joining event** backward in time under the coalescent process. Because coalescent simulations work backward from the present into the past, `-ej` merges one population into another ancestral population at a specified time. The general structure is:
 
 ```bash
@@ -412,7 +408,40 @@ Finally:
 
 means that at time `4`, the lineage containing `(2,(3,4))` merges into population `1`, corresponding to the root of the species tree. Together, these commands reconstruct the species tree backward in time through successive population mergers.
 
+## Exercise
+
+Now try a different species tree topology:
+
+```text
+((1:1,2:1):3,(3:2,4:2):2);
+```
+
+This species tree says that 1 and 2 are sister taxa, 3 and 4 are sister taxa, and the two pairs diverged from each other deeper in the past.
+The corresponding ms command is:<details><summary><span style="color:#1f6feb;"><strong>Example command</strong></span></summary>ms 4 1000 -T -I 4 1 1 1 1 -ej 1 2 1 -ej 2 4 3 -ej 4 3 1</details>
+Run the command and compare the simulated gene trees. The gene trees can be visualized using external softwares like Figtree [REF].
+- Do all gene trees match the species tree topology?
+- Which taxa are sisters in the species tree?
+- Do 1 and 2 always appear as sister taxa in the simulated gene trees?
+- Why might some gene trees differ from the species tree?
+
+<details> <summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
+The species tree topology is ((1,2),(3,4)).
+In the species tree, 1 and 2 are sister taxa, and 3 and 4 are sister taxa.
+Not all simulated gene trees necessarily match the species tree topology.
+Even though 1 and 2 are sisters in the species tree, they may not always appear as sisters in the gene trees.
+Gene trees can differ from the species tree because of incomplete lineage sorting. This happens when lineages fail to coalesce within the branches of the species tree before deeper speciation events.
+Short internal branches in coalescent units usually increase the chance that gene trees differ from the species tree.
+</details> 
+
+
+
+
 ### Visualizing Gene Trees Using DensiTree
+
+One of the most important factors affecting gene tree-species tree discordance is the length of internal branches in the species tree. Short internal branches provide less time for ancestral lineages to coalesce before the next speciation event, increasing the probability of incomplete lineage sorting. In contrast, long internal branches provide more time for coalescence, increasing agreement between gene trees and the species tree.
+
+To explore this effect, we will 
+
 
 The `ms` command prints gene trees in Newick format together with additional simulation information. To create a tree file readable by DensiTree, extract only the Newick trees:
 
