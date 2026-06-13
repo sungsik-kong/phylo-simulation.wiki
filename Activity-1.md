@@ -67,44 +67,44 @@ write.tree(
 
 </details>
 
-### Exercise
+> [!IMPORTANT]
+> ### Exercise
+>
+> 1. Fix `b = 1.0` and change `n = 10` to `n = 30`.
+>    - How does the simulated tree differ from the original tree?
+>    - Is the larger tree easier or harder to interpret visually?
+>
+> <details>
+> <summary><strong>Show Answer</strong></summary>
+>
+> - When `n` is increased from `10` to `30`, the simulated tree contains more species (tips) and becomes larger and more complex.
+>
+> - The larger tree usually has:
+>   1. more branching events
+>   2. more internal nodes
+>   3. a denser visual appearance
+>
+> - As the number of species increases, the tree often becomes harder to interpret visually because more branches and labels must be displayed.
+>
+> </details>
+>
+> 2. Changing the speciation rate `b` from `1.0` to `0.2` and then to `2.0`.
+>    - How does changing the speciation rate affect the topology of the tree?
+>    - Which simulation produces more recent branching events?
+>
+> <details>
+> <summary><strong>Show Answer</strong></summary>
+>
+> - (Usually,) lower speciation rates (for example, `b = 0.2`) tend to produce trees with fewer recent branching events and longer terminal branches (i.e., branches that are linked to the tips).
+>
+> - (Usually,) higher speciation rates (for example, `b = 2.0`) tend to produce trees with more frequent branching events and shorter intervals between speciation events.
+>
+> - The simulation with the higher speciation rate (`b = 2.0`) usually produces more recent branching events.
+>
+> </details>
 
-1. Fix `b = 1.0` and change `n = 10` to `n = 30`.
-   - How does the simulated tree differ from the original tree?
-   - Is the larger tree easier or harder to interpret visually?
 
-<details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
-
-- When `n` is increased from `10` to `30`, the simulated tree contains more species (tips) and becomes larger and more complex.
-
-- The larger tree usually has:
-  1. more branching events
-  2. more internal nodes
-  3. a denser visual appearance
-
-- As the number of species increases, the tree often becomes harder to interpret visually because more branches and labels must be displayed.
-
-</details>
-
-
-2. Changing the speciation rate `b` from `1.0` to `0.2` and then to `2.0`.
-   - How does changing the speciation rate affect the topology of the tree?
-   - Which simulation produces more recent branching events?
-
-<details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
-
-- (Usually,) lower speciation rates (for example, `b = 0.2`) tend to produce trees with fewer recent branching events and longer terminal branches (i.e., branches that are linked to the tips).
-
-- (Usually,) higher speciation rates (for example, `b = 2.0`) tend to produce trees with more frequent branching events and shorter intervals between speciation events.
-
-- The simulation with the higher speciation rate (`b = 2.0`) usually produces more recent branching events.
-</details>
-
-
-
-## 1.2. Birth-death model
+### 1.2. Birth-death model
 
 The **birth-death model** extends the Yule process by allowing both speciation and extinction events. In this model, lineages can split into new descendant lineages through speciation, but they can also disappear through extinction. Because both speciation and extinction occur, the birth-death model is often considered a more realistic model of macroevolution than the pure-birth Yule process as extinction can strongly influence the shape, balance, and branching patterns of phylogenetic trees.
 
@@ -175,46 +175,45 @@ write.tree(
 
 </details>
 
-## Exercise
+> [!IMPORTANT]
+> ### Exercise
+>
+> 1. Fix `b = 1.0` and increase the extinction rate `d` from `0.2` to `0.5`.
+>    - Qualitatively, how does increasing extinction affect the shape of the tree?
+>    - Does the tree appear more balanced or imbalanced?
+>
+> > Note: In some simulations, no tree may be produced because all lineages go extinct before reaching the target number of extant taxa. In this case, simply re-run the simulation.
+>
+> <details>
+> <summary><strong>Show Answer</strong></summary>
+>
+> - Increasing the extinction rate generally produces trees with fewer surviving lineages and more uneven branching patterns.
+>
+> - Higher extinction rates may create:
+>   1. longer isolated branches
+>   2. fewer recently diverged lineages
+>   3. a more irregular tree structure
+>
+> - The tree often appears more imbalanced because some lineages survive while others disappear through extinction.
+>
+> </details>
+>
+> 2. Fix `d = 0.5` and increase the number of species from `n = 10` to `n = 30`.
+>    - Qualitatively, how does the larger tree compare to the original tree?
+>    - Is the effect of extinction easier or harder to observe in larger trees?
+>
+> <details>
+> <summary><strong>Show Answer</strong></summary>
+>
+> - Increasing the number of species produces a larger and more complex tree with more branching events and internal nodes.
+>
+> - In larger trees, the effects of extinction are often easier to observe because differences in branch lengths and tree balance become more visually apparent.
+>
+> - However, larger trees can also become harder to interpret because of the increased number of branches and labels.
+>
+> </details>
 
-1. Fix `b = 1.0` and increase the extinction rate `d` from `0.2` to `0.5`.
-   - Qualitatively, how does increasing extinction affect the shape of the tree?
-   - Does the tree appear more balanced or imbalanced?
-
-> Note in some simulation, no tree may be produced because all lineages go extinct before reaching the target number of extant taxa. In this case, simply re-run the simulation.
-
-
-<details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
-
-- Increasing the extinction rate generally produces trees with fewer surviving lineages and more uneven branching patterns.
-
-- Higher extinction rates may create:
-  1. longer isolated branches
-  2. fewer recently diverged lineages
-  3. a more irregular tree structure
-
-- The tree often appears more imbalanced because some lineages survive while others disappear through extinction.
-
-</details>
-
-2. Fix `d = 0.5` and increase the number of species from `n = 10` to `n = 30`.
-   - Qualitatively, how does the larger tree compare to the original tree?
-   - Is the effect of extinction easier or harder to observe in larger trees?
-
-<details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
-
-- Increasing the number of species produces a larger and more complex tree with more branching events and internal nodes.
-
-- In larger trees, the effects of extinction are often easier to observe because differences in branch lengths and tree balance become more visually apparent.
-
-- However, larger trees can also become harder to interpret because of the increased number of branches and labels.
-
-</details>
-
-
-## 1.3. Comparing species trees
+### 1.3. Comparing species trees
 
 In this final species tree simulation, we compare several trees generated under different combinations of speciation rate `b` and extinction rate `d`. This allows us to see how changing diversification parameters can affect tree depth, branching patterns, and overall tree shape. Note because these simulations are stochastic, each tree is only one possible outcome under the chosen parameters. Even with the same values of `b`, `d`, and `n`, different runs can produce different tree shapes.
 
@@ -274,31 +273,33 @@ axis(1, at = 1:6, labels = 1:6)
 
 </details>
 
-## Exercise
-
-1. Compare the six simulated trees.
-   - Which tree is deepest?
-   - How do different combinations of speciation rate `b` and extinction rate `d` affect tree shape?
-   - Does using the same parameters always produce the same tree shape?
-
-<details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
-
-- The deepest tree is the one with the largest value in `tree_depths`. Likely to be one of the two cases where `b = 0.5`?
-
-- Trees with higher speciation rates often have more frequent branching events because lineages split more rapidly.
-
-- Trees with higher extinction rates may appear more irregular or imbalanced because some lineages disappear before the present.
-
-- The overall tree shape depends on the combination of speciation rate `b`, extinction rate `d`, and stochastic variation in the simulation.
-
-- Using the same parameters does not always produce the same tree shape unless the same random seed is used.
-
-</details>
-
+> [!IMPORTANT]
+> ## Exercise
+>
+> 1. Compare the six simulated trees.
+>    - Which tree is deepest?
+>    - How do different combinations of speciation rate `b` and extinction rate `d` affect tree shape?
+>    - Does using the same parameters always produce the same tree shape?
+>
+> <details>
+> <summary><strong>Show Answer</strong></summary>
+>
+> - The deepest tree is the one with the largest value in `tree_depths`. Likely to be one of the two cases where `b = 0.5`.
+>
+> - Trees with higher speciation rates often have more frequent branching events because lineages split more rapidly.
+>
+> - Trees with higher extinction rates may appear more irregular or imbalanced because some lineages disappear before the present.
+>
+> - The overall tree shape depends on the combination of speciation rate `b`, extinction rate `d`, and stochastic variation in the simulation.
+>
+> - Using the same parameters does not always produce the same tree shape unless the same random seed is used.
+>
+> </details>
 <!--# **add Shared Google Sheet + Live ggplot idea!**-->
 
-#2. Gene Tree Simulation
+---
+
+## 2. Gene Tree Simulation
 
 Species trees describe the evolutionary history of populations or species. They represent the order and timing of speciation events through time. Gene trees, however, describe the ancestry of individual genes (or _orthologous genes_) sampled from those species. Because genes evolve within populations, and due to the stochastic nature of the coalescent process, different genes can produce different evolutionary trees. As a result, gene trees may disagree with the species tree, a phenomenon known as **gene tree-species tree discordance**. This discordance is especially common when internal branches in the species tree are short or ancestral populations are large, leading to so-called incomplete lineage sorting.
 
