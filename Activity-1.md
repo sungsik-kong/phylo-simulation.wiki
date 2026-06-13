@@ -67,7 +67,7 @@ write.tree(
 
 </details>
 
-## Exercise
+### Exercise
 
 1. Fix `b = 1.0` and change `n = 10` to `n = 30`.
    - How does the simulated tree differ from the original tree?
