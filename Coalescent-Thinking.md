@@ -77,7 +77,7 @@ Importantly, discordance among gene trees is not caused only by ILS. Non-tree-li
 </p>
 
 <p align="center">
-<i><b>Figure 3.</b> Illustration of incomplete lineage sorting (ILS), a process in which gene lineages fail to coalesce within the most recent ancestral population and instead coalesce deeper in the species history. As a result, gene tree topologies may differ from the underlying species tree. Retrieved from [1](#fc01).</a></i>
+<i><b>Figure 3.</b> Illustration of incomplete lineage sorting (ILS), a process in which gene lineages fail to coalesce within the most recent ancestral population and instead coalesce deeper in the species history. As a result, gene tree topologies may differ from the underlying species tree. Retrieved from [1].</a></i>
 </p>
 
 # Reference
