@@ -440,6 +440,8 @@ DensiTree overlays many gene trees in a single figure. If most gene trees have t
 
 <img src="https://github.com/sungsik-kong/phylo-simulation/blob/da69b750a8beae38f50ce151e091f441b290b447/Figures/densitree.png" width="600">
 
+Here, each line represents a gene tree, and darker regions indicate topologies that occur more frequently across simulations. The variation among trees reflects gene tree-species tree discordance caused by ILS.
+
 ## Exercise
 
 Now try a different species tree topology:
@@ -451,8 +453,8 @@ Now try a different species tree topology:
 This species tree says that 1 and 2 are sister taxa, 3 and 4 are sister taxa, and the two pairs diverged from each other deeper in the past.
 Try to construct a command. 
 
-<details><summary><span style="color:#1f6feb;"><strong>Example command</strong></span></summary>ms 4 1000 -T -I 4 1 1 1 1 -ej 1 2 1 -ej 2 4 3 -ej 4 3 1</details>
-Run the command and compare the simulated gene trees. The gene trees can be visualized using external softwares like Figtree [REF].
+<details><summary><span style="color:#1f6feb;"><strong>Example command</strong></span></summary>ms 4 1000 -T -I 4 1 1 1 1 -ej 1 2 1 -ej 2 4 3 -ej 4 3 1  | grep "^(" > gene_trees_balanced.trees</details>
+Run the command and compare the simulated gene trees using DensiTree.
 
 - Do all gene trees match the species tree topology?
 - Which taxa are sisters in the species tree?
@@ -462,135 +464,11 @@ Run the command and compare the simulated gene trees. The gene trees can be visu
 <details> <summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
 The species tree topology is ((1,2),(3,4)).
 In the species tree, 1 and 2 are sister taxa, and 3 and 4 are sister taxa.
-Not all simulated gene trees necessarily match the species tree topology.
+Simulated gene trees should generally match the species tree topology, but not all of them.
 Even though 1 and 2 are sisters in the species tree, they may not always appear as sisters in the gene trees.
 Gene trees can differ from the species tree because of incomplete lineage sorting. This happens when lineages fail to coalesce within the branches of the species tree before deeper speciation events.
 Short internal branches in coalescent units usually increase the chance that gene trees differ from the species tree.
 </details> 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## Exercise
-
-1. Short Internal Branch and Gene Tree Discordance
-
-Create a **short internal branch** by generating a set of gene trees from the following species tree:
-
-```text
-(1:4,(2:1.2,(3:1,4:1):0.2):2.8);
-```
-
-- What happens to the length of the internal branch between `(3,4)` and `2`?
-- Do you expect more or less gene tree discordance?
-
-<details>
-<summary><strong>Show Answer and Code</strong></summary>
-
-This can be done by modifying the baseline command.
-
-```bash
-ms 4 1000 -T \
--I 4 1 1 1 1 \
--ej 1 4 3 \
--ej 1.2 3 2 \
--ej 4 2 1
-```
-
-This shortens the internal branch separating `(3,4)` from `2`. A shorter internal branch leaves less time for ancestral lineages to coalesce before the next speciation event. As a result, we expect **more incomplete lineage sorting (ILS)** and therefore **greater gene tree discordance**.
-
-</details>
-
----
-
-2. Long Internal Branch and Gene Tree Concordance
-
-One of the most important factors affecting gene tree-species tree discordance is the length of internal branches in the species tree. Short internal branches provide less time for ancestral lineages to coalesce before the next speciation event, increasing the probability of incomplete lineage sorting. In contrast, long internal branches provide more time for coalescence, increasing agreement between gene trees and the species tree.
-
-To explore this effect, we will 
-Create a **long internal branch** by generating a set of gene trees from the following species tree:
-
-```text
-(1:4,(2:3,(3:1,4:1):2):1);
-```
-
-- What happens to the length of the internal branch between `(3,4)` and `2`?
-- Do you expect more or less agreement with the species tree?
-
-<details>
-<summary><strong>Show Answer and Code</strong></summary>
-
-This can be done by modifying the baseline command.
-
-```bash
-ms 4 1000 -T \
--I 4 1 1 1 1 \
--ej 1 4 3 \
--ej 3 3 2 \
--ej 4 2 1
-```
-
-This lengthens the internal branch separating `(3,4)` from `2`. A longer internal branch gives ancestral lineages more time to coalesce before the next speciation event. As a result, we expect **less incomplete lineage sorting (ILS)** and therefore **greater agreement between gene trees and the species tree**.
-
-</details>
-
----
-
-3. Suppose the internal branch becomes extremely short.
-   - Why might many gene trees disagree with the species tree even if the species tree is correct?
-   - What evolutionary process causes this pattern?
-
-<details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
-
-When the internal branch is extremely short, ancestral gene lineages may not have enough time to coalesce before the next speciation event occurs. As a result, different genes can trace back through different ancestral histories, producing different gene tree topologies even when the species tree itself is correct.
-
-This pattern is caused by an evolutionary process called **incomplete lineage sorting (ILS)**.
-
-
-</details>
-
----
-
-4. Imagine analyzing thousands of genes from these species.
-   - Would all genes necessarily support the same phylogenetic tree?
-   - Why is it important to analyze many loci instead of only one gene?
-
-<details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
-
-Different genes may support different phylogenetic trees because gene trees evolve stochastically under the coalescent process. As a result, some genes may match the species tree, while others may show discordant relationships. By analyzing many loci, we can estimate the underlying species history more accurately by averaging across gene tree variation.
-
-</details>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## 2.3. Effects of Population Size on Gene Trees
 One of the most important factors affecting gene tree-species tree discordance is the length of internal branches in the species tree. Short internal branches provide less time for ancestral lineages to coalesce before the next speciation event, increasing the probability of incomplete lineage sorting. In contrast, long internal branches provide more time for coalescence, increasing agreement between gene trees and the species tree.
@@ -699,5 +577,97 @@ ms 4 20 -T -t 10 \
 - A single gene tree may therefore provide a misleading estimate of the species history.
 
 - Analyzing many loci helps estimate the underlying species tree more accurately by averaging across gene tree variation.
+
+</details>
+
+## Exercise
+
+1. Short Internal Branch and Gene Tree Discordance
+
+Create a **short internal branch** by generating a set of gene trees from the following species tree:
+
+```text
+(1:4,(2:1.2,(3:1,4:1):0.2):2.8);
+```
+
+- What happens to the length of the internal branch between `(3,4)` and `2`?
+- Do you expect more or less gene tree discordance?
+
+<details>
+<summary><strong>Show Answer and Code</strong></summary>
+
+This can be done by modifying the baseline command.
+
+```bash
+ms 4 1000 -T \
+-I 4 1 1 1 1 \
+-ej 1 4 3 \
+-ej 1.2 3 2 \
+-ej 4 2 1
+```
+
+This shortens the internal branch separating `(3,4)` from `2`. A shorter internal branch leaves less time for ancestral lineages to coalesce before the next speciation event. As a result, we expect **more incomplete lineage sorting (ILS)** and therefore **greater gene tree discordance**.
+
+</details>
+
+---
+
+2. Long Internal Branch and Gene Tree Concordance
+
+One of the most important factors affecting gene tree-species tree discordance is the length of internal branches in the species tree. Short internal branches provide less time for ancestral lineages to coalesce before the next speciation event, increasing the probability of incomplete lineage sorting. In contrast, long internal branches provide more time for coalescence, increasing agreement between gene trees and the species tree.
+
+To explore this effect, we will 
+Create a **long internal branch** by generating a set of gene trees from the following species tree:
+
+```text
+(1:4,(2:3,(3:1,4:1):2):1);
+```
+
+- What happens to the length of the internal branch between `(3,4)` and `2`?
+- Do you expect more or less agreement with the species tree?
+
+<details>
+<summary><strong>Show Answer and Code</strong></summary>
+
+This can be done by modifying the baseline command.
+
+```bash
+ms 4 1000 -T \
+-I 4 1 1 1 1 \
+-ej 1 4 3 \
+-ej 3 3 2 \
+-ej 4 2 1
+```
+
+This lengthens the internal branch separating `(3,4)` from `2`. A longer internal branch gives ancestral lineages more time to coalesce before the next speciation event. As a result, we expect **less incomplete lineage sorting (ILS)** and therefore **greater agreement between gene trees and the species tree**.
+
+</details>
+
+---
+
+3. Suppose the internal branch becomes extremely short.
+   - Why might many gene trees disagree with the species tree even if the species tree is correct?
+   - What evolutionary process causes this pattern?
+
+<details>
+<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
+
+When the internal branch is extremely short, ancestral gene lineages may not have enough time to coalesce before the next speciation event occurs. As a result, different genes can trace back through different ancestral histories, producing different gene tree topologies even when the species tree itself is correct.
+
+This pattern is caused by an evolutionary process called **incomplete lineage sorting (ILS)**.
+
+
+</details>
+
+---
+
+4. Imagine analyzing thousands of genes from these species.
+   - Would all genes necessarily support the same phylogenetic tree?
+   - Why is it important to analyze many loci instead of only one gene?
+
+<details>
+<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
+
+Different genes may support different phylogenetic trees because gene trees evolve stochastically under the coalescent process. As a result, some genes may match the species tree, while others may show discordant relationships. By analyzing many loci, we can estimate the underlying species history more accurately by averaging across gene tree variation.
 
 </details>
