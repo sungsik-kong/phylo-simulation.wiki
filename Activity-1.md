@@ -422,6 +422,24 @@ Finally:
 
 means that at time `4`, the lineage containing `(2,(3,4))` merges into population `1`, corresponding to the root of the species tree. Together, these commands reconstruct the species tree backward in time through successive population mergers.
 
+### Visualizing Gene Trees Using DensiTree
+
+The `ms` command prints gene trees in Newick format together with additional simulation information. To create a tree file readable by DensiTree, extract only the Newick trees. This can be done by adding ` | grep "^(" > filename` in the command as shown in the example below:
+
+```bash
+ms 4 1000 -T \
+-I 4 1 1 1 1 \
+-ej 1 4 3 \
+-ej 2 3 2 \
+-ej 4 2 1 | grep "^(" > gene_trees.trees
+```
+
+Open `gene_trees.trees` in DensiTree.
+
+DensiTree overlays many gene trees in a single figure. If most gene trees have the same topology, the plot will appear relatively clean and concentrated. If there is substantial gene tree discordance, the plot will appear more tangled because different loci support different evolutionary relationships. This allows us to visually compare how changing the internal branch length affects gene tree discordance. An example DensiTree output using `gene_trees.trees` should look something like:
+
+<img src="https://github.com/sungsik-kong/phylo-simulation/blob/da69b750a8beae38f50ce151e091f441b290b447/Figures/densitree.png" width="600">
+
 ## Exercise
 
 Now try a different species tree topology:
@@ -453,26 +471,19 @@ Short internal branches in coalescent units usually increase the chance that gen
 
 
 
-### Visualizing Gene Trees Using DensiTree
 
 
 
 
-The `ms` command prints gene trees in Newick format together with additional simulation information. To create a tree file readable by DensiTree, extract only the Newick trees:
 
-```bash
-ms 4 1000 -T \
--I 4 1 1 1 1 \
--ej 1 4 3 \
--ej 2 3 2 \
--ej 4 2 1 | grep "^(" > gene_trees.trees
-```
 
-Open `gene_trees.trees` in DensiTree.
 
-DensiTree overlays many gene trees in a single figure. If most gene trees have the same topology, the plot will appear relatively clean and concentrated. If there is substantial gene tree discordance, the plot will appear more tangled because different loci support different evolutionary relationships.
 
-This allows us to visually compare how changing the internal branch length affects gene tree discordance.
+
+
+
+
+
 
 ## Exercise
 
