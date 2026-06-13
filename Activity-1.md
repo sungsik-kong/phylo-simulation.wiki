@@ -1,11 +1,11 @@
 > ## Table of Contents
 >
-> ### Activity 1. Species Tree Simulation
+> ### 1. Species Tree Simulation
 > - [1.1. Birth-only model: Yule process](#11-birth-only-model-yule-process)
 > - [1.2. Birth-death model](#12-birth-death-model)
 > - [1.3. Comparing species trees](#13-comparing-species-trees)
 >
-> ### Activity 2. Gene Tree Simulation
+> ### 2. Gene Tree Simulation
 > - [2.1. Simulating Gene Trees with ms](#21-simulating-gene-trees-with-ms)
 > - [2.2. Generate gene trees under a species tree](#22-generate-gene-trees-under-a-species-tree)
 > - [2.3. Effects of Branch Lengths and Population Size on Gene Trees](#23-effects-of-branch-lengths-and-population-size-on-gene-trees)
@@ -300,7 +300,7 @@ axis(1, at = 1:6, labels = 1:6)
 
 <!--# **add Shared Google Sheet + Live ggplot idea!**-->
 
-# Activity 2. Gene Tree Simulation
+#2. Gene Tree Simulation
 
 Species trees describe the evolutionary history of populations or species. They represent the order and timing of speciation events through time. Gene trees, however, describe the ancestry of individual genes (or _orthologous genes_) sampled from those species. Because genes evolve within populations, and due to the stochastic nature of the coalescent process, different genes can produce different evolutionary trees. As a result, gene trees may disagree with the species tree, a phenomenon known as **gene tree-species tree discordance**. This discordance is especially common when internal branches in the species tree are short or ancestral populations are large, leading to so-called incomplete lineage sorting.
 
