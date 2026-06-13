@@ -71,3 +71,14 @@ When gene trees differ from the species tree due to these stochastic ancestral p
 This has important implications for phylogenetic inference. Different genes may support different evolutionary histories, meaning that a single gene tree is often insufficient for accurately reconstructing species relationships. As a result, modern phylogenetics increasingly relies on genome-scale datasets and statistical models that jointly consider species trees, gene trees, and coalescent processes.
 
 Importantly, discordance among gene trees is not caused only by ILS. Non-tree-like evolutionary processes can also produce conflicting genealogical histories. Examples include hybridization, introgression, and horizontal gene transfer, all of which involve genetic exchange between distinct evolutionary lineages. In such cases, different parts of the genome may trace back through different evolutionary pathways, making the overall history better represented by a phylogenetic network rather than a strictly branching tree.
+
+<p align="center">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/6c6a9ef1ec35cae545939a30549ce4507e24ff8e/Figures/ils.jpg" width="300">
+</p>
+
+<p align="center">
+<i><b>Figure 3.</b> Illustration of incomplete lineage sorting (ILS), a process in which gene lineages fail to coalesce within the most recent ancestral population and instead coalesce deeper in the species history. As a result, gene tree topologies may differ from the underlying species tree. Retrieved from [fc01].</a>.</i>
+</p>
+
+# Reference
+[fc01] Rosenzweig B., Kern A., and Hahn M. (2022). *Accurate Detection of Incomplete Lineage Sorting via Supervised Machine Learning*. bioRxiv. https://doi.org/10.1101/2022.11.09.515828
