@@ -1,3 +1,17 @@
+> ## Table of Contents
+>
+> ### Activity 1. Species Tree Simulation
+> - [1.1. Birth-only model: Yule process](#11-birth-only-model-yule-process)
+> - [1.2. Birth-death model](#12-birth-death-model)
+> - [1.3. Comparing species trees](#13-comparing-species-trees)
+>
+> ### Activity 2. Gene Tree Simulation
+> - [2.1. Simulating Gene Trees with ms](#21-simulating-gene-trees-with-ms)
+> - [2.2. Generate gene trees under a species tree](#22-generate-gene-trees-under-a-species-tree)
+> - [2.3. Effects of Population Size on Gene Trees](#23-effects-of-population-size-on-gene-trees)
+
+---
+
 # Activity 1: Species Trees and Gene Trees
 
  ## Goal
