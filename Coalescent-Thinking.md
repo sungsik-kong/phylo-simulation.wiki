@@ -1,4 +1,19 @@
-# 1. From Species Trees to Gene Trees
+# 1. The Coalescent Process in a Single Population
+
+Before considering species trees and gene trees, let us first examine the ancestry of genes within a single population. Suppose we sample two gene copies from a population and trace their ancestry backward through time. Eventually, both copies must originate from the same ancestral gene copy. The point at which these two lineages merge is called a **coalescent event**. Rather than modeling the entire population, coalescent theory focuses only on the ancestry of sampled lineages. This perspective was formalized in Kingman coalescent [REF] that provides a simple stochastic model describing how ancestral lineages merge as we move backward through time.
+
+An important feature of the coalescent process is that it is inherently random. Even under identical population conditions, different simulations can produce different genealogical histories. Consequently, a population does not have a single genealogy, but rather a distribution of possible genealogies. Two factors strongly influence the probability that lineages coalesce: population size and time (or number of generations). In small populations, lineages are more likely to share recent common ancestors and therefore coalesce quickly, whereas in large populations lineages are less likely to encounter the same ancestor in any given generation. Likewise, the further we trace lineages into the past, the more opportunities there are for coalescent events to occur.
+
+The Kingman coalescent relies on several simplifying assumptions. The classical model assumes a single randomly mating population of constant size with non-overlapping generations. It further assumes neutrality, meaning that all gene copies are equally likely to be inherited, and ignores processes such as migration, recombination, and population subdivision. Although real populations often violate one or more of these assumptions, the coalescent nevertheless provides a remarkably useful approximation for understanding patterns of genetic ancestry. Many modern extensions of coalescent theory relax these assumptions by incorporating changing population sizes, geographic structure, migration, recombination, and natural selection.
+
+A key insight from the coalescent is that even within a single population, genealogical histories are stochastic. If we repeatedly sample the same number of individuals from the same population and trace their ancestry backward through time, we will generally obtain different genealogies. Rather than producing a single ancestral history, the coalescent generates a distribution of possible genealogies. Understanding this variation within a single population is the first step toward understanding why genealogies can become even more complex when multiple species are involved.
+
+> [!IMPORTANT]
+> To better understand how population size and time influence coalescence, we will perform a simple class activity using an interactive simulator available at https://phyleauxsim.github.io/coalescent/. Set the sample size to 2 and choose a combination of population size and number of generations. For each parameter combination, run the simulation 10 times by clicking **Draw New Sampled History**. For every replicate, record whether the two sampled lineages coalesced before reaching the oldest generation shown in the simulation, entering a value of **1** if they coalesced and **0** if they did not.
+>
+> Enter your observations into the [class spreadsheet](https://docs.google.com/spreadsheets/d/e/2PACX-1vT_LYQagsJcN8CR9axjZuU_EyjHS29s93yKvcZetkefRYsInTLVeyhPALCNBiIGYzuwoS2hJTkUXzYi/pubhtml). After the class has submitted all results, we will calculate the proportion of simulations that successfully coalesced for each parameter combination and visualize the results using a spreadsheet plot. As you examine the results, consider how increasing population size affects the probability of coalescence, how increasing the number of generations changes this probability, and why large populations combined with short times often leave lineages uncoalesced.
+
+# 2. From Species Trees to Gene Trees
 
 A species tree represents the evolutionary history of species. However, genes within those species also have their own evolutionary histories, known as **gene trees**. Importantly, gene trees do not always match the species tree, and the coalescent process helps explain why these differences occur.
 
@@ -33,12 +48,10 @@ and many other possibilities.
 
 These differences occur because ancestral populations may simultaneously contain multiple genetic lineages, and the genealogical history of a particular gene is influenced by random ancestry patterns like random survival or loss of ancestral alleles or genetic drift.
 
-# 2. Gene tree-Species tree conflict
+# 3. Gene tree-Species tree conflict
 
 When gene trees differ from the species tree due to these stochastic ancestral processes, the phenomenon is called **Incomplete Lineage Sorting (ILS)**. ILS is especially common when speciation events occur rapidly in succession, leaving little time for genetic lineages to coalesce within ancestral populations before additional speciation events occur.
 
 This has important implications for phylogenetic inference. Different genes may support different evolutionary histories, meaning that a single gene tree is often insufficient for accurately reconstructing species relationships. As a result, modern phylogenetics increasingly relies on genome-scale datasets and statistical models that jointly consider species trees, gene trees, and coalescent processes.
 
 Importantly, discordance among gene trees is not caused only by ILS. Non-tree-like evolutionary processes can also produce conflicting genealogical histories. Examples include hybridization, introgression, and horizontal gene transfer, all of which involve genetic exchange between distinct evolutionary lineages. In such cases, different parts of the genome may trace back through different evolutionary pathways, making the overall history better represented by a phylogenetic network rather than a strictly branching tree.
-
-
