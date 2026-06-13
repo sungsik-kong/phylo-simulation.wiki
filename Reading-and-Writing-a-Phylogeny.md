@@ -144,5 +144,7 @@ Therefore, the total root-to-leaf distance for Cat is `2.1`.
 </details>
 
 
+#References 
+
 <a id="fn1"></a>
 [1] Gabriel Cardona, Francesc Rosselló, and Gabriel Valiente, It is time for a standard representation of phylogenetic networks, BMC Bioinformatics 9(1):532 (2008). [DOI: 10.1186/1471-2105-9-532](https://doi.org/10.1186/1471-2105-9-532)
