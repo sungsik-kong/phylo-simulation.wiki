@@ -3,7 +3,7 @@
 Before considering species trees and gene trees, let us first examine the ancestry of genes within a single population. Suppose we sample two gene copies from a population and trace their ancestry backward through time. Eventually, both copies must originate from the same ancestral gene copy. The point at which these two lineages merge is called a **coalescent event**. Rather than modeling the entire population, coalescent theory focuses only on the ancestry of sampled lineages. This perspective was formalized in Kingman coalescent that provides a simple stochastic model describing how ancestral lineages merge as we move backward through time.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sungsik-kong/phylo-simulation/a51ce694c5771a454b5c2ed9ed42f803427ab50d/Figures/kingman.png" width="300">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/443209660135776ba005a0da21efbb0c18f8f1c1/Figures/MSC.png" width="300">
 </p>
 
 <p align="center">
