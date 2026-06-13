@@ -470,117 +470,27 @@ Gene trees can differ from the species tree because of incomplete lineage sortin
 Short internal branches in coalescent units usually increase the chance that gene trees differ from the species tree.
 </details> 
 
-## 2.3. Effects of Population Size on Gene Trees
+## 2.3. Effects of Branch Lengths and Population Size on Gene Trees
+
+Gene trees do not always match the species tree from which they evolved. One of the primary causes of this discordance is **incomplete lineage sorting (ILS)**, which occurs when gene lineages fail to coalesce within the branches of the species tree before deeper speciation events. Two important factors that influence the amount of ILS are the length of internal branches in the species tree and the effective population size of ancestral populations.
+
+To explore these effects, we will first examine how changing internal branch lengths affects gene tree variation and then investigate how population size influences gene tree-species tree discordance.
+
+---
+
+### 2.3.1. Effects of Internal Branch Length
+
 One of the most important factors affecting gene tree-species tree discordance is the length of internal branches in the species tree. Short internal branches provide less time for ancestral lineages to coalesce before the next speciation event, increasing the probability of incomplete lineage sorting. In contrast, long internal branches provide more time for coalescence, increasing agreement between gene trees and the species tree.
 
-To explore this effect, we will 
-In this activity, we will keep the species tree and divergence times fixed, but change the population size. This allows us to examine how population size affects gene tree-species tree discordance under the coalescent process. In `ms`, population size can be changed using the `-t` option. The `-t` parameter controls the population-scaled mutation rate, but in this activity we use it as a simple way to explore the effect of changing the scale of coalescent time. Larger population sizes make coalescence slower, which increases the chance that gene lineages fail to coalesce within short internal branches. This can lead to more incomplete lineage sorting.
-
-We will use the same species tree:
+Consider the following species tree:
 
 ```text
 (1:4,(2:2,(3:1,4:1):1):2);
 ```
 
-The species tree and branch lengths remain fixed. Only the population-size-related parameter is changed.
+Gene trees generated under this species tree can be visualized using DensiTree. DensiTree overlays many gene trees in a single figure, allowing us to visually assess the amount of agreement and discordance among simulated loci. If most gene trees share the same topology, the plot appears concentrated and well-defined. If substantial discordance exists, the plot appears more tangled because different loci support different evolutionary histories.
 
----
-
-### Small population size
-
-```bash
-ms 4 20 -T -t 1 \
--I 4 1 1 1 1 \
--ej 1 4 3 \
--ej 2 3 2 \
--ej 4 2 1
-```
-
----
-
-### Large population size
-
-```bash
-ms 4 20 -T -t 10 \
--I 4 1 1 1 1 \
--ej 1 4 3 \
--ej 2 3 2 \
--ej 4 2 1
-```
-
----
-
-## Exercise
-
-1. Compare the gene trees produced using `-t 1` and `-t 10`.
-   - Which setting produces more gene tree variation?
-   - Which setting produces more agreement with the species tree?
-
-<details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
-
-- The larger value, `-t 10`, usually produces more gene tree variation.
-
-- Larger population sizes mean that gene lineages tend to coalesce more slowly.
-
-- Because lineages remain uncoalesced for longer, they may pass through multiple ancestral populations before coalescing.
-
-- This increases incomplete lineage sorting and gene tree-species tree discordance.
-
-- The smaller value, `-t 1`, usually produces more agreement with the species tree because lineages coalesce more quickly.
-
-</details>
-
----
-
-2. Why does increasing population size increase incomplete lineage sorting?
-
-<details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
-
-- In larger populations, two gene lineages are less likely to share a recent common ancestor quickly.
-
-- This means lineages need more time to coalesce.
-
-- If speciation events occur before gene lineages coalesce, the gene tree may differ from the species tree.
-
-- Therefore, larger population sizes increase the probability of incomplete lineage sorting.
-
-</details>
-
----
-
-3. Suppose the population size becomes extremely large.
-   - Would you expect gene trees to become more similar or more different from one another?
-   - Why?
-
-<details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
-
-- Gene trees would generally become more different from one another.
-
-- In very large populations, lineages coalesce slowly and may persist through several speciation events before merging.
-
-- This increases gene tree variation and gene tree-species tree discordance.
-
-</details>
-
----
-
-4. Why is it important to analyze many loci when population sizes are large?
-
-<details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
-
-- In large populations, different genes may have very different evolutionary histories because of incomplete lineage sorting.
-
-- A single gene tree may therefore provide a misleading estimate of the species history.
-
-- Analyzing many loci helps estimate the underlying species tree more accurately by averaging across gene tree variation.
-
-</details>
-
-## Exercise
+#### Exercise
 
 1. Short Internal Branch and Gene Tree Discordance
 
@@ -614,9 +524,6 @@ This shortens the internal branch separating `(3,4)` from `2`. A shorter interna
 
 2. Long Internal Branch and Gene Tree Concordance
 
-One of the most important factors affecting gene tree-species tree discordance is the length of internal branches in the species tree. Short internal branches provide less time for ancestral lineages to coalesce before the next speciation event, increasing the probability of incomplete lineage sorting. In contrast, long internal branches provide more time for coalescence, increasing agreement between gene trees and the species tree.
-
-To explore this effect, we will 
 Create a **long internal branch** by generating a set of gene trees from the following species tree:
 
 ```text
@@ -650,12 +557,11 @@ This lengthens the internal branch separating `(3,4)` from `2`. A longer interna
    - What evolutionary process causes this pattern?
 
 <details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
+<summary><strong>Show Answer</strong></summary>
 
 When the internal branch is extremely short, ancestral gene lineages may not have enough time to coalesce before the next speciation event occurs. As a result, different genes can trace back through different ancestral histories, producing different gene tree topologies even when the species tree itself is correct.
 
-This pattern is caused by an evolutionary process called **incomplete lineage sorting (ILS)**.
-
+This pattern is caused by **incomplete lineage sorting (ILS)**.
 
 </details>
 
@@ -666,8 +572,116 @@ This pattern is caused by an evolutionary process called **incomplete lineage so
    - Why is it important to analyze many loci instead of only one gene?
 
 <details>
-<summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
+<summary><strong>Show Answer</strong></summary>
 
-Different genes may support different phylogenetic trees because gene trees evolve stochastically under the coalescent process. As a result, some genes may match the species tree, while others may show discordant relationships. By analyzing many loci, we can estimate the underlying species history more accurately by averaging across gene tree variation.
+Different genes may support different phylogenetic trees because gene trees evolve stochastically under the coalescent process. As a result, some genes may match the species tree, while others may show discordant relationships.
+
+By analyzing many loci, we can estimate the underlying species history more accurately by averaging across gene tree variation.
+
+</details>
+
+---
+
+### 2.3.2. Effects of Population Size
+
+In the previous activity, we changed the length of internal branches while keeping population size fixed. We now keep the species tree fixed and instead vary population size. Larger populations tend to coalesce more slowly, increasing the chance that gene lineages fail to coalesce within species-tree branches before deeper speciation events. Consequently, larger populations often produce more incomplete lineage sorting and greater gene tree-species tree discordance.
+
+We will use the following species tree:
+
+```text
+(1:4,(2:2,(3:1,4:1):1):2);
+```
+
+The species tree and branch lengths remain fixed. Only the population-size-related parameter is changed.
+
+In `ms`, population size can be modified using the `-t` parameter. Although `-t` technically controls the population-scaled mutation rate, we use it here as a simple way to explore how changes in the scale of coalescent time affect gene tree variation.
+
+#### Small population size
+
+```bash
+ms 4 20 -T -t 1 \
+-I 4 1 1 1 1 \
+-ej 1 4 3 \
+-ej 2 3 2 \
+-ej 4 2 1
+```
+
+#### Large population size
+
+```bash
+ms 4 20 -T -t 10 \
+-I 4 1 1 1 1 \
+-ej 1 4 3 \
+-ej 2 3 2 \
+-ej 4 2 1
+```
+
+#### Exercise
+
+1. Compare the gene trees produced using `-t 1` and `-t 10`.
+   - Which setting produces more gene tree variation?
+   - Which setting produces more agreement with the species tree?
+
+<details>
+<summary><strong>Show Answer</strong></summary>
+
+- The larger value, `-t 10`, usually produces more gene tree variation.
+
+- Larger population sizes mean that gene lineages tend to coalesce more slowly.
+
+- Because lineages remain uncoalesced for longer, they may pass through multiple ancestral populations before coalescing.
+
+- This increases incomplete lineage sorting and gene tree-species tree discordance.
+
+- The smaller value, `-t 1`, usually produces more agreement with the species tree because lineages coalesce more quickly.
+
+</details>
+
+---
+
+2. Why does increasing population size increase incomplete lineage sorting?
+
+<details>
+<summary><strong>Show Answer</strong></summary>
+
+- In larger populations, two gene lineages are less likely to share a recent common ancestor quickly.
+
+- This means lineages need more time to coalesce.
+
+- If speciation events occur before gene lineages coalesce, the gene tree may differ from the species tree.
+
+- Therefore, larger population sizes increase the probability of incomplete lineage sorting.
+
+</details>
+
+---
+
+3. Suppose the population size becomes extremely large.
+   - Would you expect gene trees to become more similar or more different from one another?
+   - Why?
+
+<details>
+<summary><strong>Show Answer</strong></summary>
+
+- Gene trees would generally become more different from one another.
+
+- In very large populations, lineages coalesce slowly and may persist through several speciation events before merging.
+
+- This increases gene tree variation and gene tree-species tree discordance.
+
+</details>
+
+---
+
+4. Why is it important to analyze many loci when population sizes are large?
+
+<details>
+<summary><strong>Show Answer</strong></summary>
+
+- In large populations, different genes may have very different evolutionary histories because of incomplete lineage sorting.
+
+- A single gene tree may therefore provide a misleading estimate of the species history.
+
+- Analyzing many loci helps estimate the underlying species tree more accurately by averaging across gene tree variation.
 
 </details>
