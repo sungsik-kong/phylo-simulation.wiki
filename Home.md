@@ -30,7 +30,7 @@ Hawai‘i, USA
 
 ---
 
-# 🕒 Schedule
+## Schedule
 
 | Time | Activity |
 |--|--|
@@ -40,64 +40,20 @@ Hawai‘i, USA
 | **16:00 – 16:30** | **Hands-on Activity 1: Species Trees and Gene Trees (Continued)**  |
 | **16:30 – 18:00** | **Hands-on Activity 2: DNA Sequence Simulation**  |
 
-# 🧪 About This Tutorial
+---
 
-Synthetic biological data are essential for developing and benchmarking bioinformatics tools, evaluating phylogenetic methods, and constructing training datasets for artificial intelligence and machine learning models.
+## About This Tutorial
 
-In this tutorial, we introduce the theoretical and computational foundations for generating:
+Synthetic biological data are essential for benchmarking bioinformatics tools, evaluating phylogenetic methods, and developing machine learning models. In this tutorial, participants will learn how to simulate **species trees**, **gene trees**, and **DNA sequence data** using modern phylogenetic methods and software.
 
-- **Species trees**
-- **Gene trees**
-- **DNA sequence data**
-
-Topics include:
-
-- The **Yule** and **birth-death** models for species tree simulation
-- The **multispecies coalescent** for gene tree generation
-- Models of sequence evolution ranging from:
-  - Jukes-Cantor (JC69)
-  - to General Time Reversible (GTR)
-
-Participants will gain hands-on experience using popular phylogenetic simulation software while learning the biological assumptions underlying these models.
-
-By the end of the tutorial, participants will be able to:
-
-✅ Generate realistic synthetic biological datasets  
-✅ Simulate species trees, gene trees, and DNA sequence data  
-✅ Understand how evolutionary parameters relate to biological scenarios, including:
-- Branch lengths
-- Population sizes
-- Speciation and extinction rates
-- Mutation and substitution rates
-- Sequence length and number of loci
-
-✅ Recognize applications of synthetic datasets in:
-- Benchmarking and method validation
-- Statistical evaluation of phylogenetic methods
-- Artificial intelligence and machine learning
+Topics include the **Yule** and **birth-death** models, the **multispecies coalescent**, and sequence evolution models ranging from **JC69** to **GTR**. Through hands-on activities, participants will gain practical experience generating realistic datasets and understanding how evolutionary parameters shape biological data.
 
 ---
 
-# 👥 Intended Audience
+## Intended Audience
 
-This tutorial is designed for:
-
-- Bioinformaticians
-- Computational scientists
-- Machine learning researchers
-- Students interested in biological data simulation
-
-No strong biology background is required.
-
-Some familiarity with:
-
-- command line interfaces
-- R, Python, or Julia
-
-is highly recommended.
+This tutorial is intended for bioinformaticians, computational scientists, machine learning researchers, and students interested in biological data simulation. No strong biology background is required. Familiarity with the command line and R, Python, or Julia is recommended.
 
 💻 Participants should bring a laptop with Internet access.
-
-
 
 Happy simulating! 🌿
