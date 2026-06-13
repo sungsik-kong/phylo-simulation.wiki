@@ -86,7 +86,7 @@ One extension of the Newick format used for representing networks is the Extende
 ((A,(B)#H1),(#H1,C));
 ```
 
-contains the hybrid node `#H1`, which appears multiple times in the representation. Reusing the same node in different parts of the structure creates a network rather than a purely branching tree.
+contains the hybrid node `#H1`, which appears multiple times in the representation. Reusing the same node in different parts of the structure creates a network rather than a purely branching tree. See [1](#fn1) for more information.
 
 # 3. Exercises
 
@@ -144,3 +144,5 @@ Therefore, the total root-to-leaf distance for Cat is `2.1`.
 </details>
 
 
+<a id="fn1"></a>
+[1] Gabriel Cardona, Francesc Rosselló, and Gabriel Valiente, It is time for a standard representation of phylogenetic networks, BMC Bioinformatics 9(1):532 (2008). [DOI: 10.1186/1471-2105-9-532](https://doi.org/10.1186/1471-2105-9-532)
