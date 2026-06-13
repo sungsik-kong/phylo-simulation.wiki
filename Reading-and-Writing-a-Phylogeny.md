@@ -86,7 +86,7 @@ One extension of the Newick format used for representing networks is the Extende
 ((A,(B)#H1),(#H1,C));
 ```
 
-contains the hybrid node `#H1`, which appears multiple times in the representation. Reusing the same node in different parts of the structure creates a network rather than a purely branching tree. See [1](#fn1) for more information.
+contains the hybrid node `#H1`, which appears multiple times in the representation. Reusing the same node in different parts of the structure creates a network rather than a purely branching tree. See [[1](#fn1)] for more information.
 
 # 3. Exercises
 
