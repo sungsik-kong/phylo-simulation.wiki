@@ -432,8 +432,10 @@ Now try a different species tree topology:
 
 This species tree says that 1 and 2 are sister taxa, 3 and 4 are sister taxa, and the two pairs diverged from each other deeper in the past.
 Try to construct a command. 
+
 <details><summary><span style="color:#1f6feb;"><strong>Example command</strong></span></summary>ms 4 1000 -T -I 4 1 1 1 1 -ej 1 2 1 -ej 2 4 3 -ej 4 3 1</details>
 Run the command and compare the simulated gene trees. The gene trees can be visualized using external softwares like Figtree [REF].
+
 - Do all gene trees match the species tree topology?
 - Which taxa are sisters in the species tree?
 - Do 1 and 2 always appear as sister taxa in the simulated gene trees?
@@ -453,9 +455,7 @@ Short internal branches in coalescent units usually increase the chance that gen
 
 ### Visualizing Gene Trees Using DensiTree
 
-One of the most important factors affecting gene tree-species tree discordance is the length of internal branches in the species tree. Short internal branches provide less time for ancestral lineages to coalesce before the next speciation event, increasing the probability of incomplete lineage sorting. In contrast, long internal branches provide more time for coalescence, increasing agreement between gene trees and the species tree.
 
-To explore this effect, we will 
 
 
 The `ms` command prints gene trees in Newick format together with additional simulation information. To create a tree file readable by DensiTree, extract only the Newick trees:
@@ -508,6 +508,9 @@ This shortens the internal branch separating `(3,4)` from `2`. A shorter interna
 
 2. Long Internal Branch and Gene Tree Concordance
 
+One of the most important factors affecting gene tree-species tree discordance is the length of internal branches in the species tree. Short internal branches provide less time for ancestral lineages to coalesce before the next speciation event, increasing the probability of incomplete lineage sorting. In contrast, long internal branches provide more time for coalescence, increasing agreement between gene trees and the species tree.
+
+To explore this effect, we will 
 Create a **long internal branch** by generating a set of gene trees from the following species tree:
 
 ```text
@@ -564,8 +567,24 @@ Different genes may support different phylogenetic trees because gene trees evol
 </details>
 
 
-## 2.3. Effects of Population Size on Gene Trees
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+## 2.3. Effects of Population Size on Gene Trees
+One of the most important factors affecting gene tree-species tree discordance is the length of internal branches in the species tree. Short internal branches provide less time for ancestral lineages to coalesce before the next speciation event, increasing the probability of incomplete lineage sorting. In contrast, long internal branches provide more time for coalescence, increasing agreement between gene trees and the species tree.
+
+To explore this effect, we will 
 In this activity, we will keep the species tree and divergence times fixed, but change the population size. This allows us to examine how population size affects gene tree-species tree discordance under the coalescent process. In `ms`, population size can be changed using the `-t` option. The `-t` parameter controls the population-scaled mutation rate, but in this activity we use it as a simple way to explore the effect of changing the scale of coalescent time. Larger population sizes make coalescence slower, which increases the chance that gene lineages fail to coalesce within short internal branches. This can lead to more incomplete lineage sorting.
 
 We will use the same species tree:
