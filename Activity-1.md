@@ -21,10 +21,8 @@ In this activity, we will simulate and compare:
 ---
 
 # Activity 1: Species Trees and Gene Trees
-
-# 1. Species Tree Simulation
-
-## 1.1. Birth-only model: Yule process
+## 1. Species Tree Simulation
+### 1.1. Birth-only model: Yule process
 
 The **Yule process** is a simple stochastic model of species evolution in which lineages split through speciation events over time, but extinction is not allowed. In this model, each lineage independently gives rise to a new descendant lineage at a constant speciation rate. As time progresses, the number of lineages increases through repeated branching events.
 
