@@ -473,9 +473,7 @@ Short internal branches in coalescent units usually increase the chance that gen
 
 ## 2.3. Effects of Branch Lengths and Population Size on Gene Trees
 
-Gene trees do not always match the species tree from which they evolved. One of the primary causes of this discordance is **incomplete lineage sorting (ILS)**, which occurs when gene lineages fail to coalesce within the branches of the species tree before deeper speciation events. Two important factors that influence the amount of ILS are the length of internal branches in the species tree and the effective population size of ancestral populations.
-
-To explore these effects, we will first examine how changing internal branch lengths affects gene tree variation and then investigate how population size influences gene tree-species tree discordance.
+As you observed, gene trees do not always match the species tree from which they evolved. One of the primary causes of this discordance is **ILS**, which occurs when gene lineages fail to coalesce within the branches of the species tree before deeper speciation events. Two important factors that influence the amount of ILS are the length of internal branches in the species tree and the effective population size of ancestral populations. To explore these effects, we will first examine how changing internal branch lengths affects gene tree variation and then investigate how population size influences gene tree-species tree discordance.
 
 ---
 
@@ -489,13 +487,13 @@ Consider the following species tree:
 (1:4,(2:2,(3:1,4:1):1):2);
 ```
 
-Gene trees generated under this species tree can be visualized using DensiTree. DensiTree overlays many gene trees in a single figure, allowing us to visually assess the amount of agreement and discordance among simulated loci. If most gene trees share the same topology, the plot appears concentrated and well-defined. If substantial discordance exists, the plot appears more tangled because different loci support different evolutionary histories.
+Gene trees generated under this species tree is saves as `gene_trees.trees` in the previous section. In DensiTree, the plot that visualizes these gene trees appears concentrated and well-defined. If substantial discordance exists, the plot appears more tangled because different loci support different evolutionary histories.
 
 #### Exercise
 
 1. Short Internal Branch and Gene Tree Discordance
 
-Create a **short internal branch** by generating a set of gene trees from the following species tree:
+Generate a set of gene trees from the following species tree that contains a **short internal branch**:
 
 ```text
 (1:4,(2:1.2,(3:1,4:1):0.2):2.8);
@@ -553,16 +551,19 @@ This lengthens the internal branch separating `(3,4)` from `2`. A longer interna
 
 ---
 
-3. Suppose the internal branch becomes extremely short.
-   - Why might many gene trees disagree with the species tree even if the species tree is correct?
-   - What evolutionary process causes this pattern?
+3. Suppose the species tree is a **star tree** (a completely unresolved tree with no internal branches).
+   - What would you expect the relative frequencies of the possible gene tree topologies to be?
 
 <details>
 <summary><strong>Show Answer</strong></summary>
 
-When the internal branch is extremely short, ancestral gene lineages may not have enough time to coalesce before the next speciation event occurs. As a result, different genes can trace back through different ancestral histories, producing different gene tree topologies even when the species tree itself is correct.
+In a star tree, all lineages diverge simultaneously and there are no internal branches in which gene lineages can coalesce before deeper ancestral events. As a result, no particular gene tree topology is favored by the species tree.
 
-This pattern is caused by **incomplete lineage sorting (ILS)**.
+Under the multispecies coalescent, all possible gene tree topologies are therefore expected to occur with equal probability. For four taxa, the three possible rooted gene tree topologies each occur approximately one-third of the time, giving an expected ratio of:
+
+**1 : 1 : 1**
+
+This illustrates that when the species tree contains no phylogenetic information, the gene trees do not preferentially support any particular topology.
 
 </details>
 
