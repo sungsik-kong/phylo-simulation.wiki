@@ -8,8 +8,9 @@
 > ### Activity 2. Gene Tree Simulation
 > - [2.1. Simulating Gene Trees with ms](#21-simulating-gene-trees-with-ms)
 > - [2.2. Generate gene trees under a species tree](#22-generate-gene-trees-under-a-species-tree)
-> - [2.3. Effects of Population Size on Gene Trees](#23-effects-of-population-size-on-gene-trees)
-
+> - [2.3. Effects of Branch Lengths and Population Size on Gene Trees](#23-effects-of-branch-lengths-and-population-size-on-gene-trees)
+>   - [2.3.1. Effects of Internal Branch Length](#231-effects-of-internal-branch-length)
+>   - [2.3.2. Effects of Population Size](#232-effects-of-population-size)
 ---
 
 # Activity 1: Species Trees and Gene Trees
