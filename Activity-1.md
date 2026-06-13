@@ -12,16 +12,15 @@
 >   - [2.3.1. Effects of Internal Branch Length](#231-effects-of-internal-branch-length)
 >   - [2.3.2. Effects of Population Size](#232-effects-of-population-size)
 ---
+## Goal
 
-# Activity 1: Species Trees and Gene Trees
-
- ## Goal
-
- In this activity, we will simulate and compare:
+In this activity, we will simulate and compare:
 1. Simulate species trees under different diversification models
 2. Simulate gene trees evolving within species trees under the coalescent process
 3. Explore how incomplete lineage sorting generates gene tree-species tree discordance
 ---
+
+# Activity 1: Species Trees and Gene Trees
 
 # 1. Species Tree Simulation
 
@@ -301,7 +300,7 @@ axis(1, at = 1:6, labels = 1:6)
 
 <!--# **add Shared Google Sheet + Live ggplot idea!**-->
 
-# 2. Gene Tree Simulation
+# Activity 2. Gene Tree Simulation
 
 Species trees describe the evolutionary history of populations or species. They represent the order and timing of speciation events through time. Gene trees, however, describe the ancestry of individual genes (or _orthologous genes_) sampled from those species. Because genes evolve within populations, and due to the stochastic nature of the coalescent process, different genes can produce different evolutionary trees. As a result, gene trees may disagree with the species tree, a phenomenon known as **gene tree-species tree discordance**. This discordance is especially common when internal branches in the species tree are short or ancestral populations are large, leading to so-called incomplete lineage sorting.
 
