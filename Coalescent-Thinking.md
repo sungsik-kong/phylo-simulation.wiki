@@ -26,11 +26,11 @@ A key insight from the coalescent is that even within a single population, genea
 A species tree represents the evolutionary history of species. One useful way to think about a species tree is as a collection of populations connected through time. Each branch corresponds to a population that exists for a particular period, while speciation events divide ancestral populations into descendant populations. Genes evolve within these populations, and their ancestry is shaped by the movement of genetic lineages through the branches of the species tree. However, genes within those species also have their own evolutionary histories, known as **gene trees**. Importantly, gene trees do not always match the species tree, and the coalescent process helps explain why these differences occur.
 
 <p align="center">
-  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/443209660135776ba005a0da21efbb0c18f8f1c1/Figures/MSC.png" width="500">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/443209660135776ba005a0da21efbb0c18f8f1c1/Figures/MSC.png" width="400">
 </p>
 
 <p align="center">
-<i><b>Figure 2.</b> Illustration of the relationship between the species tree and populations used in multispecies coalescent (retrieved from [BEAST2 website](https://www.beast2.org/2018/12/05/postoc-and-two-phd-positions-in-auckland.html)).</i>
+<i><b>Figure 2.</b> Illustration of the relationship between the species tree and populations used in the multispecies coalescent (MSC). Each branch of the species tree corresponds to a population through which gene lineages are traced backward in time. Figure adapted from <a href="https://www.beast2.org/2018/12/05/postoc-and-two-phd-positions-in-auckland.html">the BEAST2 website</a>.</i>
 </p>
 
 In coalescent theory, we often think backward in time. Rather than asking how species split into descendant species, we instead ask where present-day gene copies originated. As genetic lineages are traced backward through ancestral populations, they eventually merge into common ancestors. This merging process is called **coalescence**.
