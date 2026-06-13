@@ -274,7 +274,7 @@ axis(1, at = 1:6, labels = 1:6)
 </details>
 
 > [!IMPORTANT]
-> ## Exercise
+> ### Exercise
 >
 > 1. Compare the six simulated trees.
 >    - Which tree is deepest?
@@ -303,7 +303,7 @@ axis(1, at = 1:6, labels = 1:6)
 
 Species trees describe the evolutionary history of populations or species. They represent the order and timing of speciation events through time. Gene trees, however, describe the ancestry of individual genes (or _orthologous genes_) sampled from those species. Because genes evolve within populations, and due to the stochastic nature of the coalescent process, different genes can produce different evolutionary trees. As a result, gene trees may disagree with the species tree, a phenomenon known as **gene tree-species tree discordance**. This discordance is especially common when internal branches in the species tree are short or ancestral populations are large, leading to so-called incomplete lineage sorting.
 
-## 2.1. Simulating Gene Trees with `ms`
+### 2.1. Simulating Gene Trees with `ms`
 
 We will use the coalescent simulator `ms` to generate gene trees evolving inside the species tree. Note `ms` is a command-line software, so we will no longer use `R` for the rest of the tutorial but open your command line interface. The program `ms`, developed by Richard Hudson, is one of the most widely used coalescent simulators in population genetics and phylogenetics [REF]. Although `ms` is a classic and highly influential simulator, many extensions and newer simulators have since been developed to model more complex evolutionary scenarios and improve computational efficiency. Examples include `msms` [REF] for modeling selection and recombination, `scrm` [REF] for scalable coalescent simulation, `msprime` [REF] for efficient modern coalescent simulation using tree sequences, `SLiM` [REF] for forward-time evolutionary simulation, and `SimPhy` [REF] for species tree and gene tree simulation. In this activity, we use `ms` because it provides the foundational framework underlying many of these later coalescent simulation tools.
 
@@ -369,8 +369,6 @@ So far, we have not provided any information about the species tree when generat
 ```
 
 Because larger branch lengths represent longer evolutionary times, this species tree indicates that `3` and `4` are sister taxa, `2` diverged earlier from their common ancestor, and `1` diverged earliest from the other taxa. In this example, branch lengths are measured in **coalescent units**, a time scale commonly used in species tree models that incorporates both elapsed generations and effective population size. Consequently, these branch lengths do not correspond directly to calendar time. Nevertheless, longer branches provide more time for gene lineages to coalesce into common ancestors, whereas shorter branches increase the probability of incomplete lineage sorting (ILS) and gene tree-species tree discordance.
-
----
 
 ### Baseline simulation
 
@@ -441,41 +439,56 @@ DensiTree overlays many gene trees in a single figure. If most gene trees have t
 
 Here, each line represents a gene tree, and darker regions indicate topologies that occur more frequently across simulations. The variation among trees reflects gene tree-species tree discordance caused by ILS.
 
-## Exercise
+> [!IMPORTANT]
+> ### Exercise
+>
+> Now try a different species tree topology:
+>
+> ```text
+> ((1:1,2:1):3,(3:2,4:2):2);
+> ```
+>
+> This species tree says that 1 and 2 are sister taxa, 3 and 4 are sister taxa, and the two pairs diverged from each other deeper in the past.
+> Try to construct a command.
+>
+> <details>
+> <summary><strong>Example Command</strong></summary>
+>
+> ```bash
+> ms 4 1000 -T -I 4 1 1 1 1 -ej 1 2 1 -ej 2 4 3 -ej 4 3 1 | grep "^(" > gene_trees_balanced.trees
+> ```
+>
+> </details>
+>
+> Run the command and compare the simulated gene trees using DensiTree.
+>
+> - Do all gene trees match the species tree topology?
+> - Which taxa are sisters in the species tree?
+> - Do 1 and 2 always appear as sister taxa in the simulated gene trees?
+> - Why might some gene trees differ from the species tree?
+>
+> <details>
+> <summary><strong>Show Answer</strong></summary>
+>
+> The species tree topology is `((1,2),(3,4))`.
+>
+> In the species tree, 1 and 2 are sister taxa, and 3 and 4 are sister taxa.
+>
+> Simulated gene trees should generally match the species tree topology, but not all of them.
+>
+> Even though 1 and 2 are sisters in the species tree, they may not always appear as sisters in the gene trees.
+>
+> Gene trees can differ from the species tree because of incomplete lineage sorting. This happens when lineages fail to coalesce within the branches of the species tree before deeper speciation events.
+>
+> Short internal branches in coalescent units usually increase the chance that gene trees differ from the species tree.
+>
+> </details>
 
-Now try a different species tree topology:
-
-```text
-((1:1,2:1):3,(3:2,4:2):2);
-```
-
-This species tree says that 1 and 2 are sister taxa, 3 and 4 are sister taxa, and the two pairs diverged from each other deeper in the past.
-Try to construct a command. 
-
-<details><summary><span style="color:#1f6feb;"><strong>Example command</strong></span></summary>ms 4 1000 -T -I 4 1 1 1 1 -ej 1 2 1 -ej 2 4 3 -ej 4 3 1  | grep "^(" > gene_trees_balanced.trees</details>
-Run the command and compare the simulated gene trees using DensiTree.
-
-- Do all gene trees match the species tree topology?
-- Which taxa are sisters in the species tree?
-- Do 1 and 2 always appear as sister taxa in the simulated gene trees?
-- Why might some gene trees differ from the species tree?
-
-<details> <summary><span style="color:#1f6feb;"><strong>Show Answer</strong></span></summary>
-The species tree topology is ((1,2),(3,4)).
-In the species tree, 1 and 2 are sister taxa, and 3 and 4 are sister taxa.
-Simulated gene trees should generally match the species tree topology, but not all of them.
-Even though 1 and 2 are sisters in the species tree, they may not always appear as sisters in the gene trees.
-Gene trees can differ from the species tree because of incomplete lineage sorting. This happens when lineages fail to coalesce within the branches of the species tree before deeper speciation events.
-Short internal branches in coalescent units usually increase the chance that gene trees differ from the species tree.
-</details> 
-
-## 2.3. Effects of Branch Lengths and Population Size on Gene Trees
+### 2.3. Effects of Branch Lengths and Population Size on Gene Trees
 
 As you observed, gene trees do not always match the species tree from which they evolved. One of the primary causes of this discordance is **ILS**, which occurs when gene lineages fail to coalesce within the branches of the species tree before deeper speciation events. Two important factors that influence the amount of ILS are the length of internal branches in the species tree and the effective population size of ancestral populations. To explore these effects, we will first examine how changing internal branch lengths affects gene tree variation and then investigate how population size influences gene tree-species tree discordance.
 
----
-
-### 2.3.1. Effects of Internal Branch Length
+#### 2.3.1. Effects of Internal Branch Length
 
 One of the most important factors affecting gene tree-species tree discordance is the length of internal branches in the species tree. Short internal branches provide less time for ancestral lineages to coalesce before the next speciation event, increasing the probability of incomplete lineage sorting. In contrast, long internal branches provide more time for coalescence, increasing agreement between gene trees and the species tree.
 
@@ -487,102 +500,102 @@ Consider the following species tree:
 
 Gene trees generated under this species tree is saves as `gene_trees.trees` in the previous section. In DensiTree, the plot that visualizes these gene trees appears concentrated and well-defined. If substantial discordance exists, the plot appears more tangled because different loci support different evolutionary histories.
 
-#### Exercise
+> [!IMPORTANT]
+> #### Exercise
+>
+> 1. Short Internal Branch and Gene Tree Discordance
+>
+> Generate a set of gene trees from the following species tree that contains a **short internal branch**:
+>
+> ```text
+> (1:4,(2:1.2,(3:1,4:1):0.2):2.8);
+> ```
+>
+> - What happens to the length of the internal branch between `(3,4)` and `2`?
+> - Do you expect more or less gene tree discordance?
+>
+> <details>
+> <summary><strong>Show Answer and Code</strong></summary>
+>
+> This can be done by modifying the baseline command.
+>
+> ```bash
+> ms 4 1000 -T \
+> -I 4 1 1 1 1 \
+> -ej 1 4 3 \
+> -ej 1.2 3 2 \
+> -ej 4 2 1
+> ```
+>
+> This shortens the internal branch separating `(3,4)` from `2`. A shorter internal branch leaves less time for ancestral lineages to coalesce before the next speciation event. As a result, we expect **more incomplete lineage sorting (ILS)** and therefore **greater gene tree discordance**.
+>
+> </details>
+>
+> ---
+>
+> 2. Long Internal Branch and Gene Tree Concordance
+>
+> Create a **long internal branch** by generating a set of gene trees from the following species tree:
+>
+> ```text
+> (1:4,(2:3,(3:1,4:1):2):1);
+> ```
+>
+> - What happens to the length of the internal branch between `(3,4)` and `2`?
+> - Do you expect more or less agreement with the species tree?
+>
+> <details>
+> <summary><strong>Show Answer and Code</strong></summary>
+>
+> This can be done by modifying the baseline command.
+>
+> ```bash
+> ms 4 1000 -T \
+> -I 4 1 1 1 1 \
+> -ej 1 4 3 \
+> -ej 3 3 2 \
+> -ej 4 2 1
+> ```
+>
+> This lengthens the internal branch separating `(3,4)` from `2`. A longer internal branch gives ancestral lineages more time to coalesce before the next speciation event. As a result, we expect **less incomplete lineage sorting (ILS)** and therefore **greater agreement between gene trees and the species tree**.
+>
+> </details>
+>
+> ---
+>
+> 3. Suppose the species tree is a **star tree** (a completely unresolved tree with no internal branches).
+>    - What would you expect the relative frequencies of the possible gene tree topologies to be?
+>
+> <details>
+> <summary><strong>Show Answer</strong></summary>
+>
+> In a star tree, all lineages diverge simultaneously and there are no internal branches in which gene lineages can coalesce before deeper ancestral events. As a result, no particular gene tree topology is favored by the species tree.
+>
+> Under the multispecies coalescent, all possible gene tree topologies are therefore expected to occur with equal probability. For four taxa, the three possible rooted gene tree topologies each occur approximately one-third of the time, giving an expected ratio of:
+>
+> **1 : 1 : 1**
+>
+> This illustrates that when the species tree contains no phylogenetic information, the gene trees do not preferentially support any particular topology.
+>
+> </details>
+>
+> ---
+>
+> 4. Imagine analyzing thousands of genes from these species.
+>    - Would all genes necessarily support the same phylogenetic tree?
+>    - Why is it important to analyze many loci instead of only one gene?
+>
+> <details>
+> <summary><strong>Show Answer</strong></summary>
+>
+> Different genes may support different phylogenetic trees because gene trees evolve stochastically under the coalescent process. As a result, some genes may match the species tree, while others may show discordant relationships.
+>
+> By analyzing many loci, we can estimate the underlying species history more accurately by averaging across gene tree variation.
+>
+> </details>
 
-1. Short Internal Branch and Gene Tree Discordance
 
-Generate a set of gene trees from the following species tree that contains a **short internal branch**:
-
-```text
-(1:4,(2:1.2,(3:1,4:1):0.2):2.8);
-```
-
-- What happens to the length of the internal branch between `(3,4)` and `2`?
-- Do you expect more or less gene tree discordance?
-
-<details>
-<summary><strong>Show Answer and Code</strong></summary>
-
-This can be done by modifying the baseline command.
-
-```bash
-ms 4 1000 -T \
--I 4 1 1 1 1 \
--ej 1 4 3 \
--ej 1.2 3 2 \
--ej 4 2 1
-```
-
-This shortens the internal branch separating `(3,4)` from `2`. A shorter internal branch leaves less time for ancestral lineages to coalesce before the next speciation event. As a result, we expect **more incomplete lineage sorting (ILS)** and therefore **greater gene tree discordance**.
-
-</details>
-
----
-
-2. Long Internal Branch and Gene Tree Concordance
-
-Create a **long internal branch** by generating a set of gene trees from the following species tree:
-
-```text
-(1:4,(2:3,(3:1,4:1):2):1);
-```
-
-- What happens to the length of the internal branch between `(3,4)` and `2`?
-- Do you expect more or less agreement with the species tree?
-
-<details>
-<summary><strong>Show Answer and Code</strong></summary>
-
-This can be done by modifying the baseline command.
-
-```bash
-ms 4 1000 -T \
--I 4 1 1 1 1 \
--ej 1 4 3 \
--ej 3 3 2 \
--ej 4 2 1
-```
-
-This lengthens the internal branch separating `(3,4)` from `2`. A longer internal branch gives ancestral lineages more time to coalesce before the next speciation event. As a result, we expect **less incomplete lineage sorting (ILS)** and therefore **greater agreement between gene trees and the species tree**.
-
-</details>
-
----
-
-3. Suppose the species tree is a **star tree** (a completely unresolved tree with no internal branches).
-   - What would you expect the relative frequencies of the possible gene tree topologies to be?
-
-<details>
-<summary><strong>Show Answer</strong></summary>
-
-In a star tree, all lineages diverge simultaneously and there are no internal branches in which gene lineages can coalesce before deeper ancestral events. As a result, no particular gene tree topology is favored by the species tree.
-
-Under the multispecies coalescent, all possible gene tree topologies are therefore expected to occur with equal probability. For four taxa, the three possible rooted gene tree topologies each occur approximately one-third of the time, giving an expected ratio of:
-
-**1 : 1 : 1**
-
-This illustrates that when the species tree contains no phylogenetic information, the gene trees do not preferentially support any particular topology.
-
-</details>
-
----
-
-4. Imagine analyzing thousands of genes from these species.
-   - Would all genes necessarily support the same phylogenetic tree?
-   - Why is it important to analyze many loci instead of only one gene?
-
-<details>
-<summary><strong>Show Answer</strong></summary>
-
-Different genes may support different phylogenetic trees because gene trees evolve stochastically under the coalescent process. As a result, some genes may match the species tree, while others may show discordant relationships.
-
-By analyzing many loci, we can estimate the underlying species history more accurately by averaging across gene tree variation.
-
-</details>
-
----
-
-### 2.3.2. Effects of Population Size
+#### 2.3.2. Effects of Population Size
 
 In the previous activity, we changed the length of internal branches while keeping population size fixed. We now keep the species tree fixed and instead vary population size. Larger populations tend to coalesce more slowly, increasing the chance that gene lineages fail to coalesce within species-tree branches before deeper speciation events. Consequently, larger populations often produce more incomplete lineage sorting and greater gene tree-species tree discordance.
 
@@ -616,72 +629,73 @@ ms 4 20 -T -t 10 \
 -ej 4 2 1
 ```
 
-#### Exercise
-
-1. Compare the gene trees produced using `-t 1` and `-t 10`.
-   - Which setting produces more gene tree variation?
-   - Which setting produces more agreement with the species tree?
-
-<details>
-<summary><strong>Show Answer</strong></summary>
-
-- The larger value, `-t 10`, usually produces more gene tree variation.
-
-- Larger population sizes mean that gene lineages tend to coalesce more slowly.
-
-- Because lineages remain uncoalesced for longer, they may pass through multiple ancestral populations before coalescing.
-
-- This increases incomplete lineage sorting and gene tree-species tree discordance.
-
-- The smaller value, `-t 1`, usually produces more agreement with the species tree because lineages coalesce more quickly.
-
-</details>
-
----
-
-2. Why does increasing population size increase incomplete lineage sorting?
-
-<details>
-<summary><strong>Show Answer</strong></summary>
-
-- In larger populations, two gene lineages are less likely to share a recent common ancestor quickly.
-
-- This means lineages need more time to coalesce.
-
-- If speciation events occur before gene lineages coalesce, the gene tree may differ from the species tree.
-
-- Therefore, larger population sizes increase the probability of incomplete lineage sorting.
-
-</details>
-
----
-
-3. Suppose the population size becomes extremely large.
-   - Would you expect gene trees to become more similar or more different from one another?
-   - Why?
-
-<details>
-<summary><strong>Show Answer</strong></summary>
-
-- Gene trees would generally become more different from one another.
-
-- In very large populations, lineages coalesce slowly and may persist through several speciation events before merging.
-
-- This increases gene tree variation and gene tree-species tree discordance.
-
-</details>
-
----
-
-4. Why is it important to analyze many loci when population sizes are large?
-
-<details>
-<summary><strong>Show Answer</strong></summary>
-
-- In large populations, different genes may have very different evolutionary histories because of incomplete lineage sorting.
-
-- A single gene tree may therefore provide a misleading estimate of the species history.
-
-- Analyzing many loci helps estimate the underlying species tree more accurately by averaging across gene tree variation.
-
-</details>
+> [!IMPORTANT]
+> #### Exercise
+>
+> 1. Compare the gene trees produced using `-t 1` and `-t 10`.
+>    - Which setting produces more gene tree variation?
+>    - Which setting produces more agreement with the species tree?
+>
+> <details>
+> <summary><strong>Show Answer</strong></summary>
+>
+> - The larger value, `-t 10`, usually produces more gene tree variation.
+>
+> - Larger population sizes mean that gene lineages tend to coalesce more slowly.
+>
+> - Because lineages remain uncoalesced for longer, they may pass through multiple ancestral populations before coalescing.
+>
+> - This increases incomplete lineage sorting and gene tree-species tree discordance.
+>
+> - The smaller value, `-t 1`, usually produces more agreement with the species tree because lineages coalesce more quickly.
+>
+> </details>
+>
+> ---
+>
+> 2. Why does increasing population size increase incomplete lineage sorting?
+>
+> <details>
+> <summary><strong>Show Answer</strong></summary>
+>
+> - In larger populations, two gene lineages are less likely to share a recent common ancestor quickly.
+>
+> - This means lineages need more time to coalesce.
+>
+> - If speciation events occur before gene lineages coalesce, the gene tree may differ from the species tree.
+>
+> - Therefore, larger population sizes increase the probability of incomplete lineage sorting.
+>
+> </details>
+>
+> ---
+>
+> 3. Suppose the population size becomes extremely large.
+>    - Would you expect gene trees to become more similar or more different from one another?
+>    - Why?
+>
+> <details>
+> <summary><strong>Show Answer</strong></summary>
+>
+> - Gene trees would generally become more different from one another.
+>
+> - In very large populations, lineages coalesce slowly and may persist through several speciation events before merging.
+>
+> - This increases gene tree variation and gene tree-species tree discordance.
+>
+> </details>
+>
+> ---
+>
+> 4. Why is it important to analyze many loci when population sizes are large?
+>
+> <details>
+> <summary><strong>Show Answer</strong></summary>
+>
+> - In large populations, different genes may have very different evolutionary histories because of incomplete lineage sorting.
+>
+> - A single gene tree may therefore provide a misleading estimate of the species history.
+>
+> - Analyzing many loci helps estimate the underlying species tree more accurately by averaging across gene tree variation.
+>
+> </details>
