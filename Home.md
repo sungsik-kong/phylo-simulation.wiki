@@ -4,7 +4,7 @@ https://www.overleaf.com/project/6a0682c5e64329088c9d6700
 
 ---
 
-## 📍 Tutorial Information
+## Tutorial Information
 
 | | |
 |--|--|
@@ -16,15 +16,15 @@ https://www.overleaf.com/project/6a0682c5e64329088c9d6700
 
 ---
 
-## 👨‍🏫 Instructors
+## Instructors
 
-### Sungsik Kong
-Research Scientist  
+### Sungsik Kong🌿
+**Research Scientist**\
 RIKEN Center for Interdisciplinary Theoretical and Mathematical Sciences (iTHEMS)  
 Saitama, Japan
 
-### Max Hill
-Temporary Assistant Professor  
+### Max Hill🌺
+**Temporary Assistant Professor**\
 Department of Mathematics, University of Hawai‘i at Mānoa  
 Hawai‘i, USA
 
@@ -34,10 +34,11 @@ Hawai‘i, USA
 
 | Time | Activity |
 |--|--|
-| **14:00 – 14:45** | **Introduction and Preliminaries**  <br>- Reading and writing phylogenies  <br>- Speciation and extinction processes  <br>- Basic coalescent thinking  <br>- Sequence evolution models |
-| **14:45 – 15:45** | **Hands-on Activity: Species Trees and Gene Trees**  <br>- Simulating species trees with `phytools`  <br>- Generating gene trees using `ms` |
+| **14:00 – 14:45** | **Introduction and Preliminaries** |
+| **14:45 – 15:45** | **Hands-on Activity 1: Species Trees and Gene Trees**  |
 | **15:45 – 16:00** | ☕ Coffee Break |
-| **16:00 – 18:00** | **Hands-on Activity: DNA Sequence Simulation**  <br>- Generating alignments using `seq-gen`  <br>- Optional introduction to network simulations |
+| **16:00 – 16:30** | **Hands-on Activity 1: Species Trees and Gene Trees (Continued)**  |
+| **16:30 – 18:00** | **Hands-on Activity 2: DNA Sequence Simulation**  |
 
 # 🧪 About This Tutorial
 
