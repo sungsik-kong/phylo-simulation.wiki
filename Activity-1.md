@@ -1,5 +1,5 @@
-> ## Table of Contents
->
+## Table of Contents
+
 > ### 1. Species Tree Simulation
 > - [1.1. Birth-only model: Yule process](#11-birth-only-model-yule-process)
 > - [1.2. Birth-death model](#12-birth-death-model)
