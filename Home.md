@@ -8,11 +8,9 @@ https://www.overleaf.com/project/6a0682c5e64329088c9d6700
 
 | | |
 |--|--|
-| **Room** | Jefferson West |
-| **Date** | July 12, 2026 |
-| **Time** | 14:00 – 18:00 |
-| **Max Participants** | 20 |
-| **Tutorial Link** | https://www.iscb.org/ismb2026/whats-happening/tutorials#ip4 |
+| **When** | July 12, 2026 · 14:00 – 18:00 |
+| **Where** | Jefferson West |
+| **Website** | https://www.iscb.org/ismb2026/whats-happening/tutorials#ip4 |
 
 ---
 
