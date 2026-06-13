@@ -14,10 +14,10 @@
 ---
 ## Goal
 
-In this activity, we will simulate and compare:
-1. Simulate species trees under different diversification models
-2. Simulate gene trees evolving within species trees under the coalescent process
-3. Explore how incomplete lineage sorting generates gene tree-species tree discordance
+> In this activity, we will simulate and compare:
+> 1. Simulate species trees under different diversification models
+> 2. Simulate gene trees evolving within species trees under the coalescent process
+> 3. Explore how incomplete lineage sorting generates gene tree-species tree discordance
 ---
 
 # Activity 1: Species Trees and Gene Trees
