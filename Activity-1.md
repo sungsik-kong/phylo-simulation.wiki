@@ -363,19 +363,19 @@ ms 4 10 -T > gene_trees_basic.txt
 
 ## 2.2. Generate gene trees under a species tree
 
-So far, we have not provided any information on the species tree for the generation of gene trees. In this subsection, we will provide species tree information to `ms` and generate gene trees within the given species tree. In particular the divergence time and the taxa (or populations) that involve in each divergence is provided. Let's use the following species tree:
+So far, we have not provided any information about the species tree when generating gene trees. In this subsection, we will provide species tree information to `ms` and simulate gene trees evolving within a given species tree. In particular, we will specify the divergence times and the taxa (or populations) involved in each divergence event. Consider the following species tree:
 
 ```text
 (1:4,(2:2,(3:1,4:1):1):2);
 ```
 
-Considering the larger branch length value represents longer evolutionary time, this species tree shows that `3` and `4` are sister taxa, `2` diverged earlier, and `1` diverged earliest from the other taxa. Note that the branch lengths represent divergence times measured in **coalescent units**, a time scale commonly used in species trees that accounts for both elapsed generations and effective population size. Therefore, the branch lengths are not direct measures of calendar time. Nevertheless, longer branches provide more time for gene lineages to merge into common ancestors, while shorter branches increase the probability of incomplete lineage sorting and gene tree-species tree discordance.
+Because larger branch lengths represent longer evolutionary times, this species tree indicates that `3` and `4` are sister taxa, `2` diverged earlier from their common ancestor, and `1` diverged earliest from the other taxa. In this example, branch lengths are measured in **coalescent units**, a time scale commonly used in species tree models that incorporates both elapsed generations and effective population size. Consequently, these branch lengths do not correspond directly to calendar time. Nevertheless, longer branches provide more time for gene lineages to coalesce into common ancestors, whereas shorter branches increase the probability of incomplete lineage sorting (ILS) and gene tree-species tree discordance.
 
 ---
 
 ### Baseline simulation
 
-The following command simulates gene trees under the species tree above:
+The following command simulates **1,000 independent gene trees** under the species tree shown above, with one sampled lineage from each species:
 
 ```bash
 ms 4 1000 -T \
@@ -390,7 +390,7 @@ This command means:
 - sample `4` gene copies (i.e., there are four taxa in the species tree)
 - simulate `1000` independent gene trees
 - `-I`: create `4` populations (taxa) with one sampled gene copy each
-- The `-ej` option in `ms` represents a **population joining event** backward in time under the coalescent process. Because coalescent simulations work backward from the present into the past, `-ej` merges one population into another ancestral population at a specified time. The general structure is:
+- The `-ej` option represents a **population joining event** backward in time under the coalescent process. Because coalescent simulations work backward from the present into the past, `-ej` merges one population into another ancestral population at a specified time. The general structure is:
 
 ```bash
 -ej time source destination
@@ -431,7 +431,8 @@ Now try a different species tree topology:
 ```
 
 This species tree says that 1 and 2 are sister taxa, 3 and 4 are sister taxa, and the two pairs diverged from each other deeper in the past.
-The corresponding ms command is:<details><summary><span style="color:#1f6feb;"><strong>Example command</strong></span></summary>ms 4 1000 -T -I 4 1 1 1 1 -ej 1 2 1 -ej 2 4 3 -ej 4 3 1</details>
+Try to construct a command. 
+<details><summary><span style="color:#1f6feb;"><strong>Example command</strong></span></summary>ms 4 1000 -T -I 4 1 1 1 1 -ej 1 2 1 -ej 2 4 3 -ej 4 3 1</details>
 Run the command and compare the simulated gene trees. The gene trees can be visualized using external softwares like Figtree [REF].
 - Do all gene trees match the species tree topology?
 - Which taxa are sisters in the species tree?
