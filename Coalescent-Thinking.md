@@ -23,7 +23,7 @@ A key insight from the coalescent is that even within a single population, genea
 
 # 2. From Species Trees to Gene Trees
 
-A species tree represents the evolutionary history of species. However, genes within those species also have their own evolutionary histories, known as **gene trees**. Importantly, gene trees do not always match the species tree, and the coalescent process helps explain why these differences occur.
+A species tree represents the evolutionary history of species. One useful way to think about a species tree is as a collection of populations connected through time. Each branch corresponds to a population that exists for a particular period, while speciation events divide ancestral populations into descendant populations. Genes evolve within these populations, and their ancestry is shaped by the movement of genetic lineages through the branches of the species tree. However, genes within those species also have their own evolutionary histories, known as **gene trees**. Importantly, gene trees do not always match the species tree, and the coalescent process helps explain why these differences occur.
 
 In coalescent theory, we often think backward in time. Rather than asking how species split into descendant species, we instead ask where present-day gene copies originated. As genetic lineages are traced backward through ancestral populations, they eventually merge into common ancestors. This merging process is called **coalescence**.
 
