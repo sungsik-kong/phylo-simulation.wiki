@@ -26,8 +26,8 @@ For more details, see [1](#fn1). Here is a visual example of a tree being built 
 
 We may reparameterize the birth-death process using the following two parameters:
 
-* $r = \lambda + \mu$ (the diversification parameter)
-* $\epsilon = \mu/\lambda$  (relative extinction rate) 
+* $r = \lambda + \mu$  (the diversification parameter)
+* $\epsilon = \mu/\lambda$   (the relative extinction rate) 
 
 Then the expected number of lineages at time $t$ is $$E(t) = N(0)e^{rt}$$ (see [2](#fn2).)
 
