@@ -12,7 +12,7 @@ Under this model, if one begins with a single ancestral lineage (i.e., $N(0)=1$)
 * the probability that it is a speciation is $\frac{\lambda}{\lambda+\mu}$;
 * the probability that it is an extinction is $\frac{\mu}{\lambda+\mu}$.
 
-Supposing that the lineage speciates, the process begins anew, and is run simultaneously for each of the two daughter lineages. This procedure is continued until a stop criteria is reached: either (1) when a certain time has elapse, (2) when a certain number of species is reached, or (3) when all species have gone extinct.
+Supposing that the lineage speciates, the process begins anew, and is run simultaneously for each of the two daughter lineages. This procedure is continued until a stop criteria is reached: either (1) when a certain time has elapsed, (2) when a certain number of species is reached, or (3) when all species have gone extinct.
 
 For more details, see [1](#fn1). Here is a visual example of a tree being built using such a process:
 
