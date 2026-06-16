@@ -45,21 +45,19 @@ One way to summarize the diversification is through a **lineage through time (LT
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example.png" width="500">
 </div>
 
-
-When the number of lineages is large, the assumption of constant birth/death rates implies that the LTT plot will be linear on a log scale (with high probability), as shown:
+When the number of lineages is large, the LTT plot is expected to be linear on a log scale (as shown below). This pattern depends on the assumption that birth/death rates are constant over time, as well as the assumption that *all* descendant lineages have been sampled ("complete taxon sampling"). 
 
 <div align="center">
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example-loglinear-growth.png" width="500">
 </div>
 
-Deviations from this pattern have been used to test the constant rates assumption. However, interpreting LTT plots is fraught with difficulties and caution is warranted when attempting to make inferences from them. First, LTT plots do not uniquely determine the birth-death parameters $\mu$ and $\lambda$ (see [4](#fn4); but also [5](#fn5)). Hence, an observed pattern may be consistent with multiple diversification histories. Second, LTT plots are affected by subtle and nontrivial sources of bias. For example, sampling only species trees with a large number of surviving species (e.g., to model clades which are highly diverse in the present day) means that one is _conditioning_ on a large number of surviving species; such trees are more likely to have early diversifications than typical [6](#fn6).
-
+However, interpreting deviations from this pattern is fraught with difficulties and caution is warranted when attempting to make inferences from them. First, when only extant taxa are observed, birth-death trees (and hence the associated LTTs) do not contain enough information to uniquely identify both $\mu$ and $\lambda$ (see [4](#fn4); but also [5](#fn5)). Hence, an observed pattern may be consistent with multiple diversification histories. Second, LTT plots are affected by subtle and nontrivial sources of bias. For example, sampling only species trees with a large number of surviving species (e.g., to model clades which are highly diverse in the present day) means that one is _conditioning_ on a large number of surviving species; such trees are more likely to have early diversifications than typical [6](#fn6). To give another example, incomplete taxon sampling will produce the same sorts of patterns as a decline in birth rate (or increase in death rate) (see [3](#fn3)). 
 
 ## Limitations of this discussion
 
 So far we have considered only the **simple birth-death process**, which assumes that the parameters $\mu$ and $\lambda$ (or equivalently, $r$ and $\epsilon$) are (1) constant throughout time, and (2) are the same for all lineages in the tree. The first assumption is not appropriate for persisting over long geological time scales (e.g., due to mass extinction events), and the second assumption is unrealistic for large, highly diverse clades.
 
-We have also assumed that all surviving lineages have been sampled. Incomplete sampling can lead to overestimation of extinction rates and underestimation of speciation rates (see [3](#fn3)).
+
 
 
 # References
