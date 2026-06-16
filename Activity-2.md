@@ -661,6 +661,8 @@ close:
 
 # 3. More General Substitution Models
 
+The assumptions made by the Jukes-Cantor model are quite restrictive. In this section, we explore models which incorporate more realistic assumptions about DNA mutation.
+
 ## 3.1 Transversions vs Transitions: The K2P Model
 
 Let $\mu$ be the per-site mutation rate (i.e., the expected number of
