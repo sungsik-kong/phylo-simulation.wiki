@@ -854,7 +854,7 @@ and Yano 1985). (The rate matrix for HKY85 can be found
    for many purposes, and indeed all of the other models we have considered
    are submodels of it.
    
-   Simulate a multisequence alignemnt consisting of $m=10000$ genes, each with
+   Simulate a multisequence alignment consisting of $m=10000$ genes, each with
    $k=500$ base pairs under the GTR+Γ+I model, using arbitrary parameter
    values for the rates and base frequencies.
 
