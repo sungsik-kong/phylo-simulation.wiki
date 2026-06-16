@@ -55,11 +55,11 @@ When the number of lineages is large, the assumption of constant birth/death rat
 Deviations from this pattern have been used to test the constant rates assumption. However, interpreting LTT plots is fraught with difficulties and caution is warranted when attempting to make inferences from them. First, LTT plots do not uniquely determine the birth-death parameters $\mu$ and $\lambda$ (see [4](#fn4); but also [5](#fn5)). Hence, an observed pattern may be consistent with multiple diversification histories. Second, LTT plots are affected by subtle and nontrivial sources of bias. For example, sampling only species trees with a large number of surviving species (e.g., to model clades which are highly diverse in the present day) means that one is _conditioning_ on a large number of surviving species; such trees are more likely to have early diversifications than typical [6](#fn6).
 
 
-## Limitations and Assumptions
+## Limitations of this discussion
 
 So far we have considered only the **simple birth-death process**, which assumes that the parameters $\mu$ and $\lambda$ (or equivalently, $r$ and $\epsilon$) are (1) constant throughout time, and (2) are the same for all lineages in the tree. The first assumption is not appropriate for persisting over long geological time scales (e.g., due to mass extinction events), and the second assumption is unrealistic for large, highly diverse clades.
 
-* We have assumed that all surviving lineages have been sampled. Incomplete sampling can lead to overestimation of extinction rates and underestimation of speciation rates (see [3](#fn3)).
+We have also assumed that all surviving lineages have been sampled. Incomplete sampling can lead to overestimation of extinction rates and underestimation of speciation rates (see [3](#fn3)).
 
 
 # References
