@@ -69,16 +69,16 @@ https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example-L
 [1] Luke J. Harmon, Phylogenetic Comparative Methods (2019). Chapter 10, [https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model](https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model)
 
 <a id="fn2"></a>
-[2] David G. Kendall, On the Generalized 'Birth-and-Death' Process, Ann. Math. Statist. 19(1): 1-15 (March, 1948). [DOI: 10.1214/aoms/1177730285 ](https://doi.org/10.1214/aoms/1177730285)
+[2] David G. Kendall, On the Generalized 'Birth-and-Death' Process, Ann. Math. Statist. 19(1): 1-15 (March, 1948). DOI: [10.1214/aoms/1177730285 ](https://doi.org/10.1214/aoms/1177730285)
 
 <a id="fn3"></a>
-[3] Sean Nee, Robert M. May, and Paul H. Harvey, The reconstructed evolutionary process, Phil. Trans. R. Soc. London. B (1994). [DOI: 10.1098/rstb.1994.0068](https://doi.org/10.1098/rstb.1994.0068)
+[3] Sean Nee, Robert M. May, and Paul H. Harvey, The reconstructed evolutionary process, Phil. Trans. R. Soc. London. B (1994). DOI: [10.1098/rstb.1994.0068](https://doi.org/10.1098/rstb.1994.0068)
 
 <a id="fn4"></a>
-[4] Stilianos Louca and Matthew W. Pennell, Extant timetrees are consistent with a myriad of diversification histories, Nature (2020). [DOI: 10.1038/s41586-020-2176-1](https://doi.org/10.1038/s41586-020-2176-1)
+[4] Stilianos Louca and Matthew W. Pennell, Extant timetrees are consistent with a myriad of diversification histories, Nature (2020). DOI: [10.1038/s41586-020-2176-1](https://doi.org/10.1038/s41586-020-2176-1)
 
 <a id="fn5"></a>
-[5] Brandon Legried and Jonathan Terhorst, A class of identifiable phylogenetic birth–death models, Proc. Natl. Acad. Sci. U.S.A. (2022) [DOI: 10.1073/pnas.2119513119](https://doi.org/10.1073/pnas.2119513119)
+[5] Brandon Legried and Jonathan Terhorst, A class of identifiable phylogenetic birth–death models, Proc. Natl. Acad. Sci. U.S.A. (2022) DOI: [10.1073/pnas.2119513119](https://doi.org/10.1073/pnas.2119513119)
 
 <a id="fn6"></a>
-[6] G. E. Budd and R. P. Mann, History is written by the victors: The effect of the push of the push of the past on the fossil record, Evolution (2018) [DOI:10.1111/evo.13593](https://doi.org/10.1111/evo.13593)
+[6] G. E. Budd and R. P. Mann, History is written by the victors: The effect of the push of the push of the past on the fossil record, Evolution (2018) DOI: [10.1111/evo.13593](https://doi.org/10.1111/evo.13593)
