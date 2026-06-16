@@ -59,7 +59,7 @@ When the number of lineages is large and birth/death rates are constant over tim
 
 However, interpreting deviations from this pattern is fraught with difficulties and caution is warranted when attempting to make inferences from birth-death trees. There are two reasons for this. First, when only extant taxa are observed, birth-death trees do not contain enough information to uniquely identify both $\mu(t)$ and $\lambda(t)$ (see [4](#fn4); but also [5](#fn5)). Hence, an observed pattern may be consistent with multiple diversification histories. 
 
-Second, birth-death trees are affected by nontrivial sources of bias. One example of this is the "push of the past" [3]("fn3"). This is a form of sampling bias which arises because the clades we study are atypical in that they *survived to the present*. Clades that survived for a long time are more likely to have experienced, by chance, an unusually large number of speciations early on in their history (since the ones that didn't were far more likely to have completely died off). The same is true of clades which are highly diverse in the present day (i.e., which have many tips), and this source of bias is known as the "large clade effect" (see [6](#fn6)). The effect of these biases is shown in the following plot:
+Second, birth-death trees are affected by nontrivial sources of bias. One example of this is the "push of the past" [6]("fn6"). This is a form of sampling bias which arises because the clades we study are atypical in that they *survived to the present*. Clades that survived for a long time are more likely to have experienced, by chance, an unusually large number of speciations early on in their history (since the ones that didn't were far more likely to have completely died off). The same is true of clades which are highly diverse in the present day (i.e., which have many tips), and this source of bias is known as the "large clade effect" (see [7](#fn7)). The effect of these biases is shown in the following plot:
 
 <div align="center">
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example-LCE-POTPa-1.png">
@@ -79,8 +79,6 @@ Note how the diversification rate appears to decrease over time, despite constan
 <a id="fn3"></a>
 [3] David G. Kendall, On the Generalized 'Birth-and-Death' Process, Ann. Math. Statist. 19(1): 1-15 (March, 1948). DOI: [10.1214/aoms/1177730285 ](https://doi.org/10.1214/aoms/1177730285)
 
-<a id="fn3"></a>
-[3] Sean Nee, Robert M. May, and Paul H. Harvey, The reconstructed evolutionary process, Phil. Trans. R. Soc. London. B (1994). DOI: [10.1098/rstb.1994.0068](https://doi.org/10.1098/rstb.1994.0068)
 
 <a id="fn4"></a>
 [4] Stilianos Louca and Matthew W. Pennell, Extant timetrees are consistent with a myriad of diversification histories, Nature (2020). DOI: [10.1038/s41586-020-2176-1](https://doi.org/10.1038/s41586-020-2176-1)
@@ -89,4 +87,7 @@ Note how the diversification rate appears to decrease over time, despite constan
 [5] Brandon Legried and Jonathan Terhorst, A class of identifiable phylogenetic birth–death models, Proc. Natl. Acad. Sci. U.S.A. (2022) DOI: [10.1073/pnas.2119513119](https://doi.org/10.1073/pnas.2119513119)
 
 <a id="fn6"></a>
-[6] G. E. Budd and R. P. Mann, History is written by the victors: The effect of the push of the push of the past on the fossil record, Evolution (2018) DOI: [10.1111/evo.13593](https://doi.org/10.1111/evo.13593)
+[6] Sean Nee, Robert M. May, and Paul H. Harvey, The reconstructed evolutionary process, Phil. Trans. R. Soc. London. B (1994). DOI: [10.1098/rstb.1994.0068](https://doi.org/10.1098/rstb.1994.0068)
+
+<a id="fn7"></a>
+[7] G. E. Budd and R. P. Mann, History is written by the victors: The effect of the push of the push of the past on the fossil record, Evolution (2018) DOI: [10.1111/evo.13593](https://doi.org/10.1111/evo.13593)
