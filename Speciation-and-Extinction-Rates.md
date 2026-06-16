@@ -21,7 +21,7 @@ For more details, see [1](#fn1). Here is a visual example of a tree being built 
 (In this figure, the simulation starts at the first speciation event, which is why the tree begins with two lineages rather than one.)
 
 
-In this tutorial, we focus on the **simple birth-death process**, which assumes that the parameters $\mu$ and $\lambda$ are (1) constant throughout time, and (2) are the same for all lineages in the tree. The first assumption is not appropriate for persisting over long geological time scales (e.g., due to mass extinction events), and the second assumption is unrealistic for large, highly diverse clades. Both of these assumptions can be relaxed.
+In this tutorial, we focus on the **simple birth-death process**, which assumes that the parameters $\mu$ and $\lambda$ are (1) constant throughout time, and (2) are the same for all lineages in the tree. The first assumption is not appropriate for persisting over long geologic time scales (e.g., due to mass extinction events), and the second assumption is unrealistic for large, highly diverse clades. Both of these assumptions can be relaxed.
 
 
 
