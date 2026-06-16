@@ -62,7 +62,7 @@ In practice, this "straight line" relationship is often not observed. Interpreti
 Second, birth-death trees are affected by nontrivial sources of bias. One example of this is the "push of the past" [6]("fn6"). This is a form of sampling bias which arises because the clades we study are atypical in that they *survived to the present*. Clades that survived for a long time are more likely to have experienced, by chance, an unusually large number of speciations early on in their history (since the ones that didn't were far more likely to have completely died off). The same is true of clades which are highly diverse in the present day (i.e., which have many tips), and this source of bias is known as the "large clade effect" (see [7](#fn7)). The effect of these biases is shown in the following plot:
 
 <div align="center">
-  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example-LCE-POTPa-1.png">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example-LCE-POTPa-1.png" width="500">
 </div>
 
 Note how the diversification rate appears to decrease over time, despite constant rate parameters.
