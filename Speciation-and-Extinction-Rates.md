@@ -65,7 +65,7 @@ So far we have considered only the **simple birth-death process**, which assumes
 [2] David G. Kendall, On the Generalized 'Birth-and-Death' Process, Ann. Math. Statist. 19(1): 1-15 (March, 1948). [DOI: 10.1214/aoms/1177730285 ](https://doi.org/10.1214/aoms/1177730285)
 
 <a id="fn3"></a>
-[3] Sean Nee, Robert M. May, and Paul H. Harvey, The reconstructed evolutionary process, Phil. Trans. R. Soc. London. B (1994).
+[3] Sean Nee, Robert M. May, and Paul H. Harvey, The reconstructed evolutionary process, Phil. Trans. R. Soc. London. B (1994). [DOI: 10.1098/rstb.1994.0068](https://doi.org/10.1098/rstb.1994.0068)
 
 <a id="fn4"></a>
 [4] Stilianos Louca and Matthew W. Pennell, Extant timetrees are consistent with a myriad of diversification histories, Nature (2020). [DOI: 10.1038/s41586-020-2176-1](https://doi.org/10.1038/s41586-020-2176-1)
