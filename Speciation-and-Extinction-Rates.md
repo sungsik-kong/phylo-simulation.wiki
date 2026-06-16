@@ -32,7 +32,7 @@ We may reparameterize the birth-death process using the following two parameters
 * $r = \lambda - \mu$  (the "diversification rate")
 * $\epsilon = \mu/\lambda$   (the "relative extinction rate" - this tells us how quickly new lineages turnover) 
 
-Then the expected number of lineages at time $t$ is $$E(t) = N(0)e^{rt}$$ (see [2](#fn2).)
+Then the expected number of lineages at time $t$ is $$E(t) = N(0)e^{rt}$$ (see [2](#fn2) and [3](#fn3).)
 
 Thus, on average, we expect the number of lineages to grow exponentially if $r>0$. Conversely, if $r<0$, the number of species will, on average, decline exponentially; with enough time, if $r\leq 0$, all lineages will go extinct with probability one.
 
@@ -70,7 +70,10 @@ Note how the diversification rate appears to decrease over time, despite constan
 [1] Luke J. Harmon, Phylogenetic Comparative Methods (2019). Chapter 10, [https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model](https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model)
 
 <a id="fn2"></a>
-[2] David G. Kendall, On the Generalized 'Birth-and-Death' Process, Ann. Math. Statist. 19(1): 1-15 (March, 1948). DOI: [10.1214/aoms/1177730285 ](https://doi.org/10.1214/aoms/1177730285)
+[2] William Feller, An Introduction to Probability Theory and its Applications, vol. 1, 7th ed., John Wiley & Sons, (1957).
+
+<a id="fn3"></a>
+[3] David G. Kendall, On the Generalized 'Birth-and-Death' Process, Ann. Math. Statist. 19(1): 1-15 (March, 1948). DOI: [10.1214/aoms/1177730285 ](https://doi.org/10.1214/aoms/1177730285)
 
 <a id="fn3"></a>
 [3] Sean Nee, Robert M. May, and Paul H. Harvey, The reconstructed evolutionary process, Phil. Trans. R. Soc. London. B (1994). DOI: [10.1098/rstb.1994.0068](https://doi.org/10.1098/rstb.1994.0068)
