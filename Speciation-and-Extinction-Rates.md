@@ -37,6 +37,9 @@ Note that even if $r>0$, there is still a chance that all lineages will go extin
 
 The parameter $\epsilon$ tells us how quickly new lineages turnover.
 
+
+
+
 ## Lineage-Through-Time Plots
 
 One way to summarize the diversification is through a **lineage through time (LTT) plot**, which plots the number of lineages as a function of time.
@@ -53,10 +56,10 @@ When the number of lineages is large, the LTT plot is expected to be linear on a
 
 However, interpreting deviations from this pattern is fraught with difficulties and caution is warranted when attempting to make inferences from them. First, when only extant taxa are observed, birth-death trees (and hence the associated LTTs) do not contain enough information to uniquely identify both $\mu$ and $\lambda$ (see [4](#fn4); but also [5](#fn5)). Hence, an observed pattern may be consistent with multiple diversification histories. Second, LTT plots are affected by subtle and nontrivial sources of bias. For example, sampling only species trees with a large number of surviving species (e.g., to model clades which are highly diverse in the present day) means that one is _conditioning_ on a large number of surviving species; such trees are more likely to have early diversifications than typical [6](#fn6). To give another example, incomplete taxon sampling will produce the same sorts of patterns as a decline in birth rate (or increase in death rate) (see [3](#fn3)). 
 
+
 ## Limitations of this discussion
 
 So far we have considered only the **simple birth-death process**, which assumes that the parameters $\mu$ and $\lambda$ (or equivalently, $r$ and $\epsilon$) are (1) constant throughout time, and (2) are the same for all lineages in the tree. The first assumption is not appropriate for persisting over long geological time scales (e.g., due to mass extinction events), and the second assumption is unrealistic for large, highly diverse clades.
-
 
 
 
