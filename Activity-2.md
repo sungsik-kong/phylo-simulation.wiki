@@ -4,9 +4,9 @@
 > ### 2. Generating a multilocus dataset
 > - [2.1. Two gene dataset](#21-two-gene-dataset)
 >  - [2.2. One thousand gene dataset](#22-one-thousand-gene-dataset)
-> ### 3. Relaxing the Jukes-Cantor symmetry assumptions: The K2P Substitution Model
->  - [3.1 Transversions vs Transitions](#31-transversions-vs-transitions)
->  - [3.2 Non-uniform base distributions](#32-non-uniform-base-distributions)
+> ### 3. More general substitution models
+>  - [3.1 Transversions vs Transitions: The K2P Model](#31-transversions-vs-transitions-the-k2p-model)
+>  - [3.2 Non-uniform base distributions: The HKY Model](#32-non-uniform-base-distributions-the-hky-model)
 ---
 
 ## Goals
@@ -598,14 +598,14 @@ close:
    
    For example, the divergence time of species A and B is when the two
    populations split. But if you sample one gene from each of the descendant
-   species, the two gene copies do not coalesce exactly at the speices split.
+   species, the two gene copies do not coalesce exactly at the species split.
    Instead, they enter the ancestral population and then have to wait
-   additional time before coalesceing.
+   additional time before coalescing.
 
    </details>
 
 4. In the above section, we assumed that all genes evolve at the same rate
-   (i.e., that their mutation rates are equal). We can relax this assumpion by
+   (i.e., that their mutation rates are equal). We can relax this assumption by
    using the scaling factor option `-s`. Generate a multisequence alignment in
    which each gene is scaled by an independent gamma-distributed random
    variable with shape and rate parameters both equal to 2.
@@ -625,7 +625,7 @@ close:
    
    On the other hand, some sites are conserved (e.g., due to selection) making
    their effective mutation rate 0. These are called **invariant sites**. This
-   can be implmented with the optional flag `-i#`, where `#` is the desired
+   can be implemented with the optional flag `-i#`, where `#` is the desired
    proportion of invariant sites.
    
    Simulate a multisequence alignment using the rates-across-sites model, in
@@ -651,7 +651,7 @@ close:
    AMAS.py concat -i gene_*.fasta -f fasta -d dna -p partitions.txt -t output-file.fasta
    ```
    
-   (This has the advantage over SeqKit of producing a parition file, which
+   (This has the advantage over SeqKit of producing a partition file, which
    tells you where each gene starts and ends, which SeqKit does not support).
 
    </details>
@@ -659,9 +659,9 @@ close:
 
 
 
-# 3. Relaxing the Jukes-Cantor symmetry assumptions: The K2P Substitution Model
+# 3. More General Substitution Models
 
-## 3.1 Transversions vs Transitions
+## 3.1 Transversions vs Transitions: The K2P Model
 
 Let $\mu$ be the per-site mutation rate (i.e., the expected number of
 mutations per site per unit time). For real data, this is typically very
@@ -689,7 +689,7 @@ In this matrix, $q_{ij}$, $i\neq j$, is the rate of of mutating from $i$ to
  chosen so that each row sums to 1.
 
 The structure of this matrix therefore encodes the the symmetry assumption
-that each state is equaly likely to mutate to any other state. This symmetry
+that each state is equally likely to mutate to any other state. This symmetry
 is not realistic, due to the molecular structure of purines ($\mathtt{A}$ and
 $\mathtt{T}$) and pyrimadines ($\mathtt{C}$ and $\mathtt{T}$). In particular,
 purine-to-purine mutations and pyrimadine-to-pyrimadine mutations (called
@@ -796,7 +796,7 @@ transition/transversion ratio.
 
 
 
-## 3.2 Non-uniform base distributions
+## 3.2 Non-uniform base distributions: The HKY Model
 
 
 In the previous exercise, we saw that the equilibrium base distribution under
