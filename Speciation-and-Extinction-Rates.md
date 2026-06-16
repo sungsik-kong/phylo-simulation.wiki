@@ -32,7 +32,11 @@ We may reparameterize the birth-death process using the following two parameters
 * $r = \lambda - \mu$  (the "diversification rate")
 * $\epsilon = \mu/\lambda$   (the "relative extinction rate" - this tells us how quickly new lineages turnover) 
 
-Then the expected number of lineages at time $t$ is $$E(t) = N(0)e^{rt}$$ (see [2](#fn2) and [3](#fn3).)
+By standard results in probability theory (see [2](#fn2) and [3](#fn3)), the expected number of lineages at time $t$ is 
+
+$$
+E(t) = N(0)e^{rt}.
+$$
 
 Thus, on average, we expect the number of lineages to grow exponentially if $r>0$. Conversely, if $r<0$, the number of species will, on average, decline exponentially; with enough time, if $r\leq 0$, all lineages will go extinct with probability one.
 
