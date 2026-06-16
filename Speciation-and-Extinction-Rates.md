@@ -55,12 +55,13 @@ When the number of lineages is large and birth/death rates are constant over tim
 
 However, interpreting deviations from this pattern is fraught with difficulties and caution is warranted when attempting to make inferences from birth-death trees. First, when only extant taxa are observed, birth-death trees do not contain enough information to uniquely identify both $\mu(t)$ and $\lambda(t)$ (see [4](#fn4); but also [5](#fn5)). Hence, an observed pattern may be consistent with multiple diversification histories. 
 
-Second, LTT plots are affected by nontrivial sources of bias. One example of this is the "push of the past" [3]("fn3"). This is a form of sampling bias which arises because the clades we study are atypical in that they *survived to the present*. Clades that survived for a long time are more likely to have experienced, by chance, an unusually large number of speciations early on in their history (since the ones that didn't were far more likely to have completely died off). The same is true of clades which are highly diverse in the present day (i.e., have many surviving tips), which a distinct but related effect called the "large clade effect" (see [6](#fn6) for a good overview). The effect of these biases is shown in the following plot, which appears to show a decrease in diversification rate over time---an effect produced purely by simulating a deep tree with many surviving species.
+Second, LTT plots are affected by nontrivial sources of bias. One example of this is the "push of the past" [3]("fn3"). This is a form of sampling bias which arises because the clades we study are atypical in that they *survived to the present*. Clades that survived for a long time are more likely to have experienced, by chance, an unusually large number of speciations early on in their history (since the ones that didn't were far more likely to have completely died off). The same is true of clades which are highly diverse in the present day (i.e., have many surviving tips), which a distinct but related effect called the "large clade effect" (see [6](#fn6) for a good overview). The effect of these biases is shown in the following plot:
 
 <div align="center">
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example-LCE-POTPa-1.png">
 </div>
 
+Note how the diversification rate appears to decrease over time, despite constant rate parameters.
 
 
 # References
