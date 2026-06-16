@@ -1,8 +1,6 @@
-Find linkage between species phylogenies with rates of speciation and extinction.
-
 # The birth-death process
 
-Speciation and extinction are modeled using birth-death process $N(t)$ which encodes the number of species (or "lineages") at alive at time $t$. This is a continuous time Markov process with two parameters:
+Speciation and extinction are modeled using a birth-death process $N(t)$ which encodes the number of species (or "lineages") at alive at time $t$. This is a continuous time Markov process with two parameters:
 
 * $\lambda:$ birth rate (per lineage per unit of time)
 * $\mu:$ death rate (per lineage per unit of time)
@@ -22,12 +20,17 @@ For more details, see [1](#fn1). Here is a visual example of a tree being built 
 
 (In this figure, the simulation starts at the first speciation event, which is why the tree begins with two lineages rather than one.)
 
+
+In this tutorial, we focus on the **simple birth-death process**, which assumes that the parameters $\mu$ and $\lambda$ are (1) constant throughout time, and (2) are the same for all lineages in the tree. The first assumption is not appropriate for persisting over long geological time scales (e.g., due to mass extinction events), and the second assumption is unrealistic for large, highly diverse clades. Both of these assumptions can be relaxed.
+
+
+
 ## Connection to exponential growth models
 
 We may reparameterize the birth-death process using the following two parameters:
 
-* $r = \lambda + \mu$  (the diversification parameter)
-* $\epsilon = \mu/\lambda$   (the relative extinction rate) 
+* $r = \lambda + \mu$  (the "diversification parameter")
+* $\epsilon = \mu/\lambda$   (the "relative extinction rate" - this tells us how quickly new lineages turnover) 
 
 Then the expected number of lineages at time $t$ is $$E(t) = N(0)e^{rt}$$ (see [2](#fn2).)
 
@@ -35,14 +38,10 @@ Thus, on average, we expect the number of lineages to grow exponentially if $r>0
 
 Note that even if $r>0$, there is still a chance that all lineages will go extinct.
 
-The parameter $\epsilon$ tells us how quickly new lineages turnover.
-
-
-
 
 ## Lineage-Through-Time Plots
 
-One way to summarize the diversification is through a **lineage through time (LTT) plot**, which plots the number of lineages as a function of time.
+A commonly-used way to summarize the history of diversification is through a **lineage through time (LTT) plot**, which plots the number of lineages as a function of time.
 
 <div align="center">
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example.png" width="500">
@@ -54,14 +53,9 @@ When the number of lineages is large, the LTT plot is expected to be linear on a
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example-loglinear-growth.png" width="500">
 </div>
 
-However, interpreting deviations from this pattern is fraught with difficulties and caution is warranted when attempting to make inferences from them. First, when only extant taxa are observed, birth-death trees (and hence the associated LTTs) do not contain enough information to uniquely identify both $\mu$ and $\lambda$ (see [4](#fn4); but also [5](#fn5)). Hence, an observed pattern may be consistent with multiple diversification histories. Second, LTT plots are affected by subtle and nontrivial sources of bias. For example, sampling only species trees with a large number of surviving species (e.g., to model clades which are highly diverse in the present day) means that one is _conditioning_ on a large number of surviving species; such trees are more likely to have early diversifications than typical [6](#fn6). To give another example, incomplete taxon sampling will produce the same sorts of patterns as a decline in birth rate (or increase in death rate) (see [3](#fn3)). 
+However, interpreting deviations from this pattern is fraught with difficulties and caution is warranted when attempting to make inferences. First, when only extant taxa are observed, birth-death trees (and hence the associated LTTs) do not contain enough information to uniquely identify both $\mu$ and $\lambda$ (see [4](#fn4); but also [5](#fn5)). Hence, an observed pattern may be consistent with multiple diversification histories. Second, LTT plots are affected by subtle and nontrivial sources of bias. For example, incomplete taxon sampling will produce the same sorts of patterns as gradual decline in birth rate (or increase in death rate) (see [3](#fn3)). 
 
-
-## Limitations of this discussion
-
-So far we have considered only the **simple birth-death process**, which assumes that the parameters $\mu$ and $\lambda$ (or equivalently, $r$ and $\epsilon$) are (1) constant throughout time, and (2) are the same for all lineages in the tree. The first assumption is not appropriate for persisting over long geological time scales (e.g., due to mass extinction events), and the second assumption is unrealistic for large, highly diverse clades.
-
-
+For example, sampling only species trees with a large number of surviving species (e.g., to model clades which are highly diverse in the present day) means that one is _conditioning_ on a large number of surviving species; such trees are more likely to have early diversifications than typical [6](#fn6). 
 
 # References
 
