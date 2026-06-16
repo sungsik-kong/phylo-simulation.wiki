@@ -81,4 +81,4 @@ https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example-L
 [5] Brandon Legried and Jonathan Terhorst, A class of identifiable phylogenetic birth–death models, Proc. Natl. Acad. Sci. U.S.A. (2022) [DOI: 10.1073/pnas.2119513119](https://doi.org/10.1073/pnas.2119513119)
 
 <a id="fn6"></a>
-[6] G. E. Budd and R. P. Mann, History is written by the victors: The effect of the push of the push of the past on the fossil record, Evolution (2018) [DOI: [DOI:10.1111/evo.13593](https://doi.org/10.1111/evo.13593)
+[6] G. E. Budd and R. P. Mann, History is written by the victors: The effect of the push of the push of the past on the fossil record, Evolution (2018) [DOI:10.1111/evo.13593](https://doi.org/10.1111/evo.13593)
