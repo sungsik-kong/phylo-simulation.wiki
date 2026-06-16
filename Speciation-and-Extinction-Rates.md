@@ -50,7 +50,7 @@ A commonly-used way to summarize the history of diversification is through a **l
 When the number of lineages is large and birth/death rates are constant over time, the LTT plot is expected to be linear on a log scale (as shown below). 
 
 <div align="center">
-  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example-loglinear-growth.png" width="500">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example-loglinear-growth-1.png" width="500">
 </div>
 
 However, interpreting deviations from this pattern is fraught with difficulties and caution is warranted when attempting to make inferences from birth-death trees. First, when only extant taxa are observed, birth-death trees do not contain enough information to uniquely identify both $\mu(t)$ and $\lambda(t)$ (see [4](#fn4); but also [5](#fn5)). Hence, an observed pattern may be consistent with multiple diversification histories. 
