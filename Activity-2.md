@@ -1,13 +1,12 @@
 ## Table of Contents
-
 > ### 1. Generating a DNA Sequence for a Single Gene
-  - [1.1. A Single Primate Gene](#11-a-single-primate-gene)
+> - [1.1. A Single Primate Gene](#11-a-single-primate-gene)
 > ### 2. Generating a multilocus dataset
-  - [2.1. Two gene dataset](#21-two-gene-dataset)
-  - [2.2. One thousand gene dataset](#22-one-thousand-gene-dataset)
+> - [2.1. Two gene dataset](#21-two-gene-dataset)
+>  - [2.2. One thousand gene dataset](#22-one-thousand-gene-dataset)
 > ### 3. Relaxing the Jukes-Cantor symmetry assumptions: The K2P Substitution Model
-  - [3.1 Transversions vs Transitions](#31-transversions-vs-transitions)
-  - [3.2 Non-uniform base distributions](#32-non-uniform-base-distributions)
+>  - [3.1 Transversions vs Transitions](#31-transversions-vs-transitions)
+>  - [3.2 Non-uniform base distributions](#32-non-uniform-base-distributions)
 ---
 
 ## Goals
