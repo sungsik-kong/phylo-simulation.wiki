@@ -58,7 +58,7 @@ However, interpreting deviations from this pattern is fraught with difficulties 
 Second, LTT plots are affected by nontrivial sources of bias. One example of this is the "push of the past" [3]("fn3"). This is a form of sampling bias which arises because the clades we study are atypical in that they survived to the present. Clades that *survived for a long time* are more likely to have experienced, by chance, an unusually large number of speciations early on in their history (since the ones that didn't were far more likely to have completely died off). The same is true of clades which are highly diverse in the present day (i.e., have many surviving tips), which is called the "large clade effect" (see [6](#fn6) for a good overview). The effect of these biases is shown in the following plot, making it look like the diversification rate has slowed down over time.
 
 <div align="center">
-https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example-LCE-POTPa-1.png
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example-LCE-POTPa-1.png">
 </div>
 
 
