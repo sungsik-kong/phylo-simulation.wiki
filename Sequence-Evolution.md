@@ -16,7 +16,7 @@ As a simplifying assumption, we assume all genes to have the same length $k$, an
 
 # The Jukes-Cantor Model of Site Substitution
 
-The simplest four-state model of DNA mutation is the **Jukes-Cantor substitution model**, which assumes four nucleotide states $A,C,G,T$ which mutate between each other at equal rates.
+The simplest four-state model of DNA mutation is the **Jukes-Cantor substitution model**, which assumes four nucleotide states $A,C,G,T$ which mutate between each other at equal rates [1](#fn1).
 
 Input: A gene tree
 
@@ -126,10 +126,10 @@ Since there are $30$ sites, this works out to about 17 mutations.
 
 # References and further reading
 <a id="fn1"></a>
-Thomas H. Jukes and Charles R. Cantor, Evolution of protein molecules, Mammalian Protein Metabolism (1969) [DOI: 10.1016/B978-1-4832-3211-9.50009-7](https://doi.org/10.1016/B978-1-4832-3211-9.50009-7)
+[1] Thomas H. Jukes and Charles R. Cantor, Evolution of protein molecules, Mammalian Protein Metabolism (1969) DOI: [10.1016/B978-1-4832-3211-9.50009-7](https://doi.org/10.1016/B978-1-4832-3211-9.50009-7)
 
 The hemoglobin example is based on Thomas H. Jukes' short article, How Many Nucleotide Substitutions _Actually_ Took Place? Current Contents (1990).
 
-For further reading, see [http://treethinkers.org/jukes-cantor-model-of-dna-substitution/](http://treethinkers.org/jukes-cantor-model-of-dna-substitution/)
+A good introductory exposition of the Jukes-Cantor substitution model can be found at [http://treethinkers.org/jukes-cantor-model-of-dna-substitution/](http://treethinkers.org/jukes-cantor-model-of-dna-substitution/)
 
 
