@@ -53,14 +53,16 @@ When the number of lineages is large and birth/death rates are constant over tim
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/ltt-example-loglinear-growth.png" width="500">
 </div>
 
-However, interpreting deviations from this pattern is fraught with difficulties and caution is warranted when attempting to make inferences from birth-death trees. First, when only extant taxa are observed, birth-death trees do not contain enough information to uniquely identify both $\mu$ and $\lambda$ (see [4](#fn4); but also [5](#fn5)). Hence, an observed pattern may be consistent with multiple diversification histories. 
+However, interpreting deviations from this pattern is fraught with difficulties and caution is warranted when attempting to make inferences from birth-death trees. First, when only extant taxa are observed, birth-death trees do not contain enough information to uniquely identify both $\mu(t)$ and $\lambda(t)$ (see [4](#fn4); but also [5](#fn5)). Hence, an observed pattern may be consistent with multiple diversification histories. 
 
-Second, LTT plots are affected by subtle and nontrivial sources of bias. For example, incomplete taxon sampling will produce the same sorts of patterns as gradual decline in birth rate (or increase in death rate) (see [3](#fn3)). To give another example, sampling only species trees with a large number of surviving species (e.g., to model clades which are highly diverse in the present day) means that one is _conditioning_ on a large number of surviving species; such trees are more likely to have early diversifications than typical [6](#fn6). 
+Second, LTT plots are affected by subtle and nontrivial sources of bias. It is common that estimated phylogenies shows an apparent decline in diversification rate, corresponding to a LTT plot that is incre
+
+it is common for treetwill produce the same sorts of patterns as gradual decline in birth rate (or increase in death rate) (see [3](#fn3)). To give another example, sampling only species trees with a large number of surviving species (e.g., to model clades which are highly diverse in the present day) means that one is _conditioning_ on a large number of surviving species; such trees are more likely to have early diversifications than typical [6](#fn6). 
 
 # References
 
 <a id="fn1"></a>
-[1] Luke J. Harmon, Phylogenetic Comparative Methods (2019). Chapter 10, https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model
+[1] Luke J. Harmon, Phylogenetic Comparative Methods (2019). Chapter 10, [https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model](https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model)
 
 <a id="fn2"></a>
 [2] David G. Kendall, On the Generalized 'Birth-and-Death' Process, Ann. Math. Statist. 19(1): 1-15 (March, 1948). [DOI: 10.1214/aoms/1177730285 ](https://doi.org/10.1214/aoms/1177730285)
