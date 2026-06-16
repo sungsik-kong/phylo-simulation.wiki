@@ -43,7 +43,7 @@ Thus, on average, we expect the number of lineages to grow exponentially if $r>0
 Note that even if $r>0$, there is still a chance that all lineages will go extinct.
 
 
-## Lineages-Through-Time Plots
+## Lineages Through Time (LTT) Plots
 
 A commonly-used way to summarize the history of diversification is through a **lineages through time (LTT) plot**, which plots the number of lineages as a function of time.
 
