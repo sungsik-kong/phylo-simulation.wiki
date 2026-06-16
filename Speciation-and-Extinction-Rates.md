@@ -29,7 +29,7 @@ In this tutorial, we focus on the **simple birth-death process**, which assumes 
 
 We may reparameterize the birth-death process using the following two parameters:
 
-* $r = \lambda + \mu$  (the "diversification parameter")
+* $r = \lambda - \mu$  (the "diversification rate")
 * $\epsilon = \mu/\lambda$   (the "relative extinction rate" - this tells us how quickly new lineages turnover) 
 
 Then the expected number of lineages at time $t$ is $$E(t) = N(0)e^{rt}$$ (see [2](#fn2).)
