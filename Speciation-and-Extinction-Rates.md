@@ -70,7 +70,7 @@ Note how the diversification rate appears to decrease over time, despite constan
 [1] Luke J. Harmon, Phylogenetic Comparative Methods (2019). Chapter 10, [https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model](https://lukejharmon.github.io/pcm/chapter10_birthdeath/#section-10.2-the-birth-death-model)
 
 <a id="fn2"></a>
-[2] William Feller, An Introduction to Probability Theory and its Applications, vol. 1, 7th ed., John Wiley & Sons, (1957).
+[2] William Feller, An Introduction to Probability Theory and its Applications, vol. 1, 7th ed., John Wiley & Sons, (1957). Pages 407-411.
 
 <a id="fn3"></a>
 [3] David G. Kendall, On the Generalized 'Birth-and-Death' Process, Ann. Math. Statist. 19(1): 1-15 (March, 1948). DOI: [10.1214/aoms/1177730285 ](https://doi.org/10.1214/aoms/1177730285)
