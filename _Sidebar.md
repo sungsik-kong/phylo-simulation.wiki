@@ -4,7 +4,7 @@
 
 ### Background
 - [How to Read and Write a Phylogeny](reading-and-writing-a-phylogeny)
-- [Speciation and Extinction Rates](speciation-and-extinction-rates)
+- [Speciation and Extinction](speciation-and-extinction-rates)
 - [Coalescent Thinking](coalescent-thinking)
 - [Sequence Evolution](sequence-evolution)
 
