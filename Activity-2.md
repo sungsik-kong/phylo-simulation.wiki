@@ -11,15 +11,14 @@
 
 ## Goals
 
-In this activity, we will
-1. Simulate a DNA sequence alignments for a fixed tree using Seq-Gen under the
-   Jukes-Cantor, K2P, and HKY models. showing how to generate a multiple
-   sequence alignment
-2. Generate multilocus datasets by combining gene-tree simulation with
-   sequence simulation.
-2. Use SeqKit and ape to inspect simulated alignments and explore some
-   implications and extensions of the models presented here.
-
+> In this activity, we will
+> 1. Simulate a DNA sequence alignments for a fixed tree using Seq-Gen under the
+>    Jukes-Cantor, K2P, and HKY models. showing how to generate a multiple
+>    sequence alignment
+> 2. Generate multilocus datasets by combining gene-tree simulation with
+>    sequence simulation.
+> 2. Use SeqKit and ape to inspect simulated alignments and explore some
+>    implications and extensions of the models presented here.
 ---
 
 # 1. Generating a DNA Sequence for a Single Gene
