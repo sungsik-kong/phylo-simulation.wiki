@@ -9,7 +9,7 @@
 >  - [3.2 Non-uniform base distributions: The HKY Model](#32-non-uniform-base-distributions-the-hky-model)
 ---
 
-## Goals
+## Goal
 
 > In this activity, we will
 > 1. Simulate a DNA sequence alignments for a fixed tree using Seq-Gen under the
