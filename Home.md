@@ -57,5 +57,5 @@ This tutorial is intended for bioinformaticians, computational scientists, machi
 Happy simulating! 🌿
 
 <p align="center">
-  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/7a90a21d41fd6544444c8c9270b78b4d0e991553/Figures/survey-new.png" width="300">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/7a90a21d41fd6544444c8c9270b78b4d0e991553/Figures/survey-new.png" width="800">
 </p>
