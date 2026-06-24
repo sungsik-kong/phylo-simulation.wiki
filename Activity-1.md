@@ -28,7 +28,7 @@ The **Yule process** is a simple stochastic model of species evolution in which 
 
 Because only branching events occur and extinction is excluded, the Yule process is also called a **pure-birth model**. The Yule process is one of the most widely used models for simulating species trees in phylogenetics because it provides a simple mathematical description of diversification over evolutionary time. Although real evolutionary histories often include extinction and changing diversification rates in different parts of the tree, the Yule model serves as a useful starting point for understanding how phylogenetic trees are generated and how branching patterns emerge.
 
-In the script below, we simulate a species tree under the Yule model using the `R` package `phytools` [REF]. First, we load the required R packages for phylogenetic analysis and tree manipulation. We set a random seed because the tree simulation is stochastic. It ensures that the same simulated tree is generated each time the script is run with the same seed, making the analysis reproducible. 
+In the script below, we simulate a species tree under the Yule model using the `R` package `phytools` [[1](#fn1)]. First, we load the required R packages for phylogenetic analysis and tree manipulation. We set a random seed because the tree simulation is stochastic. It ensures that the same simulated tree is generated each time the script is run with the same seed, making the analysis reproducible. 
 
 Next, we simulate a species tree with 10 species `(n = 10)` under a constant speciation rate `(b = 1.0)` and no extinction `(d = 0.0)`. The simulated tree is stored as an R object. Finally, we visualize the tree, add a figure title, and save the tree to a Newick file (named `species_tree_yule.tre` and stored in the working directory) so it can be used in other phylogenetic software.
 
@@ -305,7 +305,7 @@ Species trees describe the evolutionary history of populations or species. They 
 
 ### 2.1. Simulating Gene Trees with `ms`
 
-We will use the coalescent simulator `ms` to generate gene trees evolving inside the species tree. Note `ms` is a command-line software, so we will no longer use `R` for the rest of the tutorial but open your command line interface. The program `ms`, developed by Richard Hudson, is one of the most widely used coalescent simulators in population genetics and phylogenetics [REF]. Although `ms` is a classic and highly influential simulator, many extensions and newer simulators have since been developed to model more complex evolutionary scenarios and improve computational efficiency. Examples include `msms` [REF] for modeling selection and recombination, `scrm` [REF] for scalable coalescent simulation, `msprime` [REF] for efficient modern coalescent simulation using tree sequences, `SLiM` [REF] for forward-time evolutionary simulation, and `SimPhy` [REF] for species tree and gene tree simulation. In this activity, we use `ms` because it provides the foundational framework underlying many of these later coalescent simulation tools.
+We will use the coalescent simulator `ms` to generate gene trees evolving inside the species tree. Note `ms` is a command-line software, so we will no longer use `R` for the rest of the tutorial but open your command line interface. The program `ms`, developed by Richard Hudson, is one of the most widely used coalescent simulators in population genetics and phylogenetics [[2](#fn2)]. Although `ms` is a classic and highly influential simulator, many extensions and newer simulators have since been developed to model more complex evolutionary scenarios and improve computational efficiency. Examples include `msms` [[3](#fn3)] for modeling selection and recombination, `scrm` [[4](#fn4)] for scalable coalescent simulation, `msprime` [[5](#fn5)] for efficient modern coalescent simulation using tree sequences, `SLiM` [[6](#fn6)] for forward-time evolutionary simulation, and `SimPhy` [[7](#fn7)] for species tree and gene tree simulation. In this activity, we use `ms` because it provides the foundational framework underlying many of these later coalescent simulation tools.
 
 Unlike species tree simulations, which model speciation and extinction processes, `ms` models the ancestry of sampled gene copies backward in time under the coalescent process. Because coalescence is stochastic, different simulated genes may produce different gene trees even when evolving inside the same species tree. The basic structure of an `ms` command is:
 
@@ -699,3 +699,25 @@ ms 4 20 -T -t 10 \
 > - Analyzing many loci helps estimate the underlying species tree more accurately by averaging across gene tree variation.
 >
 > </details>
+
+## References
+<a id="fn1"></a>
+[1] Revell LJ. 2024. phytools 2.0: an updated R ecosystem for phylogenetic comparative methods (and other things). <i>PeerJ</i> 12:e16505. DOI: https://doi.org/10.7717/peerj.16505<br>
+
+<a id="fn2"></a>
+[2] Hudson RR. 2002. Generating samples under a Wright–Fisher neutral model of genetic variation. <i>Bioinformatics</i> 18(2):337–338. DOI: https://doi.org/10.1093/bioinformatics/18.2.337<br>
+
+<a id="fn3"></a>
+[3] Ewing G, Hermisson J. 2010. MSMS: a coalescent simulation program including recombination, demographic structure and selection at a single locus. <i>Bioinformatics</i> 26(16):2064–2065. DOI: https://doi.org/10.1093/bioinformatics/btq322<br>
+
+<a id="fn4"></a>
+[4] Staab PR, Zhu S, Metzler D, Lunter G. 2015. scrm: efficiently simulating long sequences using the approximated coalescent with recombination. <i>Bioinformatics</i> 31(10):1680–1682. DOI: https://doi.org/10.1093/bioinformatics/btu861<br>
+
+<a id="fn5"></a>
+[5] Baumdicker F, Bisschop G, Goldstein D, Gower G, Ragsdale AP, Tsambos G, Zhu S, Eldon B, Ellerman EC, Galloway JG, et al. 2022. Efficient ancestry and mutation simulation with msprime 1.0. <i>Genetics</i> 220(3):iyab229. DOI: https://doi.org/10.1093/genetics/iyab229<br>
+
+<a id="fn6"></a>
+[6] Haller BC, Messer PW. 2023. SLiM 4: multispecies eco-evolutionary modeling. <i>The American Naturalist</i> 201(5):E127–E139. DOI: https://doi.org/10.1086/723601<br>
+
+<a id="fn7"></a>
+[7] Mallo D, De Oliveira Martins L, Posada D. 2016. SimPhy: Phylogenomic simulation of gene, locus, and species trees. <i>Systematic Biology</i> 65(2):334–344. DOI: https://doi.org/10.1093/sysbio/syv082<br>
