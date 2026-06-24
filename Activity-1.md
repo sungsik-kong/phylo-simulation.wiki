@@ -71,7 +71,7 @@ write.tree(
 > ### Exercise
 >
 > 1. Fix `b = 1.0` and change `n = 10` to `n = 30`.
->    - How does the simulated tree differ from the original tree?
+>    - How does the simulated tree differ from the tree generated above?
 >    - Is the larger tree easier or harder to interpret visually?
 >
 > <details>
@@ -79,7 +79,7 @@ write.tree(
 >
 > - When `n` is increased from `10` to `30`, the simulated tree contains more species (tips) and becomes larger and more complex.
 >
-> - The larger tree usually has:
+> - The larger tree has (if [binary](https://en.wikipedia.org/wiki/Binary_tree)):
 >   1. more branching events
 >   2. more internal nodes
 >   3. a denser visual appearance
