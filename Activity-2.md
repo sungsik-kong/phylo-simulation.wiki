@@ -7,6 +7,7 @@
 > ### 3. More general substitution models
 >  - [3.1 Transversions vs Transitions: The K2P Model](#31-transversions-vs-transitions-the-k2p-model)
 >  - [3.2 Non-uniform base distributions: The HKY Model](#32-non-uniform-base-distributions-the-hky-model)
+> ### 4. Hybridization and gene flow
 ---
 
 ## Goal
@@ -859,6 +860,12 @@ and Yano 1985). (The rate matrix for HKY85 can be found
    $k=500$ base pairs under the GTR+Γ+I model, using arbitrary parameter
    values for the rates and base frequencies.
 
+
+# 4. Hybridization and gene flow
+
+<div align="center">
+  <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/network.png" width="500">
+</div>
 
 # References and further readings
 
