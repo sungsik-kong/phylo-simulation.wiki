@@ -863,14 +863,20 @@ and Yano 1985). (The rate matrix for HKY85 can be found
 
 # 4. Hybridization and gene flow
 
+When hybridization occurs between species, as in the case of the recent hybridization between polar bears and grizzly bears (giving rise to a hybrid species known as "pizzly bears"), the result is a *non-treelike evolutionary history*.
+
 <div align="center">
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/network.png" width="500">
 </div>
 
+The parameter $\gamma\in(0,1)$ is called the *inheritance proportion*, and in this case represents the proportion of genomic material that pizzly bears inherited from polar bears. The evolutionary history in the above figure is called a *species network* (or *phylogenetic network*), since it is not a tree.
+
+
+
 # References and further readings
 
-Matthew William Hahn. Molecular population genetics. Oxford University Press,
-2018.
+Matthew William Hahn. Molecular population genetics. Oxford University Press
+(2018).
 
 David A. Baum and Stacy D. Smith, Tree Thinking, W.H. Freeman and Company
 (2013).
