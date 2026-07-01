@@ -871,6 +871,12 @@ When hybridization occurs between species, as in the case of the recent hybridiz
 
 The parameter $\gamma\in(0,1)$ is called the *inheritance proportion*, and in this case represents the proportion of genomic material that pizzly bears inherited from polar bears. The evolutionary history in the above figure is called a *species network* (or *phylogenetic network*), since it is not a tree.
 
+The topology of this network can be represented in "extended Newick format" as
+
+```
+((Brown_Bear,(Grizzly_Bear,(Pizzly_Bear)#H1)),(#H1,Polar_Bear));
+```
+
 
 
 # References and further readings
