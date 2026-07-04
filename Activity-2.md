@@ -890,11 +890,12 @@ The dashed lines in this network are called *reticulation edges*. The parameter 
    <summary><span style="color:#1f6feb;"><strong>Show answer</strong></span></summary>
 
    <br>
-   
-   <div align="center">
-     <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/tree-mixture.png" width="300">
-   </div>
+
    The left tree has probability $1-\gamma$. The right tree has probability $\gamma$.
+   <div align="center">
+     <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/tree-mixture.png" width="600">
+   </div>
+
 
    </details>
 
