@@ -863,19 +863,41 @@ and Yano 1985). (The rate matrix for HKY85 can be found
 
 # 4. Hybridization and gene flow
 
+In this section, we introduce the a standard model of hybridization known as the *Network Multispecies Coalescent Model (NMSC)*.
+
 When hybridization occurs between species, as in the case of the recent hybridization between polar bears and grizzly bears (giving rise to a hybrid species known as "pizzly bears"), the result is a *non-treelike evolutionary history*.
 
 <div align="center">
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/network.png" width="500">
 </div>
 
-The parameter $\gamma\in(0,1)$ is called the *inheritance proportion*, and in this case represents the proportion of genomic material that pizzly bears inherited from polar bears. The evolutionary history in the above figure is called a *species network* (or *phylogenetic network*), since it is not a tree.
-
-The topology of this network can be represented in "extended Newick format" as
+The evolutionary history in the above figure is called a *species network* (or *phylogenetic network*), since it is not a tree. The topology of this network can be represented in "extended Newick format" as
 
 ```
 ((Brown_Bear,(Grizzly_Bear,(Pizzly_Bear)#H1)),(#H1,Polar_Bear));
 ```
+
+Here, the tag `#H1` indicates the hybridization.
+
+The dashed lines in this network are called *reticulation edges*. The parameter $\gamma\in(0,1)$ is called the *inheritance proportion*, and in this case represents the proportion of genomic material that pizzly bears inherited from polar bears. In the NMSC, each gene is randomly assigned one of the two reticulation edges (with probabilities $\gamma$ and $1-\gamma$ respectively).
+
+1. What are the two trees displayed in this network?
+
+   <details>
+   <summary><span style="color:#1f6feb;"><strong>Show answer</strong></span></summary>
+
+   <br>
+   
+   <div align="center">
+     <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/tree-mixture.png" width="300">
+   </div>
+   The left tree has probability $1-\gamma$. The right tree has probability $\gamma$.
+
+   </details>
+
+
+
+
 
 
 
