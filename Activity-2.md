@@ -885,26 +885,46 @@ Here, the tag `#H1` indicates the hybridization.
 The dashed lines in this network are called *reticulation edges*. The parameter $\gamma\in(0,1)$ is called the *inheritance proportion*, and in this case represents the proportion of genomic material that pizzly bears inherited from polar bears. The assumption is that the proportion of genes that pizzly bears inherited from polar bears is $\gamma$, and from grizzly bears $1-\gamma$. In the NMSC, this is modeled by randomly assigning to each gene one of the two reticulation edges, with probabilities $\gamma$ and $1-\gamma$ respectively.
 
 
-1. What are the two trees displayed in this network, and what are their probabilities?
+1. What are the two trees displayed in this network, and what are their probabilities? Assume $\gamma=0.1$
 
    <details>
    <summary><span style="color:#1f6feb;"><strong>Show answer</strong></span></summary>
 
    <br>
 
-   The left tree has probability $1-\gamma$. The right tree has probability $\gamma$.
+   The left tree has probability $0.9$. The right tree has probability $0.1$.
    <div align="center">
      <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/tree-mixture.png" width="600">
    </div>
 
-
    </details>
 
-Suppose that the pizzly bear network has the following branch lengths (in coalescent units)
+2. Now suppose that the pizzly bear network has the following branch lengths (in coalescent units)
 
    <div align="center">
      <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/pizzly-bear-edge-lengths.png" width="600">
    </div>
+
+   What are the branch lengths of the displayed trees, and their newick strings?
+
+   <details>
+   <summary><span style="color:#1f6feb;"><strong>Show answer</strong></span></summary>
+
+   <br>
+
+   <div align="center">
+     <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/displayed-trees-edge-labels.png" width="600">
+   </div>
+
+   The Newick strings are 
+   
+   ```
+   ((Brown:0.60,(Grizzly:0.35,Pizzly:0.35):0.25):0.45,Polar:0.60);
+
+   ((Brown:0.60,Grizzly:0.60):0.45,(Pizzly:0.60,Polar:0.60):0.45);
+   ```
+
+   </details>
 
 
 
