@@ -288,6 +288,8 @@ The following code will output two FASTA files, one for each of the two genes.
 
 `seq-gen -mHKY -l144 -of "two-gene-trees.trees" -y "primate-gene"`
 
+The option `-l144` tells seq-gen to generate genes of length 144 bp.
+
 Observe that the output tells us that two trees were generated:
 
 ```
