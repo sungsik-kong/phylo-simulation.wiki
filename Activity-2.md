@@ -863,6 +863,8 @@ and Yano 1985). (The rate matrix for HKY85 can be found
 
 # 4. Hybridization and gene flow
 
+
+## 4.1. Phylogenetic Networks
 In this section, we introduce the a standard model of hybridization known as the *Network Multispecies Coalescent Model (NMSC)*.
 
 When hybridization occurs between species, as in the case of the recent hybridization between polar bears and grizzly bears (giving rise to a hybrid species known as "pizzly bears"), the result is a *non-treelike evolutionary history*.
