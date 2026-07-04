@@ -290,7 +290,7 @@ The following code will output two FASTA files, one for each of the two genes.
 
 The option `-l144` tells seq-gen to generate genes of length 144 bp.
 
-Observe that the output tells us that two trees were generated:
+Observe that the output tells us that two gene sequences were generated, one for each tree:
 
 ```
 Simulations of 4 taxa, 144 nucleotides
