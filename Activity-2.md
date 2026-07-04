@@ -884,6 +884,7 @@ Here, the tag `#H1` indicates the hybridization.
 
 The dashed lines in this network are called *reticulation edges*. The parameter $\gamma\in(0,1)$ is called the *inheritance proportion*, and in this case represents the proportion of genomic material that pizzly bears inherited from polar bears. The assumption is that the proportion of genes that pizzly bears inherited from polar bears is $\gamma$, and from grizzly bears $1-\gamma$. In the NMSC, this is modeled by randomly assigning to each gene one of the two reticulation edges, with probabilities $\gamma$ and $1-\gamma$ respectively.
 
+
 1. What are the two trees displayed in this network, and what are their probabilities?
 
    <details>
@@ -899,6 +900,11 @@ The dashed lines in this network are called *reticulation edges*. The parameter 
 
    </details>
 
+Suppose that the pizzly bear network has the following branch lengths (in coalescent units)
+
+   <div align="center">
+     <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/pizzly-bear-edge-lengths.png" width="600">
+   </div>
 
 
 
