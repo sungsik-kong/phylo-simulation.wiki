@@ -286,9 +286,9 @@ cat two-gene-trees.trees
 
 The following code will output two FASTA files, one for each of the two genes.
 
-`seq-gen -mHKY -l144 -of "two-gene-trees.trees" -y "primate-gene"`
+`seq-gen -mHKY -l144 -of -y "primate-gene" < two-gene-trees.trees`
 
-The option `-l144` tells seq-gen to generate genes of length 144 bp.
+The option `-l144` tells seq-gen to generate genes of length 144 bp. The option `-y` determines the names of the output files.
 
 Observe that the output tells us that two gene sequences were generated, one for each tree:
 
@@ -400,7 +400,7 @@ output will all be stored in the directory `primate-genes/`.
 ```
 mkdir -p primate-genes
 ms 4 1000 -T -I 4 1 1 1 1 -ej 0.25 4 3  -ej 0.5 3 2  -ej 1.0 2 1 | grep "^(" > thousand-gene-trees.trees
-seq-gen -mHKY -l500 -of "thousand-gene-trees.trees" -y "primate-genes/gene"
+seq-gen -mHKY -l500 -of -y "primate-genes/gene" < thousand-gene-trees.trees
 cd primate-genes
 seqkit concat gene_*.fasta --out-file primate-combined-msa.fasta
 ```
@@ -557,7 +557,7 @@ close:
    
    ```
    echo "(1:1,(2:.5,(3:.25,4:.25):.25):.5);" > speciesTree.tree
-   seq-gen -mHKY -l500000 -of "speciesTree.tree" -y "no-ILS-msa"   
+   seq-gen -mHKY -l500000 -of -y "no-ILS-msa" < speciesTree.tree
    ```
    
    This will return a single fasta file containing four aligned sequences of
