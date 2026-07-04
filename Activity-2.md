@@ -868,13 +868,13 @@ and Yano 1985). (The rate matrix for HKY85 can be found
 ## 4.1. Phylogenetic Networks
 In this section, we introduce the a standard model of hybridization known as the *Network Multispecies Coalescent Model (NMSC)*.
 
-When hybridization occurs between species, as in the case of the recent hybridization between polar bears and grizzly bears (giving rise to a hybrid species known as "pizzly bears"), the result is a *non-treelike evolutionary history*.
+When hybridization occurs between species, as in the case of the recent hybridization between polar bears and grizzly bears (which gave rise to a new hybrid species known as "pizzly bears"), the result is a *non-treelike evolutionary history*, like shown in the following diagram:
 
 <div align="center">
   <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/network.png" width="500">
 </div>
 
-The evolutionary history in the above figure is called a *species network* (or *phylogenetic network*), since it is not a tree. The topology of this network can be represented in "extended Newick format" as
+The evolutionary history in the above figure is called a *phylogenetic network* (or *species network*), since it is not a tree. The topology of this network can be represented in "extended Newick format" as
 
 ```
 ((Brown_Bear,(Grizzly_Bear,(Pizzly_Bear)#H1)),(#H1,Polar_Bear));
@@ -882,9 +882,9 @@ The evolutionary history in the above figure is called a *species network* (or *
 
 Here, the tag `#H1` indicates the hybridization.
 
-The dashed lines in this network are called *reticulation edges*. The parameter $\gamma\in(0,1)$ is called the *inheritance proportion*, and in this case represents the proportion of genomic material that pizzly bears inherited from polar bears. In the NMSC, each gene is randomly assigned one of the two reticulation edges (with probabilities $\gamma$ and $1-\gamma$ respectively).
+The dashed lines in this network are called *reticulation edges*. The parameter $\gamma\in(0,1)$ is called the *inheritance proportion*, and in this case represents the proportion of genomic material that pizzly bears inherited from polar bears. The assumption is that the proportion of genes that pizzly bears inherited from polar bears is $\gamma$, and from grizzly bears $1-\gamma$. In the NMSC, this is modeled by randomly assigning to each gene one of the two reticulation edges, with probabilities $\gamma$ and $1-\gamma$ respectively.
 
-1. What are the two trees displayed in this network?
+1. What are the two trees displayed in this network, and what are their probabilities?
 
    <details>
    <summary><span style="color:#1f6feb;"><strong>Show answer</strong></span></summary>
