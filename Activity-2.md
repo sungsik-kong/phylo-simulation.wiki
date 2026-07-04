@@ -8,6 +8,7 @@
 >  - [3.1 Transversions vs Transitions: The K2P Model](#31-transversions-vs-transitions-the-k2p-model)
 >  - [3.2 Non-uniform base distributions: The HKY Model](#32-non-uniform-base-distributions-the-hky-model)
 > ### 4. Hybridization and gene flow
+>  - [4.1 Phylogenetic Networks](#41-phylogenetic-networks)
 ---
 
 ## Goal
