@@ -8,7 +8,8 @@
 >  - [3.1 Transversions vs Transitions: The K2P Model](#31-transversions-vs-transitions-the-k2p-model)
 >  - [3.2 Non-uniform base distributions: The HKY Model](#32-non-uniform-base-distributions-the-hky-model)
 > ### 4. Hybridization and gene flow
->  - [4.1 Phylogenetic Networks](#41-phylogenetic-networks)
+>  - [4.1 Introduction to Phylogenetic Networks](#41-introduction-to-phylogenetic-networks)
+>  - [4.2 Simulating Pizzly bear hybridization](#42-simulating-pizzly-bear-hybridization)
 ---
 
 ## Goal
@@ -867,7 +868,7 @@ and Yano 1985). (The rate matrix for HKY85 can be found
 # 4. Hybridization and gene flow
 
 
-## 4.1. Phylogenetic Networks
+## 4.1. Introduction to Phylogenetic Networks
 In this section, we introduce the a standard model of hybridization known as the *Network Multispecies Coalescent Model (NMSC)*.
 
 When hybridization occurs between species, as in the case of the recent hybridization between polar bears and grizzly bears (which gave rise to a new hybrid species known as "pizzly bears"), the result is a *non-treelike evolutionary history*, like shown in the following diagram:
@@ -919,14 +920,88 @@ The dashed lines in this network are called *reticulation edges*. The parameter 
    </div>
    
    Left tree: `((Brown:0.60,(Grizzly:0.35,Pizzly:0.35):0.25):0.45,Polar:1.05);`
-
    Right tree: `((Brown:0.60,Grizzly:0.60):0.45,(Pizzly:0.60,Polar:0.60):0.45);`
-
 
    </details>
 
+## 4.2. Simulating Pizzly Bear Hybridization
+
+Assuming the branch lengths are measured in coalescent units, we can generate 9000 gene trees from the left tree (the 'grizzly-pizzly' tree) using the following code:
+
+```
+ms 4 9000 -T \
+    -I 4 1 1 1 1 \
+    -n 1 2 -n 2 2 -n 3 2 -n 4 2 \
+    -ej 0.35 3 2 \
+    -ej 0.6 2 1 \
+    -ej 1.05 1 4 | grep "^(" > grizzly-pizzly.trees
+```
+
+In the above code, the leaf labels `1 = Brown bear, 2 = Grizzly bear, 3 = Pizzly bear, and 4 = Polar bear.` Hence, the option `-ej 0.35 3 2` says to merge pizzly bears into grizzly bears at time $t=.35$ coalescent units, and so forth. The line `-n 1 2 -n 2 2 -n 3 2 -n 4 2` is a technicality, since we are measuring branch lengths in coalescent units, while `ms` measures time in twice coalescent units. 
+
+Similarly, we can generate 1000 gene trees from the right tree (the 'pizzly-polar' tree) with
+
+```
+ms 4 1000 -T \
+    -I 4 1 1 1 1 \
+    -n 1 2 -n 2 2 -n 3 2 -n 4 2 \
+    -ej 0.6 2 1 \
+    -ej 0.6 4 3 \
+    -ej 1.05 3 1 | grep "^(" > pizzly-polar.trees
+```
+
+We then combine and shuffle the gene trees using
+
+```
+cat grizzly-pizzly.trees pizzly-polar.trees | shuf > bear-gene.trees
+```
+
+Next we wish to generate sequences for these genes. At this point, it would be
+natural to try the following, but the following command probably won't work due to shell
+limitations:
+
+```
+DONT RUN THIS
+mkdir -p bear-gene-sequences
+seq-gen -mHKY -l1000 -of -y "bear-gene-sequences/sequence" < bear-gene.trees
+```
+
+Instead, we will create sequences in batches:
+
+First create 100 batches of 1000 gene trees each
+
+```
+mkdir -p bear-gene-trees
+split -a 3 --numeric-suffixes=1 -l 1000 bear-gene.trees bear-gene-trees/bear-batch-
+```
+
+Next, to simulate sequences for the first batch of 1000 genes, run
+
+```
+mkdir -p bear-gene-sequences/batch-001
+seq-gen -mHKY -l1000 -of -y "bear-gene-sequences/batch-001/gene" < bear-gene-trees/bear-batch-001
+```
+
+and to generate sequences for all batches, we can run a shell loop:
+
+```
+for N in {001..100}; do
+    mkdir -p "bear-gene-sequences/batch-${N}"
+    seq-gen -mHKY -l1000 -of -y "bear-gene-sequences/batch-${N}/gene" < "bear-gene-trees/bear-batch-${N}"
+done
+```
 
 
+### Alternative approach (optional)
+
+The Julia package `PhyloCoalSimulations.jl` provides a possiblly simpler way to simulate the coalescent on a network.
+
+```
+using PhyloCoalSimulations, PhyloNetworks
+net = readnewick("((Brown_Bear:0.60,(Grizzly_Bear:0.35,(Pizzly_Bear:0.25)#H1:0.10::0.90):0.25):0.45,(#H1:0.35::0.10,Polar_Bear:0.60):0.45);")
+trees = simulatecoalescent(net,1000,1) # simulate 1000 gene trees, 1 sample per species
+writemultinewick(trees, "bear-gene-trees.phy")
+```
 
 
 
