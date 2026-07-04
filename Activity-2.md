@@ -915,14 +915,11 @@ The dashed lines in this network are called *reticulation edges*. The parameter 
    <div align="center">
      <img src="https://github.com/sungsik-kong/phylo-simulation/blob/main/Figures/displayed-trees-edge-labels.png" width="600">
    </div>
-
-   The Newick strings are 
    
-   ```
-   ((Brown:0.60,(Grizzly:0.35,Pizzly:0.35):0.25):0.45,Polar:1.05);
+   Left tree: `((Brown:0.60,(Grizzly:0.35,Pizzly:0.35):0.25):0.45,Polar:1.05);`
 
-   ((Brown:0.60,Grizzly:0.60):0.45,(Pizzly:0.60,Polar:0.60):0.45);
-   ```
+   Right tree: `((Brown:0.60,Grizzly:0.60):0.45,(Pizzly:0.60,Polar:0.60):0.45);`
+
 
    </details>
 
