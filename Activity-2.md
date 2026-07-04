@@ -919,7 +919,7 @@ The dashed lines in this network are called *reticulation edges*. The parameter 
    The Newick strings are 
    
    ```
-   ((Brown:0.60,(Grizzly:0.35,Pizzly:0.35):0.25):0.45,Polar:0.60);
+   ((Brown:0.60,(Grizzly:0.35,Pizzly:0.35):0.25):0.45,Polar:1.05);
 
    ((Brown:0.60,Grizzly:0.60):0.45,(Pizzly:0.60,Polar:0.60):0.45);
    ```
