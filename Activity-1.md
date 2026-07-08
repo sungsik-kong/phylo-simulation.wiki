@@ -388,6 +388,7 @@ This command means:
 - sample `4` gene copies (i.e., there are four taxa in the species tree)
 - simulate `1000` independent gene trees
 - `-I`: create `4` populations (taxa) with one sampled gene copy each
+- `-n` sets the effective population size of each population. We double the population size here to match with the conventional multispecies coalescent model. 
 - The `-ej` option represents a **population joining event** backward in time under the coalescent process. Because coalescent simulations work backward from the present into the past, `-ej` merges one population into another ancestral population at a specified time. The general structure is:
 
 ```bash
