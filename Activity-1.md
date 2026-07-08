@@ -321,7 +321,7 @@ This command generates random gene trees with `n = nsam` under the coalescent pr
 ### Simple example
 
 ```bash
-ms 4 3 -T
+ms 4 3 -T 
 ```
 
 This command means:
@@ -377,6 +377,7 @@ The following command simulates **1,000 independent gene trees** under the speci
 ```bash
 ms 4 1000 -T \
 -I 4 1 1 1 1 \
+-n 1 2 -n 2 2 -n 3 2 -n 4 2 \
 -ej 1 4 3 \
 -ej 2 3 2 \
 -ej 4 2 1
@@ -426,6 +427,7 @@ The `ms` command prints gene trees in Newick format together with additional sim
 ```bash
 ms 4 1000 -T \
 -I 4 1 1 1 1 \
+-n 1 2 -n 2 2 -n 3 2 -n 4 2 \
 -ej 1 4 3 \
 -ej 2 3 2 \
 -ej 4 2 1 | grep "^(" > gene_trees.trees
@@ -455,7 +457,7 @@ Here, each line represents a gene tree, and darker regions indicate topologies t
 > <summary><strong>Example Command</strong></summary>
 >
 > ```bash
-> ms 4 1000 -T -I 4 1 1 1 1 -ej 1 2 1 -ej 2 4 3 -ej 4 3 1 | grep "^(" > gene_trees_balanced.trees
+> ms 4 1000 -T -I 4 1 1 1 1 -n 1 2 -n 2 2 -n 3 2 -n 4 2  -ej 1 2 1 -ej 2 4 3 -ej 4 3 1 | grep "^(" > gene_trees_balanced.trees
 > ```
 >
 > </details>
@@ -522,6 +524,7 @@ Gene trees generated under this species tree is saves as `gene_trees.trees` in t
 > ```bash
 > ms 4 1000 -T \
 > -I 4 1 1 1 1 \
+> -n 1 2 -n 2 2 -n 3 2 -n 4 2 \
 > -ej 1 4 3 \
 > -ej 1.2 3 2 \
 > -ej 4 2 1
@@ -552,6 +555,7 @@ Gene trees generated under this species tree is saves as `gene_trees.trees` in t
 > ```bash
 > ms 4 1000 -T \
 > -I 4 1 1 1 1 \
+> -n 1 2 -n 2 2 -n 3 2 -n 4 2  
 > -ej 1 4 3 \
 > -ej 3 3 2 \
 > -ej 4 2 1
@@ -614,6 +618,7 @@ In `ms`, population size can be modified using the `-t` parameter. Although `-t`
 ```bash
 ms 4 20 -T -t 1 \
 -I 4 1 1 1 1 \
+-n 1 2 -n 2 2 -n 3 2 -n 4 2  \
 -ej 1 4 3 \
 -ej 2 3 2 \
 -ej 4 2 1
@@ -624,6 +629,7 @@ ms 4 20 -T -t 1 \
 ```bash
 ms 4 20 -T -t 10 \
 -I 4 1 1 1 1 \
+-n 1 2 -n 2 2 -n 3 2 -n 4 2 \
 -ej 1 4 3 \
 -ej 2 3 2 \
 -ej 4 2 1
