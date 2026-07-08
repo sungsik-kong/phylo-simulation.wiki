@@ -457,7 +457,7 @@ Here, each line represents a gene tree, and darker regions indicate topologies t
 > <summary><strong>Example Command</strong></summary>
 >
 > ```bash
-> ms 4 1000 -T -I 4 1 1 1 1 -n 1 2 -n 2 2 -n 3 2 -n 4 2  -ej 1 2 1 -ej 2 4 3 -ej 4 3 1 | grep "^(" > gene_trees_balanced.trees
+> ms 4 1000 -T -I 4 1 1 1 1 -n 1 2 -n 2 2 -n 3 2 -n 4 2 -ej 1 2 1 -ej 2 4 3 -ej 4 3 1 | grep "^(" > gene_trees_balanced.trees
 > ```
 >
 > </details>
@@ -555,7 +555,7 @@ Gene trees generated under this species tree is saves as `gene_trees.trees` in t
 > ```bash
 > ms 4 1000 -T \
 > -I 4 1 1 1 1 \
-> -n 1 2 -n 2 2 -n 3 2 -n 4 2  
+> -n 1 2 -n 2 2 -n 3 2 -n 4 2 \
 > -ej 1 4 3 \
 > -ej 3 3 2 \
 > -ej 4 2 1
@@ -618,7 +618,7 @@ In `ms`, population size can be modified using the `-t` parameter. Although `-t`
 ```bash
 ms 4 20 -T -t 1 \
 -I 4 1 1 1 1 \
--n 1 2 -n 2 2 -n 3 2 -n 4 2  \
+-n 1 2 -n 2 2 -n 3 2 -n 4 2 \
 -ej 1 4 3 \
 -ej 2 3 2 \
 -ej 4 2 1
