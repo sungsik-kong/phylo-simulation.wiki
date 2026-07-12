@@ -1006,6 +1006,7 @@ trees = simulatecoalescent(net,1000,1) # simulate 1000 gene trees, 1 sample per 
 writemultinewick(trees, "bear-gene-trees.phy")
 ```
 
+Explore what aspects of this activity can be done using `PhyloCoalSimulations.jl`.
 
 
 # References and further readings
