@@ -131,8 +131,11 @@ characters each. For a full specification of the FASTA file format, see
    where `#` is a number representing a scaling factor by which all branch
    lengths are multiplied. (For example, `-s2` would double the length of each
    branch before generating sequences.) This is useful for simulating variable
-   mutation rates. What patterns do you observe in your sequences when the
-   scaling factor is very close to zero? When it is very large?
+   mutation rates. It is also useful for unit conversion (`seq-gen` assumes branch
+   lengths measured in expected number of mutations per site, but gene trees may 
+   have branches measured in coalescent units). What patterns do you observe in 
+   your sequences when the scaling factor is very close to zero? When it is very
+   large?
 
 
    <details>
@@ -170,7 +173,6 @@ characters each. For a full specification of the FASTA file format, see
    ```
 
    </details>
-
 
 
 3. Adding the options `-op` or `-on` will change the format of the output to
@@ -359,6 +361,7 @@ seqkit concat primate-gene_*.fasta --out-file primate-combined.fasta
 
 This writes the output to the file `primate-combined.fasta`. Note that the
 order of the taxa has been rearranged, but this is harmless.
+
 
 
 ## 2.2 One thousand gene dataset
