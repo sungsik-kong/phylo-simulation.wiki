@@ -73,7 +73,7 @@ $$
 or equivalently,
 
 $$
-d = -\frac{3}{4}\log\left(1-\frac{4}{3}d\right).
+d = -\frac{3}{4}\log\left(1-\frac{4}{3}p\right).
 $$
 
 This is the **Jukes-Cantor correction formula**.
